@@ -111,7 +111,7 @@ function diagnosticsForQuestion(
   };
 }
 
-function questionMatchesSearch(question: Question, answerTerm: Term | undefined, searchText: string): boolean {
+function questionMatchesSearch(question: Question, answerTerm: Term | undefined, searchText: string, imageTitle: string): boolean {
   if (!searchText) {
     return true;
   }
@@ -124,6 +124,7 @@ function questionMatchesSearch(question: Question, answerTerm: Term | undefined,
     answerTerm?.japanese ?? '',
     answerTerm?.english ?? '',
     question.imageId ?? '',
+    imageTitle,
   ]
     .join(' ')
     .toLowerCase()
@@ -142,9 +143,9 @@ function QuestionImagePreview({
   return (
     <button type="button" className="question-thumb" onClick={onOpen} aria-label={`${image.title} を拡大表示`}>
       {question.type === 'image_number_mcq' ? (
-        <ImagePlate image={image} activeLabel={question.targetLabel} />
+        <ImagePlate image={image} activeLabel={question.targetLabel} lazy />
       ) : (
-        <img src={assetUrl(image.file)} alt={image.title} />
+        <img src={assetUrl(image.file)} alt={image.title} loading="lazy" />
       )}
     </button>
   );
@@ -224,7 +225,10 @@ function QuestionTryModal({
   );
 }
 
+const pageSize = 30;
+
 export function QuestionBrowser({ questions, termsById, imagesById, testSets }: QuestionBrowserProps) {
+  const [limit, setLimit] = useState(pageSize);
   const testSetsById = useMemo(() => buildTestSetMap(testSets), [testSets]);
   const testSetIds = useMemo(() => new Set(testSets.map((testSet) => testSet.id)), [testSets]);
   const [testSetFilter, setTestSetFilter] = useState('all');
@@ -250,10 +254,10 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
         (testSetFilter === 'all' || question.testSet === testSetFilter) &&
         (typeFilter === 'all' || question.type === typeFilter) &&
         (imageFilter === 'all' || question.imageId === imageFilter) &&
-        questionMatchesSearch(question, answerTerm, normalizedSearchText)
+        questionMatchesSearch(question, answerTerm, normalizedSearchText, imagesById.get(question.imageId ?? '')?.title ?? '')
       );
     });
-  }, [questions, termsById, testSetFilter, typeFilter, imageFilter, searchText]);
+  }, [questions, termsById, imagesById, testSetFilter, typeFilter, imageFilter, searchText]);
 
   const typeCounts = useMemo(() => countBy(filteredQuestions, (question) => question.type), [filteredQuestions]);
   const testSetCounts = useMemo(() => countBy(filteredQuestions, (question) => question.testSet), [filteredQuestions]);
@@ -273,7 +277,7 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
         </span>
       </section>
 
-      <section className="question-browser-filters" aria-label="問題一覧フィルター">
+      <section className="question-browser-filters" aria-label="問題一覧フィルター" onChange={() => setLimit(pageSize)}>
         <label>
           テストセット
           <select value={testSetFilter} onChange={(event) => setTestSetFilter(event.target.value)}>
@@ -302,12 +306,12 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
         </label>
 
         <label>
-          imageId
+          図版
           <select value={imageFilter} onChange={(event) => setImageFilter(event.target.value)}>
             <option value="all">すべて</option>
             {imageIds.map((imageId) => (
               <option key={imageId} value={imageId}>
-                {imageId}
+                {imagesById.get(imageId)?.title ?? imageId}
               </option>
             ))}
           </select>
@@ -367,7 +371,7 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
       </section>
 
       <section className="question-review-list" aria-label="問題レビュー一覧">
-        {filteredQuestions.map((question) => {
+        {filteredQuestions.slice(0, limit).map((question) => {
           const answerTerm = termsById.get(question.answerTermId);
           const image = question.imageId ? imagesById.get(question.imageId) : undefined;
           const testSet = testSetsById.get(question.testSet) ?? fallbackTestSet(question.testSet);
@@ -469,6 +473,12 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
             </article>
           );
         })}
+
+        {limit < filteredQuestions.length && (
+          <button type="button" className="secondary-button" onClick={() => setLimit(limit + pageSize)}>
+            次の{Math.min(pageSize, filteredQuestions.length - limit)}問を表示（{limit} / {filteredQuestions.length}問）
+          </button>
+        )}
 
         {filteredQuestions.length === 0 ? (
           <section className="empty-state">

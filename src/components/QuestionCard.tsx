@@ -3,6 +3,7 @@ import type { AnatomyImage, AnswerRecord, ChoiceLanguageMode, Question, Term } f
 import { shuffle } from '../lib/random';
 import { assetUrl, detailLabel } from '../lib/questions';
 import { termChoiceLabel } from '../lib/choiceLanguage';
+import { ZoomableImage } from './ZoomableImage';
 import { ImagePlate } from './ImagePlate';
 import { questionModality } from '../lib/modality';
 
@@ -159,7 +160,10 @@ export function QuestionCard({
       </h3>
 
       {imagePath ? (
-        <div className={question.type === 'single_image_mcq' ? 'image-question single-image-question' : 'image-question'}>
+        <ZoomableImage
+          key={question.id}
+          target={question.type === 'image_number_mcq' ? targetPlateLabel : undefined}
+        >
           {question.type === 'image_number_mcq' && imageCredit ? (
             <ImagePlate
               image={imageCredit}
@@ -212,7 +216,7 @@ export function QuestionCard({
               ) : null}
             </div>
           )}
-        </div>
+        </ZoomableImage>
       ) : null}
 
       {showAnswerPrompt ? (

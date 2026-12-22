@@ -86,9 +86,6 @@ export function Home({ terms, questions, data, onNavigate, onStartChallenge, onS
             <button type="button" onClick={() => onNavigate('history')}>
               履歴とバックアップ
             </button>
-            <button type="button" onClick={() => onNavigate('credits')}>
-              画像クレジット
-            </button>
           </div>
         </article>
 
@@ -121,6 +118,11 @@ export function Home({ terms, questions, data, onNavigate, onStartChallenge, onS
           <p className="version-line">App version {APP_VERSION}</p>
         </article>
       </section>
+      <footer className="home-footer">
+        <button type="button" onClick={() => onNavigate('credits')}>
+          画像クレジット
+        </button>
+      </footer>
     </main>
   );
 }

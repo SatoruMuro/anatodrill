@@ -13,7 +13,7 @@ export function answerLabel(term: Term): string {
 }
 
 export function detailLabel(term: Term): string {
-  return `${term.japanese} | ${term.english} | ${term.latin}`;
+  return [term.japanese, term.english, term.latin].filter(Boolean).join(' | ');
 }
 
 export function getQuestionCountsByTestSet(questions: readonly Question[]): Record<string, number> {

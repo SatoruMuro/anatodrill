@@ -22,21 +22,7 @@ export function ImageCredits({ images }: ImageCreditsProps) {
         </div>
       </section>
 
-      <section className="warning-band">
-        初期実装ではプレースホルダー画像のみを使用しています。OpenStax、Wikimedia Commons、Public domain
-        Gray&apos;s Anatomy plates などを追加する場合は、画像ごとに出典、作者、ライセンス、URL、改変内容を記録してください。
-      </section>
-
-      <section className="credits-support">
-        <h3>対応予定の出典タイプ</h3>
-        <div className="source-chip-row">
-          <span>Placeholder</span>
-          <span>OpenStax</span>
-          <span>Wikimedia Commons</span>
-          <span>Gray&apos;s Anatomy 1918 Public Domain</span>
-          <span>Other CC / Public Domain</span>
-        </div>
-      </section>
+      <p className="muted">収録図版 {images.length} 枚の出典・ライセンス・改変内容を掲載しています。</p>
 
       <section className="credit-list" aria-label="画像クレジット一覧">
         {images.map((image) => (

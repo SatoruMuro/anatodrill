@@ -411,6 +411,13 @@ for (const question of questions) {
     }
   }
 
+  for (const language of ['japanese', 'english', 'latin']) {
+    const names = choices.map(id => termById.get(id)?.[language]?.trim().toLowerCase()).filter(Boolean);
+    if (new Set(names).size !== names.length) {
+      addError(`${context}: duplicate choice text in ${language}.`);
+    }
+  }
+
   if (uniqueChoices.size !== choices.length) {
     addError(`${context}: choices contain duplicate term IDs.`);
   }
@@ -494,6 +501,9 @@ for (const question of questions) {
 
 for (const image of images) {
   const context = `Image ${image?.id ?? '(missing id)'}`;
+  if (image.region && !['head_neck', 'upper_limb', 'lower_limb', 'back_spine', 'thorax', 'abdomen', 'pelvis', 'trunk', 'general'].includes(image.region)) {
+    addError(`${context}: unknown plate region.`);
+  }
   if (
     !hasRequiredFields(
       image,

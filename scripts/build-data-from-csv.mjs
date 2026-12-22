@@ -287,7 +287,7 @@ function isReferenceOnlyTerm(term) {
   return configuredTestSets.length > 0 && configuredTestSets.every((testSet) => testSet === 'pdf_reference_terms');
 }
 
-function generatedChoiceIds(answerTermId, image, terms) {
+function generatedChoiceIds(answerTermId, image, terms, byId) {
   const quizReadyTermIds = new Set(
     terms.filter((term) => termHasCompleteNames(term) && !isReferenceOnlyTerm(term)).map((term) => term.id),
   );
@@ -299,7 +299,7 @@ function generatedChoiceIds(answerTermId, image, terms) {
     answerIndex >= 0
       ? [...imageTermIds.slice(answerIndex + 1), ...imageTermIds.slice(0, answerIndex)]
       : imageTermIds;
-  const answerTerm = terms.find((term) => term.id === answerTermId);
+  const answerTerm = byId.get(answerTermId);
   const eligibleTerms = terms.filter(
     (term) => term.id !== answerTermId && termHasCompleteNames(term) && !isReferenceOnlyTerm(term),
   );
@@ -307,7 +307,23 @@ function generatedChoiceIds(answerTermId, image, terms) {
     .filter((term) => term.region === answerTerm?.region && term.category === answerTerm?.category)
     .map((term) => term.id);
   const sameCategory = eligibleTerms.filter((term) => term.category === answerTerm?.category).map((term) => term.id);
+  // Include a plausible alternative even when the next three pins are unrelated.
+  // Only use reference entries as peers if they are also trilingual targets on this plate.
+  const platePeers = image.labels.map(label => label.termId).filter(id =>
+    id !== answerTermId && byId.get(id)?.category === answerTerm.category && termHasCompleteNames(byId.get(id)),
+  );
+  const alternatives = [
+    ...rotatedImageTerms.filter(id => byId.get(id).category === answerTerm.category),
+    ...platePeers,
+    ...sameRegionAndCategory,
+    ...sameCategory,
+  ];
+  const conflicts = (a, b) => choiceTermsConflict(a, b) || ['japanese', 'english', 'latin'].some(
+    lang => byId.get(a)[lang].trim().toLowerCase() === byId.get(b)[lang].trim().toLowerCase(),
+  );
+  const peer = alternatives.find(id => !conflicts(answerTermId, id));
   const candidates = uniqueValues([
+    ...(peer && !rotatedImageTerms.slice(0, 3).includes(peer) ? [peer] : []),
     ...rotatedImageTerms,
     ...sameRegionAndCategory,
     ...sameCategory,
@@ -316,7 +332,7 @@ function generatedChoiceIds(answerTermId, image, terms) {
 
   const choices = [answerTermId];
   for (const candidate of candidates) {
-    if (choices.some((choice) => choiceTermsConflict(choice, candidate))) {
+    if (choices.some(choice => conflicts(choice, candidate))) {
       continue;
     }
     choices.push(candidate);
@@ -367,7 +383,7 @@ function buildQuestions(terms, images) {
         continue;
       }
 
-      const choices = generatedChoiceIds(answerTerm.id, image, terms);
+      const choices = generatedChoiceIds(answerTerm.id, image, terms, termsById);
       if (choices.length < 4) {
         throw new Error(`Image label ${labelKey}: could not generate four answer choices.`);
       }
@@ -387,7 +403,13 @@ function buildQuestions(terms, images) {
     }
   }
 
-  return [...authoredQuestions, ...generatedQuestions];
+  const regions = new Map(images.map(image => [image.id, image.region]));
+  return [...authoredQuestions, ...generatedQuestions].map(question => {
+    if (question.imageId && termsById.get(question.answerTermId)?.region === 'general') {
+      return { ...question, plateRegion: regions.get(question.imageId) };
+    }
+    return question;
+  });
 }
 
 function buildImages(terms) {
@@ -472,6 +494,7 @@ function buildImages(terms) {
       id: row.id,
       file: row.file,
       title: row.title,
+      region: row.region,
       source: row.source,
       sourceType: row.sourceType,
       author: row.author,

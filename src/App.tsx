@@ -81,6 +81,7 @@ export function App() {
   const navigate = (nextView: ViewKey) => {
     setChallengeMode(false);
     setView(nextView);
+    if (nextView === 'credits') window.scrollTo(0, 0);
   };
 
   const startDrill = (preset: DrillPreset, asChallenge = false) => {

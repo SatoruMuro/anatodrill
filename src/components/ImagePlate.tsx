@@ -4,16 +4,17 @@ import { assetUrl } from '../lib/questions';
 interface ImagePlateProps {
   image: AnatomyImage;
   activeLabel?: string;
+  lazy?: boolean;
   feedbackLabel?: string;
   selectedLabel?: string;
   altText?: string;
   onSelectLabel?: (label: ImagePlateLabel) => void;
 }
 
-export function ImagePlate({ image, activeLabel, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
+export function ImagePlate({ image, lazy, activeLabel, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
   return (
     <div className="plate-viewer">
-      <img src={assetUrl(image.file)} alt={altText ?? image.title} />
+      <img src={assetUrl(image.file)} alt={altText ?? image.title} loading={lazy ? 'lazy' : 'eager'} />
       <div className="plate-marker-layer" aria-label="番号付き解剖図ラベル">
         {image.labels.map((label) => {
           const isActive = label.label === activeLabel;

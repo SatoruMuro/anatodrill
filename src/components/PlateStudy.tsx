@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { AnatomyImage, ImagePlateLabel, Term } from '../types/anatodrill';
 import { detailLabel } from '../lib/questions';
+import { REGION_OPTIONS } from '../lib/drill';
 import { ImagePlate } from './ImagePlate';
 
 interface PlateStudyProps {
@@ -42,11 +43,14 @@ export function PlateStudy({ images, termsById }: PlateStudyProps) {
               setSelectedLabel(null);
             }}
           >
-            {plates.map((plate) => (
-              <option key={plate.id} value={plate.id}>
-                {plate.title}
-              </option>
-            ))}
+            {REGION_OPTIONS.filter(group => group.value !== 'all').map(group => {
+              const entries = plates.filter(plate => (plate.region || 'general') === group.value);
+              return entries.length ? (
+                <optgroup key={group.value} label={group.label}>
+                  {entries.map(plate => <option key={plate.id} value={plate.id}>{plate.title}</option>)}
+                </optgroup>
+              ) : null;
+            })}
           </select>
         </label>
       </section>
@@ -66,8 +70,10 @@ export function PlateStudy({ images, termsById }: PlateStudyProps) {
             <div className="term-detail">
               <span className="large-label">{selectedLabel.label}</span>
               <h4>{detailLabel(selectedTerm)}</h4>
-              <p>{selectedTerm.explanation}</p>
-              {selectedLabel.note ? <p className="muted">Note: {selectedLabel.note}</p> : null}
+              {selectedTerm.english && selectedTerm.latin
+                ? <p>{selectedTerm.explanation}</p>
+                : <p className="muted">日本語のみ登録済みです。現在は図版学習で確認できます。</p>}
+              {selectedLabel.note && selectedLabel.note !== selectedTerm.japanese ? <p className="muted">Note: {selectedLabel.note}</p> : null}
             </div>
           ) : (
             <p className="muted">図中の番号をタップすると用語が表示されます。</p>

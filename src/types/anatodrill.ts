@@ -50,6 +50,7 @@ export interface ImageStructureSuggestion {
 }
 
 export interface AnatomyImage {
+  region?: string;
   id: string;
   file: string;
   title: string;
@@ -73,6 +74,7 @@ export interface Question {
   answerTermId: string;
   choices: string[];
   imageId?: string;
+  plateRegion?: string;
   image?: string;
   targetLabel?: string;
   explanation?: string;

@@ -58,7 +58,7 @@ function matchesRegion(term: Term, region: DrillRegion): boolean {
   const value = term.region.trim().toLowerCase();
   const regions: Record<Exclude<DrillRegion, 'all'>, string[]> = {
     head_neck: ['head and neck', 'neck'],
-    upper_limb: ['upper limb'],
+    upper_limb: ['upper limb', 'shoulder'],
     lower_limb: ['lower limb', 'knee'],
     back_spine: ['back', 'spine'],
     thorax: ['thorax'],
@@ -105,7 +105,8 @@ export function filterDrillQuestions(
     return Boolean(
       term &&
         questionSupportsChoiceLanguage(question, filters.choiceLanguageMode, termsById) &&
-        matchesRegion(term, filters.region) &&
+        (matchesRegion(term, filters.region) ||
+          (term.region === 'general' && question.plateRegion === filters.region)) &&
         (filters.category === 'all' || categoryGroup(term) === filters.category) &&
         matchesQuestionFormat(question, filters.questionFormat),
     );

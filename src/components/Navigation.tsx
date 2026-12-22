@@ -14,7 +14,6 @@ const items: Array<{ key: ViewKey; label: string }> = [
   { key: 'questions', label: '問題一覧' },
   { key: 'plates', label: '図版学習' },
   { key: 'history', label: '履歴・バックアップ' },
-  { key: 'credits', label: '画像クレジット' },
 ];
 
 const devItems: Array<{ key: ViewKey; label: string }> = [{ key: 'label_editor', label: 'ラベル作成' }];
