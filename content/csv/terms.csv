@@ -7607,3 +7607,6 @@ tibialis_posterior_tendon,後脛骨筋腱,tibialis posterior tendon,tendo muscul
 flexor_hallucis_brevis,短母趾屈筋,flexor hallucis brevis,musculus flexor hallucis brevis,muscle,lower limb,basic_muscle,図の番号は短母趾屈筋を示しています。
 oblique_head_of_adductor_hallucis,母趾内転筋斜頭,oblique head of adductor hallucis,caput obliquum musculi adductoris hallucis,muscle,lower limb,basic_muscle,図の番号は母趾内転筋斜頭を示しています。
 transverse_head_of_adductor_hallucis,母趾内転筋横頭,transverse head of adductor hallucis,caput transversum musculi adductoris hallucis,muscle,lower limb,basic_muscle,図の番号は母趾内転筋横頭を示しています。
+ovarian_vein,卵巣静脈,ovarian vein,vena ovarica,vein,pelvis,basic_trunk,図の番号は卵巣静脈を示しています。
+testicular_vein,精巣静脈,testicular vein,vena testicularis,vein,abdomen,basic_trunk,図の番号は精巣静脈を示しています。
+lateral_articular_facet_of_patella,外側関節面,lateral articular facet of patella,facies articularis lateralis patellae,bone,lower limb,basic_lower,図の番号は膝蓋骨の外側関節面を示しています。
