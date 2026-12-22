@@ -7585,3 +7585,25 @@ flexor_digitorum_superficialis_tendon,浅指屈筋腱,flexor digitorum superfici
 flexor_digitorum_profundus_tendon,深指屈筋腱,flexor digitorum profundus tendon,tendo musculi flexoris digitorum profundi,muscle,upper limb,basic_muscle,図の番号は深指屈筋の腱を示しています。
 palmaris_longus_tendon,長掌筋腱,palmaris longus tendon,tendo musculi palmaris longi,muscle,upper limb,basic_muscle,図の番号は長掌筋の腱を示しています。
 obturator_internus_tendon,内閉鎖筋腱,obturator internus tendon,tendo musculi obturatorii interni,muscle,lower limb,basic_muscle,図の番号は内閉鎖筋の腱を示しています。
+acromial_branch_of_thoracoacromial_artery,胸肩峰動脈肩峰枝,acromial branch of thoracoacromial artery,ramus acromialis arteriae thoracoacromialis,artery,upper limb,basic_upper,図の番号は胸肩峰動脈肩峰枝を示しています。
+tibialis_anterior_tendon,前脛骨筋腱,tibialis anterior tendon,tendo musculi tibialis anterioris,muscle,lower limb,basic_muscle,図の番号は前脛骨筋腱を示しています。
+extensor_digitorum_longus_tendon,長趾伸筋腱,extensor digitorum longus tendon,tendo musculi extensoris digitorum longi,muscle,lower limb,basic_muscle,図の番号は長趾伸筋腱を示しています。
+extensor_hallucis_longus_tendon,長母趾伸筋腱,extensor hallucis longus tendon,tendo musculi extensoris hallucis longi,muscle,lower limb,basic_muscle,図の番号は長母趾伸筋腱を示しています。
+plantaris_tendon,足底筋腱,plantaris tendon,tendo musculi plantaris,muscle,lower limb,basic_muscle,図の番号は足底筋腱を示しています。
+medial_head_of_gastrocnemius,腓腹筋内側頭,medial head of gastrocnemius,caput mediale musculi gastrocnemii,muscle,lower limb,basic_muscle,図の番号は腓腹筋内側頭を示しています。
+lateral_head_of_gastrocnemius,腓腹筋外側頭,lateral head of gastrocnemius,caput laterale musculi gastrocnemii,muscle,lower limb,basic_muscle,図の番号は腓腹筋外側頭を示しています。
+fibularis_longus_tendon,長腓骨筋腱,fibularis longus tendon,tendo musculi fibularis longi,muscle,lower limb,basic_muscle,図の番号は長腓骨筋腱を示しています。
+extensor_digitorum_longus_tendon_sheath,長趾伸筋の腱鞘,tendon sheath of extensor digitorum longus,vagina tendinis musculi extensoris digitorum longi,muscle,lower limb,basic_muscle,図の番号は長趾伸筋の腱鞘を示しています。
+extensor_digitorum_brevis,短趾伸筋,extensor digitorum brevis,musculus extensor digitorum brevis,muscle,lower limb,basic_muscle,図の番号は短趾伸筋を示しています。
+fibularis_tertius_tendon,第三腓骨筋腱,fibularis tertius tendon,tendo musculi fibularis tertii,muscle,lower limb,basic_muscle,図の番号は第三腓骨筋腱を示しています。
+extensor_hallucis_longus_tendon_sheath,長母趾伸筋の腱鞘,tendon sheath of extensor hallucis longus,vagina tendinis musculi extensoris hallucis longi,muscle,lower limb,basic_muscle,図の番号は長母趾伸筋の腱鞘を示しています。
+flexor_digitorum_longus_tendon_sheath,長趾屈筋の腱鞘,tendon sheath of flexor digitorum longus,vagina tendinis musculi flexoris digitorum longi,muscle,lower limb,basic_muscle,図の番号は長趾屈筋の腱鞘を示しています。
+flexor_hallucis_longus_tendon_sheath,長母趾屈筋の腱鞘,tendon sheath of flexor hallucis longus,vagina tendinis musculi flexoris hallucis longi,muscle,lower limb,basic_muscle,図の番号は長母趾屈筋の腱鞘を示しています。
+flexor_digitorum_longus_tendon,長趾屈筋腱,flexor digitorum longus tendon,tendo musculi flexoris digitorum longi,muscle,lower limb,basic_muscle,図の番号は長趾屈筋腱を示しています。
+flexor_hallucis_longus_tendon,長母趾屈筋腱,flexor hallucis longus tendon,tendo musculi flexoris hallucis longi,muscle,lower limb,basic_muscle,図の番号は長母趾屈筋腱を示しています。
+flexor_digiti_minimi_brevis_foot,短小趾屈筋,flexor digiti minimi brevis of foot,musculus flexor digiti minimi brevis pedis,muscle,lower limb,basic_muscle,図の番号は短小趾屈筋を示しています。
+proximal_phalanx_of_hallux,母趾基節骨,proximal phalanx of hallux,phalanx proximalis hallucis,bone,lower limb,basic_lower,図の番号は母趾基節骨を示しています。
+tibialis_posterior_tendon,後脛骨筋腱,tibialis posterior tendon,tendo musculi tibialis posterioris,muscle,lower limb,basic_muscle,図の番号は後脛骨筋腱を示しています。
+flexor_hallucis_brevis,短母趾屈筋,flexor hallucis brevis,musculus flexor hallucis brevis,muscle,lower limb,basic_muscle,図の番号は短母趾屈筋を示しています。
+oblique_head_of_adductor_hallucis,母趾内転筋斜頭,oblique head of adductor hallucis,caput obliquum musculi adductoris hallucis,muscle,lower limb,basic_muscle,図の番号は母趾内転筋斜頭を示しています。
+transverse_head_of_adductor_hallucis,母趾内転筋横頭,transverse head of adductor hallucis,caput transversum musculi adductoris hallucis,muscle,lower limb,basic_muscle,図の番号は母趾内転筋横頭を示しています。
