@@ -7568,3 +7568,20 @@ vastus_medialis,内側広筋,vastus medialis,musculus vastus medialis,muscle,low
 optic_chiasm,視交叉,optic chiasm,chiasma opticum,brain,head and neck,basic_head,視交叉は左右の視神経の線維が部分的に交叉する脳底部の構造です。
 lacrimal_gland,涙腺,lacrimal gland,glandula lacrimalis,gland,head and neck,basic_head,涙腺は眼窩の上外側に位置する腺です。
 eyeball,眼球,eyeball,bulbus oculi,organ,head and neck,basic_head,眼球は眼窩内に位置し、角膜・強膜・網膜などからなる視覚器官です。
+biceps_brachii_tendon,上腕二頭筋腱,biceps brachii tendon,tendo musculi bicipitis brachii,muscle,upper limb,basic_muscle,図の番号は上腕二頭筋の腱を示しています。
+flexor_carpi_ulnaris_tendon,尺側手根屈筋腱,flexor carpi ulnaris tendon,tendo musculi flexoris carpi ulnaris,muscle,upper limb,basic_muscle,図の番号は尺側手根屈筋の腱を示しています。
+flexor_carpi_radialis_tendon,橈側手根屈筋腱,flexor carpi radialis tendon,tendo musculi flexoris carpi radialis,muscle,upper limb,basic_muscle,図の番号は橈側手根屈筋の腱を示しています。
+extensor_digitorum_tendon,総指伸筋腱,extensor digitorum tendon,tendo musculi extensoris digitorum,muscle,upper limb,basic_muscle,図の番号は総指伸筋の腱を示しています。
+extensor_digiti_minimi_tendon,小指伸筋腱,extensor digiti minimi tendon,tendo musculi extensoris digiti minimi,muscle,upper limb,basic_muscle,図の番号は小指伸筋の腱を示しています。
+extensor_indicis_tendon,示指伸筋腱,extensor indicis tendon,tendo musculi extensoris indicis,muscle,upper limb,basic_muscle,図の番号は示指伸筋の腱を示しています。
+extensor_pollicis_longus_tendon,長母指伸筋腱,extensor pollicis longus tendon,tendo musculi extensoris pollicis longi,muscle,upper limb,basic_muscle,図の番号は長母指伸筋の腱を示しています。
+extensor_pollicis_brevis_tendon,短母指伸筋腱,extensor pollicis brevis tendon,tendo musculi extensoris pollicis brevis,muscle,upper limb,basic_muscle,図の番号は短母指伸筋の腱を示しています。
+abductor_pollicis_longus_tendon,長母指外転筋腱,abductor pollicis longus tendon,tendo musculi abductoris pollicis longi,muscle,upper limb,basic_muscle,図の番号は長母指外転筋の腱を示しています。
+extensor_carpi_ulnaris_tendon,尺側手根伸筋腱,extensor carpi ulnaris tendon,tendo musculi extensoris carpi ulnaris,muscle,upper limb,basic_muscle,図の番号は尺側手根伸筋の腱を示しています。
+extensor_carpi_radialis_longus_tendon,長橈側手根伸筋腱,extensor carpi radialis longus tendon,tendo musculi extensoris carpi radialis longi,muscle,upper limb,basic_muscle,図の番号は長橈側手根伸筋の腱を示しています。
+extensor_carpi_radialis_brevis_tendon,短橈側手根伸筋腱,extensor carpi radialis brevis tendon,tendo musculi extensoris carpi radialis brevis,muscle,upper limb,basic_muscle,図の番号は短橈側手根伸筋の腱を示しています。
+flexor_pollicis_longus_tendon,長母指屈筋腱,flexor pollicis longus tendon,tendo musculi flexoris pollicis longi,muscle,upper limb,basic_muscle,図の番号は長母指屈筋の腱を示しています。
+flexor_digitorum_superficialis_tendon,浅指屈筋腱,flexor digitorum superficialis tendon,tendo musculi flexoris digitorum superficialis,muscle,upper limb,basic_muscle,図の番号は浅指屈筋の腱を示しています。
+flexor_digitorum_profundus_tendon,深指屈筋腱,flexor digitorum profundus tendon,tendo musculi flexoris digitorum profundi,muscle,upper limb,basic_muscle,図の番号は深指屈筋の腱を示しています。
+palmaris_longus_tendon,長掌筋腱,palmaris longus tendon,tendo musculi palmaris longi,muscle,upper limb,basic_muscle,図の番号は長掌筋の腱を示しています。
+obturator_internus_tendon,内閉鎖筋腱,obturator internus tendon,tendo musculi obturatorii interni,muscle,lower limb,basic_muscle,図の番号は内閉鎖筋の腱を示しています。
