@@ -798,8 +798,8 @@ gray244_femur_anterior,5,pdf_kaibo3_1_ebbe415113,0.52683,0.20182,小転子
 gray244_femur_anterior,6,pdf_kaibo3_1_52d60ecb23,0.42927,0.15273,転子間線
 gray244_femur_anterior,7,pdf_kaibo3_1_db5381329d,0.39512,0.51273,大腿骨体
 gray244_femur_anterior,8,pdf_kaibo3_1_16b3e31ee4,0.38049,0.93636,膝蓋面
-gray244_femur_anterior,9,pdf_kaibo3_1_8df02954ee,0.70732,0.92000,内側上顆
-gray244_femur_anterior,10,pdf_kaibo3_1_d49ea45504,0.27317,0.91455,外側上顆
+gray244_femur_anterior,9,medial_epicondyle_of_femur,0.70732,0.92000,内側上顆
+gray244_femur_anterior,10,lateral_epicondyle_of_femur,0.27317,0.91455,外側上顆
 gray245_femur_posterior,1,pdf_kaibo3_1_ecacecb983,0.17961,0.04909,大腿骨頭
 gray245_femur_posterior,2,pdf_kaibo3_1_b2621129a5,0.37864,0.08545,大腿骨頸
 gray245_femur_posterior,3,pdf_kaibo3_1_d3c2d3350f,0.57767,0.07091,大転子

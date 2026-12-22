@@ -89,7 +89,7 @@ export function QuestionCard({
   const answerPrompt = displayPrompt.replace(/か。$/, 'か？');
   // Keep the numbered reference in the question browser, outside the quiz.
   const explanation = isPlate
-    ? question.explanation?.replace(/^番号\d+は.+?を示しています。/, '')
+    ? question.explanation?.replace(/^番号\d+は.+?を示しています。/, '').replace(/^図の番号は/, '丸は')
     : question.explanation;
   const [answerState, setAnswerState] = useState<AnswerState | null>(null);
 

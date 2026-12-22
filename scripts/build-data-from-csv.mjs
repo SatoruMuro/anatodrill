@@ -267,6 +267,10 @@ function testSetForTerm(term) {
   if (region.includes('upper limb')) {
     return 'basic_upper';
   }
+  // Pelvic viscera belong to the trunk set. Retain the existing pelvic girdle routing.
+  if (region === 'pelvis' && category === 'viscera') {
+    return 'basic_trunk';
+  }
   if (region.includes('lower limb') || region.includes('knee') || region.includes('pelvis')) {
     return 'basic_lower';
   }
@@ -312,17 +316,23 @@ function generatedChoiceIds(answerTermId, image, terms, byId) {
   const platePeers = image.labels.map(label => label.termId).filter(id =>
     id !== answerTermId && byId.get(id)?.category === answerTerm.category && termHasCompleteNames(byId.get(id)),
   );
+  // Broad categories can otherwise introduce options from unrelated body regions.
+  const localOnly = ['fascia', 'landmark', 'tendon'].includes(answerTerm.category);
   const alternatives = [
     ...rotatedImageTerms.filter(id => byId.get(id).category === answerTerm.category),
     ...platePeers,
     ...sameRegionAndCategory,
-    ...sameCategory,
+    ...(localOnly ? [] : sameCategory),
   ];
-  const conflicts = (a, b) => choiceTermsConflict(a, b) || ['japanese', 'english', 'latin'].some(
+  const conflicts = (a, b) => choiceTermsConflict(a, b, byId) || ['japanese', 'english', 'latin'].some(
     lang => byId.get(a)[lang].trim().toLowerCase() === byId.get(b)[lang].trim().toLowerCase(),
   );
   const peer = alternatives.find(id => !conflicts(answerTermId, id));
+  // Compare both axes of the knee using the four named genicular branches.
+  const genicularBranch = /^(superior|inferior)_(medial|lateral)_genicular_artery$/;
+  const kneeChoices = genicularBranch.test(answerTermId) ? sameRegionAndCategory.filter(id => genicularBranch.test(id)) : [];
   const candidates = uniqueValues([
+    ...kneeChoices,
     ...(peer && !rotatedImageTerms.slice(0, 3).includes(peer) ? [peer] : []),
     ...rotatedImageTerms,
     ...sameRegionAndCategory,

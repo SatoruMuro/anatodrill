@@ -422,7 +422,7 @@ for (const question of questions) {
     addError(`${context}: choices contain duplicate term IDs.`);
   }
 
-  for (const [firstTermId, secondTermId] of findChoiceConflicts(choices)) {
+  for (const [firstTermId, secondTermId] of findChoiceConflicts(choices, termById)) {
     addError(
       `${context}: choices "${firstTermId}" and "${secondTermId}" have a whole-part or generic-specific relationship and must not appear together.`,
     );

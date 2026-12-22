@@ -112,3 +112,21 @@ test('the mobile question list loads incrementally and searches all plate titles
   await search.clear();
   await expect(rows).toHaveCount(30);
 });
+
+test('Gray544 uses patient orientation for both superior genicular branches', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: '問題一覧', exact: true }).click();
+  for (const [label, side, name, x] of [
+    ['7', 'medial', '上内側膝動脈', '0.26464'],
+    ['8', 'lateral', '上外側膝動脈', '0.41649'],
+  ]) {
+    await page.getByLabel('検索', { exact: true }).fill(`gray544_plate_label_${label}_`);
+    await page.getByRole('button', { name: 'この問題を試す', exact: true }).click();
+    const card = page.locator('.question-card');
+    await expect(card.locator('.plate-marker')).toHaveAttribute('data-normalized-x', x);
+    await expect(card.locator('.choice-button').filter({ hasText: /上[内外]側膝動脈/ })).toHaveCount(2);
+    await card.getByRole('button', { name: `${name} / superior ${side} genicular artery` }).click();
+    await expect(card.locator('.answer-result')).toHaveText('正解');
+    await card.locator('.answer-panel button').click();
+  }
+});
