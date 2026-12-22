@@ -4,6 +4,7 @@ import { assetUrl } from '../lib/questions';
 interface ImagePlateProps {
   image: AnatomyImage;
   activeLabel?: string;
+  targetOnly?: boolean;
   lazy?: boolean;
   feedbackLabel?: string;
   selectedLabel?: string;
@@ -11,12 +12,13 @@ interface ImagePlateProps {
   onSelectLabel?: (label: ImagePlateLabel) => void;
 }
 
-export function ImagePlate({ image, lazy, activeLabel, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
+export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
+  const labels = targetOnly ? image.labels.filter(label => label.label === activeLabel) : image.labels;
   return (
     <div className="plate-viewer">
       <img src={assetUrl(image.file)} alt={altText ?? image.title} loading={lazy ? 'lazy' : 'eager'} />
-      <div className="plate-marker-layer" aria-label="番号付き解剖図ラベル">
-        {image.labels.map((label) => {
+      <div className="plate-marker-layer" aria-label={targetOnly ? '出題位置' : '番号付き解剖図ラベル'}>
+        {labels.map((label) => {
           const isActive = label.label === activeLabel;
           const isSelected = label.label === selectedLabel;
           const isFeedback = label.label === feedbackLabel;
@@ -24,7 +26,7 @@ export function ImagePlate({ image, lazy, activeLabel, feedbackLabel, selectedLa
             .filter(Boolean)
             .join(' ');
 
-          if (onSelectLabel) {
+          if (onSelectLabel && !targetOnly) {
             return (
               <button
                 key={label.label}
@@ -48,9 +50,12 @@ export function ImagePlate({ image, lazy, activeLabel, feedbackLabel, selectedLa
               style={{ left: `${label.x * 100}%`, top: `${label.y * 100}%` }}
               data-normalized-x={label.x}
               data-normalized-y={label.y}
-              aria-label={`ラベル ${label.label}`}
+              role={targetOnly ? 'img' : undefined}
+              aria-label={targetOnly ? '出題位置を示す丸' : `ラベル ${label.label}`}
             >
-              <span className="plate-marker-visual">{label.label}</span>
+              <span className={targetOnly ? 'plate-marker-visual target-ring' : 'plate-marker-visual'}>
+                {targetOnly ? null : label.label}
+              </span>
             </span>
           );
         })}

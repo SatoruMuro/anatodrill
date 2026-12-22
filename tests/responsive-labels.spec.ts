@@ -61,15 +61,14 @@ for (const viewport of viewports) {
   });
 }
 
-test('mobile numbered image questions repeat the prompt between the image and choices', async ({ page }) => {
+test('mobile plate quizzes repeat the unnumbered prompt between the image and choices', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const questionCard = await openQuestionPreview(page, 'image_number_mcq');
 
   const formalPrompt = questionCard.locator('h3');
-  await expect(formalPrompt).toHaveText(/^図中の「[^」]+」で示す構造はどれか。$/);
-  const formalText = (await formalPrompt.textContent())?.trim() ?? '';
-  const label = formalText.match(/^図中の「([^」]+)」で示す構造はどれか。$/)?.[1];
-  expect(label).toBeTruthy();
+  await expect(formalPrompt).toHaveText('丸で示した構造はどれか。');
+  await expect(questionCard.locator('.plate-marker')).toHaveCount(1);
+  await expect(questionCard.locator('.target-ring')).toHaveText('');
 
   const image = questionCard.locator('.image-question');
   const answerPrompt = questionCard.locator('.answer-prompt');
@@ -77,7 +76,7 @@ test('mobile numbered image questions repeat the prompt between the image and ch
   const firstChoice = choiceGroup.locator('.choice-button').first();
 
   await expect(image.locator('img')).toHaveJSProperty('complete', true);
-  await expect(answerPrompt).toHaveText(`「${label}」で示す構造はどれか？`);
+  await expect(answerPrompt).toHaveText('丸で示した構造はどれか？');
 
   const order = await questionCard.evaluate((card) => {
     const imageElement = card.querySelector('.image-question');

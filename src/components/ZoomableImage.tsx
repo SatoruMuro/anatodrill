@@ -19,7 +19,6 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
   const followTarget = useRef(true);
   const current = useRef(initial);
   const [view, setView] = useState(initial);
-  const [onlyTarget, setOnlyTarget] = useState(false);
 
   function move(scale: number, x: number, y: number) {
     const box = frame.current!;
@@ -37,7 +36,7 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
   function zoomTo(scale: number) {
     const { x, y, scale: before } = current.current;
     if (target && followTarget.current) {
-      // Center on the visible question number, never on a hidden answer.
+      // Center on the visible target, never on a hidden answer.
       move(scale, (0.5 - target.x) * layer.current!.offsetWidth * scale,
         (0.5 - target.y) * layer.current!.offsetHeight * scale);
     } else {
@@ -137,7 +136,7 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
         }}
       >
         <div
-          className={onlyTarget ? 'zoom-layer only-target' : 'zoom-layer'}
+          className="zoom-layer"
           ref={layer}
           style={{ transform: `translate(${x}px, ${y}px) scale(${scale})`, '--pin-scale': 1 / scale } as CSSProperties}
         >
@@ -151,11 +150,6 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
         <button type="button" aria-label="拡大" disabled={scale >= 12}
           onClick={() => zoomTo(steps.find(n => n > scale) ?? 12)}>＋</button>
         <button type="button" disabled={scale === 1} onClick={() => zoomTo(1)}>全体</button>
-        {target && (
-          <button type="button" aria-pressed={onlyTarget} onClick={() => setOnlyTarget(!onlyTarget)}>
-            対象のみ
-          </button>
-        )}
       </div>
     </div>
   );

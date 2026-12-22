@@ -1,4 +1,5 @@
 export const HIERARCHICAL_CHOICE_CONFLICTS = [
+  ['scapula', 'pdf_kaibo3_1_c557ea56ae'], // Spine of scapula
   ['hip_bone', 'ilium'],
   ['hip_bone', 'ischium'],
   ['hip_bone', 'pubis'],

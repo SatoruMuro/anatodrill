@@ -206,7 +206,7 @@ gray507_plate,20,internal_jugular_vein,0.5994,0.4099,内頸静脈
 gray507_plate,21,vertebral_artery,0.6224,0.7813,椎骨動脈
 gray507_plate,22,inferior_thyroid_artery,0.6037,0.7009,下甲状腺動脈
 gray507_plate,23,transverse_cervical_artery,0.5347,0.7962,頸横動脈
-gray507_plate,24,suprascapular_artery,0.4405,0.8677,肩甲上動脈
+gray507_plate,24,suprascapular_artery,0.53369,0.82567,肩甲上動脈
 gray507_plate,25,vagus_nerve,0.6158,0.6532,迷走神経
 gray507_plate,26,phrenic_nerve,0.5709,0.6274,横隔神経
 gray507_plate,27,hypoglossal_nerve,0.7188,0.4784,舌下神経
@@ -289,7 +289,7 @@ gray409_heb_plate,14,external_oblique,0.7725,0.7198,外腹斜筋
 gray409_heb_plate,15,serratus_anterior,0.8362,0.4988,前鋸筋
 gray409_heb_plate,16,thoracolumbar_fascia,0.5902,0.7439,胸腰筋膜
 gray409_heb_plate,17,clavicle,0.7538,0.2634,鎖骨
-gray409_heb_plate,18,scapula,0.8065,0.3242,肩甲骨
+gray409_heb_plate,18,pdf_kaibo3_1_c557ea56ae,0.80650,0.32420,肩甲棘
 gray409_heb_plate,19,hip_bone,0.3639,0.8628,寛骨
 gray409_heb_plate,20,sacrum,0.4825,0.9645,仙骨
 thigh_muscles_front_plate,1,quadratus_lumborum,0.4862,0.1055,腰方形筋
@@ -395,7 +395,7 @@ gray523_plate,2,clavicle,0.62081,0.19675,鎖骨
 gray523_plate,3,axillary_artery,0.53148,0.36333,腋窩動脈
 gray523_plate,4,thoracoacromial_artery,0.57247,0.27500,胸肩峰動脈
 gray523_plate,5,lateral_thoracic_artery,0.63104,0.44500,外側胸動脈
-gray523_plate,6,subscapular_artery,0.51245,0.46333,肩甲下動脈
+gray523_plate,6,subscapular_artery,0.55068,0.52730,肩甲下動脈
 gray523_plate,7,thoracodorsal_artery,0.60029,0.60167,胸背動脈
 gray523_plate,8,brachial_artery,0.25573,0.62739,上腕動脈
 gray523_plate,9,brachial_plexus,0.48148,0.46578,腕神経叢
@@ -569,12 +569,12 @@ gray551_plate,7,sural_artery,0.44727,0.18667,腓腹動脈
 gray551_plate,8,flexor_digitorum_longus,0.25818,0.55000,長趾屈筋
 gray551_plate,9,flexor_hallucis_longus,0.64000,0.45444,長母趾屈筋
 gray551_plate,10,calcaneus,0.32835,0.94988,踵骨
-gray551_plate,11,calcaneal_branch,0.34742,0.95921,踵骨枝
+gray551_plate,11,calcaneal_branch,0.41877,0.95066,踵骨枝
 gray553_plate,1,inferior_lateral_genicular_artery,0.43000,0.12000,下外側膝動脈
 gray553_plate,2,inferior_medial_genicular_artery,0.63000,0.16167,下内側膝動脈
 gray553_plate,3,anterior_tibial_artery,0.48601,0.41841,前脛骨動脈
 gray553_plate,4,dorsalis_pedis_artery,0.57000,0.74500,足背動脈
-gray553_plate,5,arcuate_artery,0.53846,0.82051,弓状動脈
+gray553_plate,5,arcuate_artery,0.51395,0.82145,弓状動脈
 gray553_plate,6,deep_plantar_branch,0.58000,0.83167,深足底枝
 gray553_plate,7,lateral_tarsal_artery,0.43000,0.77667,外側足根動脈
 gray553_plate,8,extensor_digitorum_longus,0.34000,0.43667,長趾伸筋

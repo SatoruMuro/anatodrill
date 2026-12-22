@@ -49,7 +49,7 @@ export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label:
   { value: 'all', label: 'すべて' },
   { value: 'text', label: '用語問題' },
   { value: 'image', label: '画像問題' },
-  { value: 'numbered_plate', label: '番号付き図版' },
+  { value: 'numbered_plate', label: '図版問題（丸で表示）' },
   { value: 'hotspot', label: 'ホットスポット' },
 ];
 

@@ -38,7 +38,7 @@ function questionTypeLabel(type: Question['type']): string {
     return '画像同定問題';
   }
   if (type === 'image_number_mcq') {
-    return '番号図選択';
+    return '図版問題';
   }
   if (type === 'image_label_mcq') {
     return '画像選択';
@@ -80,14 +80,17 @@ export function QuestionCard({
   const answerTerm = termsById.get(question.answerTermId);
   const imageCredit = question.imageId ? imagesById.get(question.imageId) : undefined;
   const imagePath = imageCredit?.file ?? question.image;
-  const displayPrompt = question.prompt.trim() || 'この構造物はどれか。';
+  const isPlate = question.type === 'image_number_mcq';
+  const displayPrompt = isPlate ? '丸で示した構造はどれか。' : question.prompt.trim() || 'この構造物はどれか。';
   const targetPlateLabel =
     imageCredit?.labels.find((label) => label.label === question.targetLabel) ??
     imageCredit?.labels.find((label) => label.termId === question.answerTermId);
   const showAnswerPrompt = Boolean(imagePath) && ANSWER_PROMPT_QUESTION_TYPES.has(question.type);
-  const answerPrompt = question.type === 'image_number_mcq' && targetPlateLabel
-    ? `「${targetPlateLabel.label}」で示す構造はどれか？`
-    : displayPrompt.replace(/か。$/, 'か？');
+  const answerPrompt = displayPrompt.replace(/か。$/, 'か？');
+  // Keep the numbered reference in the question browser, outside the quiz.
+  const explanation = isPlate
+    ? question.explanation?.replace(/^番号\d+は.+?を示しています。/, '')
+    : question.explanation;
   const [answerState, setAnswerState] = useState<AnswerState | null>(null);
 
   const choices = useMemo(() => {
@@ -153,20 +156,17 @@ export function QuestionCard({
         <span>{questionTypeLabel(question.type)}</span>
       </div>
 
-      <h3>
-        {question.type === 'image_number_mcq' && targetPlateLabel
-          ? `図中の「${targetPlateLabel.label}」で示す構造はどれか。`
-          : displayPrompt}
-      </h3>
+      <h3>{displayPrompt}</h3>
 
       {imagePath ? (
         <ZoomableImage
           key={question.id}
-          target={question.type === 'image_number_mcq' ? targetPlateLabel : undefined}
+          target={isPlate ? targetPlateLabel : undefined}
         >
-          {question.type === 'image_number_mcq' && imageCredit ? (
+          {isPlate && imageCredit ? (
             <ImagePlate
               image={imageCredit}
+              targetOnly
               activeLabel={targetPlateLabel?.label}
               feedbackLabel={answerState ? targetPlateLabel?.label : undefined}
               altText="問題画像"
@@ -288,7 +288,7 @@ export function QuestionCard({
           <p>
             正答: <strong>{detailLabel(answerTerm)}</strong>
           </p>
-          <p>{question.explanation ?? answerTerm.explanation}</p>
+          <p>{explanation || answerTerm.explanation}</p>
           <button type="button" className="primary-button" onClick={onContinue}>
             {continueLabel}
           </button>
