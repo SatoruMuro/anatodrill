@@ -506,8 +506,8 @@ gray544_plate,3,superior_gluteal_artery,0.37418,0.15268,上殿動脈
 gray544_plate,4,inferior_gluteal_artery,0.35648,0.25874,下殿動脈
 gray544_plate,5,pdf_kaibo3_1_4ed9763d17,0.32755,0.33700,坐骨結節
 gray544_plate,6,popliteal_artery,0.33406,0.83000,膝窩動脈
-gray544_plate,7,superior_lateral_genicular_artery,0.26464,0.85800,上外側膝動脈
-gray544_plate,8,superior_medial_genicular_artery,0.41649,0.86600,上内側膝動脈
+gray544_plate,7,superior_medial_genicular_artery,0.26464,0.85800,上内側膝動脈
+gray544_plate,8,superior_lateral_genicular_artery,0.41649,0.86600,上外側膝動脈
 gray544_plate,9,sural_artery,0.29935,0.95000,腓腹動脈
 gray545_plate,1,femoral_artery,0.42800,0.57624,大腿動脈
 gray545_plate,2,femoral_vein,0.48400,0.59711,大腿静脈
