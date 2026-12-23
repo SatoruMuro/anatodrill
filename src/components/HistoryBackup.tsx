@@ -90,7 +90,7 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
       </section>
 
       <section className="warning-band">
-        学習履歴は現在のブラウザ内にのみ保存されます。ブラウザのデータ削除、別端末への移動、別ブラウザ利用に備えて定期的にエクスポートしてください。
+        学習履歴はこのブラウザに保存されます。週間ランキングの参加設定と完走記録はバックアップ対象外です。ブラウザのデータ削除、別端末への移動、別ブラウザ利用に備えて定期的にエクスポートしてください。
       </section>
 
       <section className="stat-grid" aria-label="保存済み学習データ">

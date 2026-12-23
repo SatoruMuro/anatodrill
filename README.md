@@ -4,7 +4,7 @@
 
 [Start the 10-question Challenge](https://satorumuro.github.io/anatodrill/?challenge=10)
 
-AnatoDrill is a browser-only self-study app for memorizing anatomy terminology with focused 10/20-question drills, weak-item and unlearned-item practice, filtered randomized drills, spaced repetition reviews, image-based questions, self-check tests, local backup, and PDF certificate generation. Drill, review, and test choices can be displayed in Japanese/English/Latin together, Japanese only, English only, or Latin only.
+AnatoDrill is a browser-based self-study app for memorizing anatomy terminology with focused 10/20-question drills, weak-item and unlearned-item practice, filtered randomized drills, spaced repetition reviews, image-based questions, self-check tests, local backup, and PDF certificate generation. Drill, review, and test choices can be displayed in Japanese/English/Latin together, Japanese only, English only, or Latin only.
 
 ## Tech Stack
 
@@ -16,7 +16,19 @@ AnatoDrill is a browser-only self-study app for memorizing anatomy terminology w
 - jsPDF certificate generation
 - Playwright responsive UI regression tests
 
-Studying and saving progress work entirely in the browser. Only an explicit question report contacts the optional Google Apps Script receiver. No learner account is required.
+Studying and saving progress work in the browser. No learner account is required. There are two separate Apps Script deployments, one for voluntary question reports and one for the weekly Challenge leaderboard.
+
+### Weekly Challenge leaderboard
+
+The existing 10-question Challenge draws ten different terms at random on each run. The tenth answer records a completion once. Partial runs, the review of missed answers, regular drills and tests have no effect on the leaderboard. A correct answer is worth one point. Equal totals share a rank and the next rank skips tied entries. The week starts Monday at 00:00 in Japan.
+
+The home page and result screen show local weekly totals even without participation. The public top three are read without an account or submission. Participants choose a nickname, review what will be published, and opt in. Joining from a result includes that run. Joining from Home starts with the next completion. Past private runs stay private. Participation continues across weeks until withdrawn. Use the same browser to withdraw before clearing site data. The separate weekly keys, including the random participant credential and pending submissions, are excluded from study backups.
+
+1. In a dedicated Apps Script project, paste `ranking/Code.gs` and run `setup` once. It creates a private spreadsheet and stores its ID in script properties. Never share the spreadsheet or set a sheet ID in Vite.
+2. Deploy as a versioned web app running as the owner with anonymous access. Configure the public /exec URL as `VITE_RANKING_URL`. Keep it separate from `VITE_REPORT_URL`. Without the ranking URL only local weekly totals are displayed.
+3. Validate with `node --test ranking/receiver.test.mjs`, build with `npm run build` and run `npm run test:ui`. The ranking tests intercept the network. For live checks use a test nickname, confirm that a score appears once and withdraw it before launch.
+4. Entries are aggregated from a private ledger. Each completion has a random ID, an integer score out of ten, the week, a display name and a browser credential. Only a weekly digest of the credential is stored on the server. The public list contains the nickname, correct count, run count and rank. Accuracy is computed from the counts. Withdrawal clears the nickname and results, with a revocation marker to reject pending submissions. Previous week rows are cleared on the first current-week request. Unconfirmed local submissions are retried with the same ID during that week only.
+5. This is an informal, self-reported activity board. There is no proof of identity or server-side exam proctoring. Multiple browsers can represent one person, and scores can be fabricated. Monitor usage and Apps Script quotas. To moderate an entry in the private weekly sheet, replace its first run ID with `left`, clear its name and score and remove any other rows with the same digest. The public read cache lasts at most 20 seconds.
 
 ### Question reports
 

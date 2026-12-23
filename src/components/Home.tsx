@@ -2,7 +2,8 @@ import type { DrillPreset, LearningData, Question, Term, ViewKey } from '../type
 import { APP_VERSION } from '../lib/constants';
 import { progressSummary } from '../lib/progress';
 import { formatDateTime } from '../lib/dates';
-import { choiceLanguageModeLabel } from '../lib/choiceLanguage';
+import { assetUrl } from '../lib/questions';
+import { Weekly } from './Weekly';
 
 interface HomeProps {
   terms: Term[];
@@ -13,115 +14,62 @@ interface HomeProps {
   onStartDrill: (preset: DrillPreset) => void;
 }
 
-export function Home({ terms, questions, data, onNavigate, onStartChallenge, onStartDrill }: HomeProps) {
+const icons = {
+  quiz: 'M4 5h16v14H4z M8 9h8M8 13h4',
+  plate: 'M3 4h18v16H3z M3 17l6-7 5 6 3-3 4 4 M16 8h.4',
+  weak: 'M4 20V9m6 11V4m6 16v-7m5 7H2',
+  review:'M3 11a9 9 0 1 1 2 7M3 5v6h6 M12 7v6l4 2',
+  test: 'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
+  history: 'M3 3v17h18 M6 15l5-5 3 3 6-8',
+};
+export function Home({terms, questions, data, onNavigate, onStartChallenge, onStartDrill}: HomeProps) {
   const summary = progressSummary(terms, data);
-  const latestAttempt = data.attempts[0];
-
+  const latest = data.attempts[0];
+  const actions = [
+    ['quiz','テーマ別に解く','部位・言語を選ぶ',()=>onNavigate('drill')],
+    ['plate','図版で学ぶ','番号から構造を確認',()=>onNavigate('plates')],
+    ['weak','苦手10問',summary.weak ? '苦手項目 '+summary.weak+'件' : '間違えた問題を優先',()=>onStartDrill('weak10')],
+    ['review','今日の復習',summary.due ? '復習の対象 '+summary.due+'件' : '今は復習なし',()=>onNavigate('review')],
+    ['test','セルフテスト','得点と結果を記録',()=>onNavigate('test')],
+    ['history','学習記録','履歴とバックアップ',()=>onNavigate('history')],
+  ] as const;
   return (
-    <main className="page-shell">
-      <section className="dashboard-intro">
-        <div>
-          <p className="eyebrow">AnatoDrill・基本編</p>
-          <h2>解剖学用語10問Challenge</h2>
-          <p className="challenge-copy">あなたは何問正解できる？</p>
-        </div>
-        <div className="intro-actions">
-          <button type="button" className="primary-button challenge-button" onClick={onStartChallenge}>
-            10問Challengeを開始
-          </button>
-          <button type="button" className="secondary-button" onClick={() => onStartDrill('weak10')}>
-            苦手10問
-          </button>
-          <button type="button" className="secondary-button" onClick={() => onNavigate('review')}>
-            今日の復習
-          </button>
-        </div>
-      </section>
-
-      <section className="stat-grid" aria-label="学習状況">
-        <article className="stat-card">
-          <span>収録用語</span>
-          <strong>{summary.total}</strong>
-        </article>
-        <article className="stat-card">
-          <span>出題数</span>
-          <strong>{questions.length}</strong>
-        </article>
-        <article className="stat-card attention">
-          <span>苦手項目</span>
-          <strong>{summary.weak}</strong>
-        </article>
-        <article className="stat-card attention">
-          <span>今日の復習</span>
-          <strong>{summary.due}</strong>
-        </article>
-        <article className="stat-card">
-          <span>習熟済み</span>
-          <strong>{summary.mastered}</strong>
-        </article>
-      </section>
-
-      <section className="content-grid two-columns">
-        <article className="panel">
-          <h3>学習メニュー</h3>
-          <p className="muted learning-note">
-            間隔反復で、忘れる頃にもう一度。進捗はこのブラウザに保存されます。
-          </p>
-          <div className="action-list">
-            <button type="button" onClick={() => onStartDrill('today10')}>
-              今日の10問
-            </button>
-            <button type="button" onClick={() => onStartDrill('weak10')}>
-              苦手10問
-            </button>
-            <button type="button" onClick={() => onNavigate('review')}>
-              期限が来た復習
-            </button>
-            <button type="button" onClick={() => onNavigate('test')}>
-              セルフチェックテスト
-            </button>
-            <button type="button" onClick={() => onNavigate('plates')}>
-              番号付き図版学習
-            </button>
-            <button type="button" onClick={() => onNavigate('history')}>
-              履歴とバックアップ
-            </button>
+    <main className="page-shell home">
+      <div className="home-grid">
+        <section className="cover">
+          <div className="cover-plate" aria-hidden="true">
+            <img src={assetUrl('/images/gray/clean/gray491_az_plate.png')} alt=""/>
           </div>
-        </article>
-
-        <article className="panel">
-          <h3>最近のテスト</h3>
-          {latestAttempt ? (
-            <dl className="compact-list">
-              <div>
-                <dt>完了日時</dt>
-                <dd>{formatDateTime(latestAttempt.completedAt)}</dd>
-              </div>
-              <div>
-                <dt>スコア</dt>
-                <dd>
-                  {latestAttempt.score}% / {latestAttempt.passed ? '合格' : '未合格'}
-                </dd>
-              </div>
-              <div>
-                <dt>受験者</dt>
-                <dd>{latestAttempt.name}</dd>
-              </div>
-              <div>
-                <dt>選択肢</dt>
-                <dd>{choiceLanguageModeLabel(latestAttempt.choiceLanguageMode)}</dd>
-              </div>
-            </dl>
-          ) : (
-            <p className="muted">テスト履歴はまだありません。</p>
-          )}
-          <p className="version-line">App version {APP_VERSION}</p>
-        </article>
-      </section>
-      <footer className="home-footer">
-        <button type="button" onClick={() => onNavigate('credits')}>
-          画像クレジット
-        </button>
+          <p className="cover-label">AnatoDrill　基本編</p>
+          <h2 aria-label="解剖学用語10問Challenge">解剖学用語<br/><em>10</em>問<span>Challenge</span></h2>
+          <p className="cover-copy">毎回ランダムに10問。<br/>何度でも挑戦できます。</p>
+          <button className="primary-button challenge-button" type="button" onClick={onStartChallenge}>
+            10問Challengeを開始
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>
+          </button>
+        </section>
+        <Weekly/>
+        <section className="learn-menu">
+          <h2>自分のペースで学ぶ</h2>
+          <div className="learn-buttons">{actions.map(([icon,title,note,click])=>(
+            <button key={icon} type="button" onClick={click}>
+              <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true"><path d={icons[icon]}/></svg>
+              <span>{title}<small>{note}</small></span>
+            </button>
+          ))}</div>
+        </section>
+        <section className="home-progress">
+          <h2>学習状況</h2>
+          <div><span>学習した用語</span><b>{summary.answered.toLocaleString('ja-JP')} 語</b></div>
+          <div><span>習熟済み</span><b>{summary.mastered.toLocaleString('ja-JP')} 語</b></div>
+          {latest && <div><span>前回のテスト<small>{formatDateTime(latest.completedAt)}</small></span><b>{latest.score}%</b></div>}
+          <p>学習履歴はこのブラウザに保存されます。</p>
+        </section>
+      </div>
+      <footer className="home-meta">
+        <span>収録 {summary.total.toLocaleString('ja-JP')}語　全{questions.length.toLocaleString('ja-JP')}問</span>
+        <button type="button" onClick={()=>onNavigate('credits')}>画像クレジット</button>
+        <span>v{APP_VERSION}</span>
       </footer>
     </main>
   );

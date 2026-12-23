@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type {
   AnatomyImage,
   AnswerRecord,
@@ -24,6 +24,8 @@ import {
   type DrillRegion,
 } from '../lib/drill';
 import { buildChallengeXShareUrl } from '../lib/testShare';
+import { finishChallenge, type Run } from '../lib/weekly';
+import { Weekly } from './Weekly';
 import { QuestionCard } from './QuestionCard';
 
 interface DrillModeProps {
@@ -57,6 +59,7 @@ export function DrillMode({
   const [index, setIndex] = useState(0);
   const [started, setStarted] = useState(challengeMode);
   const [completed, setCompleted] = useState(false);
+  const finished = useRef<Run | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectQuestionIds, setIncorrectQuestionIds] = useState<string[]>([]);
   const [reviewingIncorrect, setReviewingIncorrect] = useState(false);
@@ -95,6 +98,8 @@ export function DrillMode({
   };
 
   const restart = () => {
+    finished.current = null;
+    window.scrollTo(0, 0);
     const nextQueue = createQueue();
     setQueue(nextQueue);
     setSessionId((value) => value + 1);
@@ -124,6 +129,10 @@ export function DrillMode({
       setCorrectCount((value) => value + 1);
     } else {
       setIncorrectQuestionIds((current) => [...current, record.questionId]);
+    }
+    // The last answer completes the run even if the result page is never opened.
+    if (challengeMode && !reviewingIncorrect && queue.length === 10 && index === 9 && !finished.current) {
+      finished.current = finishChallenge(correctCount + Number(record.correct));
     }
     onRecordAnswer(record);
   };
@@ -211,6 +220,7 @@ export function DrillMode({
               <strong>{correctCount}</strong><span>/ 10</span>
             </p>
             <p className="challenge-result-message">{challengeMessage(correctCount)}</p>
+            {finished.current && <Weekly current={finished.current} />}
             <div className="button-row challenge-actions">
               {incorrectQuestionIds.length ? (
                 <button type="button" className="primary-button" onClick={reviewIncorrect}>
@@ -286,7 +296,11 @@ export function DrillMode({
         choiceLanguageMode={choiceLanguageMode}
         continueLabel={index + 1 === queue.length ? '完了' : '次へ'}
         onAnswer={recordSessionAnswer}
-        onContinue={() => index + 1 >= queue.length ? setCompleted(true) : setIndex((value) => value + 1)}
+        onContinue={() => {
+          window.scrollTo(0, 0);
+          if (index + 1 >= queue.length) setCompleted(true);
+          else setIndex((value) => value + 1);
+        }}
       />
     </main>
   );
