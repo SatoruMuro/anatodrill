@@ -655,8 +655,8 @@ pdf_kaibo3_1_506af1335e,中篩骨蜂巣,,,bone,general,pdf_reference_terms,kaibo
 pdf_kaibo3_1_56eb8e11a5,後篩骨蜂巣,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_b4de184297,眼窩板,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_ad72d7c051,最上鼻甲介,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_7dbaab4a7f,上鼻甲介,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_f69e62fdbe,中鼻甲介,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_7dbaab4a7f,上鼻甲介,superior nasal concha,concha nasalis superior,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_f69e62fdbe,中鼻甲介,middle nasal concha,concha nasalis media,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_3b0942b019,篩骨胞,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_8de2c39c5c,篩骨漏斗,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_39c79210d7,半月裂孔,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1554,7 +1554,7 @@ pdf_kaibo4_40e3ae3b03,関節筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf 
 pdf_kaibo4_6028dbaaa8,骨格筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_134999b606,外転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_1a63b1499e,内転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_b57dc802ed,回旋筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_b57dc802ed,回旋筋,rotatores,musculi rotatores,muscle,back,basic_muscle,画面左上の短い束と、その下の多裂筋、右の半棘筋を、いくつの椎骨にまたがるかで比べましょう。印は短回旋筋で、そのすぐ上には長回旋筋も描かれています。
 pdf_kaibo4_3731f2b67c,屈筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_f2614a930a,伸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_5992079c44,回内筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1595,7 +1595,7 @@ pdf_kaibo4_e7965c8cfd,後頭筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf 
 pdf_kaibo4_20e626d45d,側頭頭頂筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_3bc147dd8d,帽状腱膜,epicranial aponeurosis,galea aponeurotica,fascia,head and neck,basic_head,頭頂部を覆い、前頭筋と後頭筋を結びます。
 pdf_kaibo4_c14012539a,鼻根筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_98acce17bb,鼻筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_98acce17bb,鼻筋,nasalis,musculus nasalis,muscle,head and neck,basic_muscle,鼻根から鼻尖へ視線を下ろすと、鼻の側面に三角形の筋束が広がります。鼻翼のすぐ上と、眉間に続く鼻根の部分を区別します。
 pdf_kaibo4_c7cd8456e5,鼻翼部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_0ecf095d2b,翼部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_dff201d986,鼻中隔下制筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1612,17 +1612,17 @@ pdf_kaibo4_ebdb48c6ec,後耳介筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_3c7ad64ba3,口輪筋,Orbicularis oris muscle,Musculus orbicularis oris,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_b3d790eb63,縁部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9e2487be08,唇部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_c234d23b94,口角下制筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_c234d23b94,口角下制筋,depressor anguli oris,musculus depressor anguli oris,muscle,head and neck,basic_muscle,下顎の縁から口角へ線維をたどります。口角のすぐ下に頂点があり、内側には下唇へ向かう別の筋が見えます。
 pdf_kaibo4_82a19bb5a1,オトガイ横筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_00e64a106f,笑筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_00e64a106f,笑筋,risorius,musculus risorius,muscle,head and neck,basic_muscle,口角から耳の方向へ、口裂とほぼ同じ高さで始まる細い束を追います。頬骨から斜めに下りてくる太い大頬骨筋と比べてみます。
 pdf_kaibo4_be206d3002,大頬骨筋,zygomaticus major,musculus zygomaticus major,muscle,head and neck,basic_muscle,頬骨から口角に向かいます。
 pdf_kaibo4_448e904600,小頬骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ff0fd63788,上唇挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_12ebf21af0,眼窩下筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_8afd515d25,上唇鼻翼挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_4473784b28,眼角筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_136efa45ec,下唇下制筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_bee6f76056,口角挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_136efa45ec,下唇下制筋,depressor labii inferioris,musculus depressor labii inferioris,muscle,head and neck,basic_muscle,中央下方にある左右一対のオトガイ筋を見つけます。そのすぐ外側で、斜め上内側へ向かう筋線維が下唇の口輪筋と重なっています。
+pdf_kaibo4_bee6f76056,口角挙筋,levator anguli oris,musculus levator anguli oris,muscle,head and neck,basic_muscle,上唇の外側端から目を上げると、頬筋の手前で上顎骨へ向かう扇状の筋があります。さらに外側には咬筋が見えます。
 pdf_kaibo4_a11d6fbf10,犬歯筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9a0e3e52b9,口角筋軸,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_e8046f5ece,頬筋,Buccinator muscle,Musculus buccinator,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1645,8 +1645,8 @@ pdf_kaibo4_d49069201e,頸部の筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_60dab04833,広頸筋,platysma,platysma,muscle,head and neck,pdf_reference_terms,広頸筋は頸部前面の浅層に広がる皮筋です。
 pdf_kaibo4_a9ee8135f7,頸長筋,longus colli,musculus longus colli,muscle,head and neck,basic_muscle,頸椎から上部胸椎の前面に沿います。
 pdf_kaibo4_3f2f8364b5,頭長筋,longus capitis,musculus longus capitis,muscle,head and neck,basic_muscle,頸椎の横突起から後頭骨底部に向かいます。
-pdf_kaibo4_0b217410c1,前頭直筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_d0e74fe6d9,外側頭直筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_0b217410c1,前頭直筋,rectus capitis anterior,musculus rectus capitis anterior,muscle,neck,basic_muscle,画面右の環椎横突起から内上方へ、後頭骨の下面に向かう短い赤い筋束を追います。さらに外側の束と、中央の太い頭長筋を見比べてください。
+pdf_kaibo4_d0e74fe6d9,外側頭直筋,rectus capitis lateralis,musculus rectus capitis lateralis,muscle,neck,basic_muscle,画面左で環椎横突起の白い部分から上を見ます。すぐ上の短い赤い筋と、もっと下から後頭骨へ向かう太い頭長筋を区別します。
 pdf_kaibo4_32702b2d32,前斜角筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_18dd5e514e,中斜角筋,middle scalene muscle,musculus scalenus medius,muscle,head and neck,basic_muscle,前斜角筋の後方で第1肋骨に付きます。
 pdf_kaibo4_f1c3a46831,後斜角筋,posterior scalene muscle,musculus scalenus posterior,muscle,head and neck,basic_muscle,頸椎の横突起から第2肋骨に向かいます。
@@ -1670,7 +1670,7 @@ omohyoid_muscle,肩甲舌骨筋,omohyoid muscle,musculus omohyoideus,muscle,head
 pdf_kaibo4_1a191a0acd,上腹,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_4eb22efa62,下腹,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9b49565a15,胸骨甲状筋,sternothyroid muscle,musculus sternothyroideus,muscle,head and neck,basic_muscle,胸骨柄から甲状軟骨に向かいます。
-pdf_kaibo4_e864cf9894,甲状舌骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_e864cf9894,甲状舌骨筋,thyrohyoid,musculus thyrohyoideus,muscle,neck,basic_muscle,下顎の下で顎二腹筋の中間腱を探すと、すぐ下に舌骨があります。そこから下へ、斜めに走る肩甲舌骨筋と、奥の短い甲状舌骨筋を見比べます。
 pdf_kaibo4_583bd98bff,甲状腺挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_81fa895f49,頸筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_292e4b8f1e,胸骨上鮎,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1684,12 +1684,12 @@ pdf_kaibo4_36285eae06,背部の筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_0f3ec52d04,水平部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9dc6cea691,横行部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_2bc4ea004e,上行部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_b1d4741273,項横筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_b1d4741273,項横筋,transversus nuchae,musculus transversus nuchae,muscle,back,basic_muscle,頭半棘筋の上端に注目すると、筋束の方向が急に横向きになる細い帯があります。この図では、後頭部から耳の方へ向かう項横筋が描かれています。
 pdf_kaibo4_311b8b6e93,広背筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_7e81b73b2b,大菱形筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_bcbb5ea91b,小菱形筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_26d51ac125,肩甲挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_7462a08194,上後鋸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_7462a08194,上後鋸筋,serratus posterior superior,musculus serratus posterior superior,muscle,back,basic_muscle,画面左の菱形筋に対応する位置を右側で探します。画面右では上位肋骨へ向かう上後鋸筋と、ずっと下で下位肋骨へ向かう下後鋸筋の走行が対照的です。
 pdf_kaibo4_d577eb175d,下後鋸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_0a0713a65d,腰外側横突間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_0f0c46d64a,後部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1701,7 +1701,7 @@ pdf_kaibo4_7e216b6efe,固有背筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_cecd2fe824,棘横突筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_49d1afc2ec,板状筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_0f32d239a8,頭板状筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_a7f8c6925d,頸板状筋,splenius cervicis,musculus splenius cervicis,muscle,head and neck,pdf_reference_terms,頸板状筋は頸部後面にある板状筋の一つです。
+pdf_kaibo4_a7f8c6925d,頸板状筋,splenius cervicis,musculus splenius cervicis,muscle,back,basic_muscle,左右の耳の間を見ます。画面右では、正中に近い頭半棘筋の外側に斜めに走る板状筋が見えます。外側から上がる肩甲挙筋との境を追ってみましょう。
 pdf_kaibo4_492745467f,脊柱起立筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_a6696c3651,脊柱起立筋腱膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_2dfafa9bfa,筋間中隔,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1711,11 +1711,11 @@ pdf_kaibo4_56178b0bb8,腰部,,,muscle,general,pdf_reference_terms,kaibo4.pdf か
 pdf_kaibo4_b2c9a02dd7,脊柱起立筋腰,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_265223aeff,部の外側部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_981d3552c6,胸部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_9cbe85adf2,頸腸肋筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_9cbe85adf2,頸腸肋筋,iliocostalis cervicis,musculus iliocostalis cervicis,muscle,back,basic_muscle,図の下端から第2肋骨を探します。そこから頸部へ向かう筋のうち、頸最長筋と後斜角筋の間の細い束を上へたどります。
 pdf_kaibo4_4c93bb1d2b,最長筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_d541b7dfde,胸最長筋,longissimus thoracis,musculus longissimus thoracis,muscle,back,basic_muscle,胸部で棘筋と腸肋筋の間にあります。
 pdf_kaibo4_0544883121,部の内側部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_6513f3594e,頸最長筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_6513f3594e,頸最長筋,longissimus cervicis,musculus longissimus cervicis,muscle,back,basic_muscle,耳の後方まで続く頭最長筋を先に見つけます。隣で頸椎へ向かう筋束を追い、さらに外側の肋骨から上がる束と比べます。
 pdf_kaibo4_1ed7f49215,頭最長筋,longissimus capitis,musculus longissimus capitis,muscle,head and neck,basic_muscle,頸部の後外側を上行し、乳様突起に付きます。
 pdf_kaibo4_fe9ef26794,棘筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ff6fd51434,胸棘筋,spinalis thoracis,musculus spinalis thoracis,muscle,back,basic_muscle,胸椎の棘突起に沿う脊柱起立筋の内側部です。
@@ -1733,11 +1733,11 @@ pdf_kaibo4_3118ada6e7,頸多裂筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_7c1f3a7643,腰回旋筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9618a270ab,胸回旋筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ca39759548,頸回旋筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_c541d44d88,棘間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_c541d44d88,棘間筋,interspinales,musculi interspinales,muscle,back,basic_muscle,画面右の白い項靱帯を目印に、そのすぐ前を上から下へ見ます。各棘突起の間に短い赤い筋束が繰り返し現れます。
 pdf_kaibo4_5d64655ce4,腰棘間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_abfa3b4680,胸棘間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_95271aa024,頸棘間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_04a633c6ee,横突間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_04a633c6ee,横突間筋,intertransversarii,musculi intertransversarii,muscle,back,basic_muscle,画面右の棘突起から視線を左へ移します。横突起の前後の結節に沿い、前と後ろに分かれた小さな筋束が上下に連なっています。
 pdf_kaibo4_61577a32f2,腰内側横突間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_42f96860fa,胸横突間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_079f29d537,頸内側後横突間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1753,16 +1753,16 @@ pdf_kaibo4_d65ab640c6,鎖骨部,,,muscle,general,pdf_reference_terms,kaibo4.pdf 
 pdf_kaibo4_f57a285979,胸肋部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_1173676571,腹部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_29692a2b6c,小胸筋,pectoralis minor,musculus pectoralis minor,muscle,upper limb,basic_muscle,大胸筋の深層で肋骨から烏口突起に向かいます。
-pdf_kaibo4_1abbc62181,鎖骨下筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_1abbc62181,鎖骨下筋,subclavius,musculus subclavius,muscle,thorax,basic_muscle,胸骨の上端から画面左へ鎖骨をたどります。そのすぐ下に、第1肋骨から斜め外側へ伸びる短い筋があります。下方で肋骨から集まる小胸筋とは向きが異なります。
 pdf_kaibo4_5f4e69bb03,前鋸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_b5d7898659,肋骨挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_7d2748eeca,長肋骨挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_d03fc23c62,短肋骨挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_7d2748eeca,長肋骨挙筋,levatores costarum longi,musculi levatores costarum longi,muscle,back,basic_muscle,一つ上の短い束と、印から外下方に延びる束を見比べます。長肋骨挙筋は途中で肋骨を一つまたぎ、さらに下で終わります。
+pdf_kaibo4_d03fc23c62,短肋骨挙筋,levatores costarum breves,musculi levatores costarum breves,muscle,back,basic_muscle,画面右の脊柱に沿って白い起点を探します。そこから外下方へ短く開き、次の肋骨で止まる筋束です。さらに下の長い束と比べます。
 pdf_kaibo4_521fd20b72,外肋間筋,external intercostal muscles,musculi intercostales externi,muscle,thorax,basic_muscle,隣り合う肋骨の間を前下方へ走ります。
 pdf_kaibo4_979347e4d4,内肋間筋,internal intercostal muscles,musculi intercostales interni,muscle,thorax,basic_muscle,外肋間筋の深層を後下方へ走ります。
 pdf_kaibo4_ddf3adaf72,最内肋間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_31c96e6ce7,肋下筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_1d32a3bcf4,胸横筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_31c96e6ce7,肋下筋,subcostals,musculi subcostales,muscle,thorax,basic_muscle,中央の椎体から外側に肋骨をたどります。画面右下では、一つの肋間に収まる筋の表面を、肋下筋がより長く斜めに横切ります。
+pdf_kaibo4_1d32a3bcf4,胸横筋,transversus thoracis,musculus transversus thoracis,muscle,thorax,basic_muscle,中央の胸骨下部から外上方に向かう筋束をたどります。肋骨の間を埋める筋の上を、数本の束が斜めに横切っています。
 pdf_kaibo4_9fb0cf901a,胸筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_6dbd6c3735,鎖骨胸筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_25a995a2fa,胸内筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1788,7 +1788,7 @@ pdf_kaibo4_193e700583,腹部の筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_1292db4ecb,腹直筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_b0391787ba,腱画,tendinous intersections,intersectiones tendineae,fascia,abdomen,basic_trunk,腹直筋を横切る腱性の帯です。
 pdf_kaibo4_71a6b917f2,腹直筋鞘,rectus sheath,vagina musculi recti abdominis,fascia,abdomen,basic_trunk,側腹筋の腱膜が腹直筋を包みます。
-pdf_kaibo4_45d7d9ac28,錐体筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_45d7d9ac28,錐体筋,pyramidalis,musculus pyramidalis,muscle,abdomen,basic_muscle,腹直筋を恥骨までたどると、その手前に小さな三角形が重なります。恥骨側に底があり、上方の白線へ向かって幅が狭くなります。
 pdf_kaibo4_76219e7060,外腹斜筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_7d1f51aefb,鼡径靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_b054894fe2,裂孔靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1799,7 +1799,7 @@ pdf_kaibo4_6bb542eb27,内側脚,,,muscle,general,pdf_reference_terms,kaibo4.pdf 
 pdf_kaibo4_34c3e77824,外側脚,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_30df2ae045,脚間線維,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ff7e93bc63,内腹斜筋,internal abdominal oblique muscle,musculus obliquus internus abdominis,muscle,general,basic_muscle,内腹斜筋は外腹斜筋と腹横筋の間にあります。腸骨稜から起こる筋束の多くは上内側に向かいます。
-pdf_kaibo4_ff52a57377,精巣挙筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_ff52a57377,精巣挙筋,cremaster,musculus cremaster,muscle,abdomen,basic_muscle,恥骨のすぐ外側を左右で見比べると、下方へ続く細い赤い束があります。白線に向かう錐体筋と線維の向きが違います。
 pdf_kaibo4_7da8063f2b,挙睾筋♂,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_510095c401,腹横筋,transversus abdominis muscle,musculus transversus abdominis,muscle,general,basic_muscle,腹横筋は側腹壁の平たい三層の筋のうち最も深く、中部では筋束がほぼ横に走ります。
 pdf_kaibo4_110f3b158d,鼡径鎌,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1874,7 +1874,7 @@ pdf_kaibo4_3cc8e329de,腸骨尾骨筋,,,muscle,general,pdf_reference_terms,kaibo
 pdf_kaibo4_d9de474f70,肛門挙筋腱弓,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_35c051f13c,尿生殖裂孔,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_1ecfd0efed,坐骨尾骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_5f2be1b4a9,尾骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_5f2be1b4a9,尾骨筋,coccygeus,musculus coccygeus,muscle,pelvis,basic_muscle,画面右の仙骨に沿って下へ目を移すと、梨状筋の下に小さな扇があります。下方の白い仙結節靱帯と、赤い筋束の向きを見比べます。
 pdf_kaibo4_66083af85b,外肛門括約筋,external anal sphincter,musculus sphincter ani externus,muscle,pelvis,basic_muscle,肛門管を外から囲む骨格筋です。
 pdf_kaibo4_6e6ddc8a84,皮下部,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ed44595cf4,肛門尾骨靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1899,7 +1899,7 @@ pdf_kaibo4_62e99c9430,棘下筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf 
 pdf_kaibo4_360bb58873,棘下筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_63b683f2f4,小円筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_175d994f73,大円筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_f552674687,肩甲下筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_f552674687,肩甲下筋,subscapularis,musculus subscapularis,muscle,upper limb,basic_muscle,肩甲骨の内側縁から上腕骨へ目を移すと、扇状の筋束が集まります。すぐ下の大円筋との間に細いすき間が見えます。
 pdf_kaibo4_88cc90a212,長頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_63b913463b,短頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ce56779fd8,上腕二頭筋腱膜,bicipital aponeurosis,aponeurosis bicipitalis,fascia,upper limb,basic_upper,上腕二頭筋の遠位から内側へ広がります。
@@ -1934,7 +1934,7 @@ pdf_kaibo4_2cfbd528ca,長母指外転筋,abductor pollicis longus,musculus abduc
 pdf_kaibo4_270b2d1cce,短母指伸筋,extensor pollicis brevis,musculus extensor pollicis brevis,muscle,upper limb,pdf_reference_terms,短母指伸筋は母指を伸展する前腕後面の筋です。
 pdf_kaibo4_91b9d7a60c,長母指伸筋,extensor pollicis longus,musculus extensor pollicis longus,muscle,upper limb,basic_muscle,母指の末節骨の背側に腱を送ります。
 pdf_kaibo4_42f15c413e,示指伸筋,extensor indicis,musculus extensor indicis,muscle,upper limb,basic_muscle,前腕後面の深層から示指の背側へ向かいます。
-pdf_kaibo4_a90568af7d,短掌筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_a90568af7d,短掌筋,palmaris brevis,musculus palmaris brevis,muscle,upper limb,basic_muscle,手掌中央の白い扇を見つけ、その小指側の縁をたどります。小指の方向に伸びる腱膜と、そこから皮膚へ横に走る赤い筋束の向きを比べてください。
 pdf_kaibo4_ebc4907eaf,短母指外転筋,abductor pollicis brevis,musculus abductor pollicis brevis,muscle,upper limb,basic_muscle,母指球の浅層で母指基節骨に向かいます。
 pdf_kaibo4_eb406ed874,短母指屈筋,flexor pollicis brevis,musculus flexor pollicis brevis,muscle,upper limb,pdf_reference_terms,短母指屈筋は母指を屈曲する母指球筋の一つです。
 pdf_kaibo4_3047d4de24,浅頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1947,7 +1947,7 @@ pdf_kaibo4_0a774284e6,短小指屈筋,flexor digiti minimi brevis of hand,muscul
 pdf_kaibo4_239903b03d,小指対立筋,opponens digiti minimi of hand,musculus opponens digiti minimi manus,muscle,upper limb,basic_muscle,小指球の深層で第5中手骨に付きます。
 pdf_kaibo4_f0e258dc75,手の虫様筋,lumbricals of hand,musculi lumbricales manus,muscle,upper limb,basic_muscle,手掌で深指屈筋の腱から起こります。
 pdf_kaibo4_10a0470fb9,手の背側骨間筋,dorsal interossei of hand,musculi interossei dorsales manus,muscle,upper limb,basic_muscle,隣り合う中手骨の間を占める4筋です。
-pdf_kaibo4_87c1985788,掌側骨間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_87c1985788,掌側骨間筋,palmar interossei,musculi interossei palmares,muscle,upper limb,basic_muscle,母指は画面右です。第2・4・5中手骨に沿う3本は、それぞれ中指を向く側に寄っています。中指自身にはこの図の筋は付きません。
 pdf_kaibo4_d27461ad4d,腋窩筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_5984a40255,腋窩提靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_0ab3610e94,三角筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1987,7 +1987,7 @@ pdf_kaibo4_bd4c677eee,小殿筋,gluteus minimus,musculus gluteus minimus,muscle,
 pdf_kaibo4_eb025186e5,殿筋腱膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_f186170452,大腿筋膜張筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_23b7548441,梨状筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_24fbc4b8ce,内閉鎖筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_24fbc4b8ce,内閉鎖筋,obturator internus,musculus obturatorius internus,muscle,pelvis,basic_muscle,画面左の恥骨結合面から右の坐骨の方へ、扇のように集まる線維をたどります。上縁には閉鎖管があり、後方には梨状筋と尾骨筋が並びます。
 pdf_kaibo4_cc9ba76071,上双子筋,superior gemellus,musculus gemellus superior,muscle,lower limb,basic_muscle,内閉鎖筋腱の上側に沿います。
 pdf_kaibo4_7c62051bbb,下双子筋,inferior gemellus,musculus gemellus inferior,muscle,lower limb,basic_muscle,内閉鎖筋腱の下側に沿います。
 pdf_kaibo4_35496ac9ad,大腿方形筋,quadratus femoris,musculus quadratus femoris,muscle,lower limb,basic_muscle,坐骨結節から転子間稜へ横走します。
@@ -1997,7 +1997,7 @@ pdf_kaibo4_312da2d13b,大腿直筋,,,muscle,general,pdf_reference_terms,kaibo4.p
 pdf_kaibo4_02103359fb,直頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_53a5c94d7a,反転頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_a6d8ae43aa,外側広筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_1019cdffef,中間広筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_1019cdffef,中間広筋,vastus intermedius,musculus vastus intermedius,muscle,lower limb,basic_muscle,膝蓋骨の上で切り返された大腿直筋の腱を探します。その奥を上へたどると、外側広筋と内側広筋の間に中間広筋が見えます。
 pdf_kaibo4_4e405bbb34,内側広筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ef0771750d,膝関節筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_f87a5f2335,恥骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -2026,20 +2026,20 @@ pdf_kaibo4_e205497463,足底筋,plantaris,musculus plantaris,muscle,lower limb,b
 pdf_kaibo4_cea4cc789e,膝窩筋,popliteus,musculus popliteus,muscle,lower limb,basic_muscle,大腿骨外側顆から脛骨の後面に向かいます。
 pdf_kaibo4_ffd64ad78e,後脛骨筋,tibialis posterior,musculus tibialis posterior,muscle,lower limb,basic_muscle,下腿後面の深層から内果の後方へ腱を送ります。
 pdf_kaibo4_c440645d4c,長趾指屈筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_ca332b840d,短母趾指伸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_ca332b840d,短母趾伸筋,extensor hallucis brevis,musculus extensor hallucis brevis,muscle,lower limb,basic_muscle,足背に並ぶ赤い筋束のうち、最も母趾寄りの束をたどります。母趾の先まで続く長い腱と、基節骨に向かう短い腱を見比べてください。
 pdf_kaibo4_ee8c00255e,短趾指伸筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_310e6142b2,母趾指外転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_310e6142b2,母趾外転筋,abductor hallucis,musculus abductor hallucis,muscle,lower limb,basic_muscle,母趾は画面右にあります。踵から右の縁をたどり、中央で複数の腱に分かれる短趾屈筋と比べます。
 pdf_kaibo4_3de50bf33a,短母趾指屈筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_5dd6972b86,母趾指内転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_b163e94f34,小趾指外転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_b163e94f34,小趾外転筋,abductor digiti minimi of foot,musculus abductor digiti minimi pedis,muscle,lower limb,basic_muscle,画面左が小趾側です。踵のすぐ前から外側縁を上がると、幅広い白っぽい部分に続きます。その先に見える短小趾屈筋と区別します。
 pdf_kaibo4_dd98770bc0,第五中足骨外転筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_f86d8f971a,小趾指対立筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_f86d8f971a,小趾対立筋,opponens digiti minimi of foot,musculus opponens digiti minimi pedis,muscle,lower limb,basic_muscle,画面左で小趾外転筋の腱の断端を探し、そのすぐ下を見ます。短小趾屈筋の外側に、第5中足骨へ向かう細い束が描かれています。
 pdf_kaibo4_ffe1555a83,短小趾指屈筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_c4e8d22af0,短趾指屈筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9e061d841b,足底方形筋,quadratus plantae,musculus quadratus plantae,muscle,lower limb,basic_muscle,踵骨から長趾屈筋の腱に向かいます。
 pdf_kaibo4_21e4fe23ec,足の虫様筋,lumbricals of foot,musculi lumbricales pedis,muscle,lower limb,basic_muscle,足底で長趾屈筋の腱から起こります。
-pdf_kaibo4_dae24e9f4d,足の背側骨間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_bd3ba018ff,底側骨間筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_dae24e9f4d,足の背側骨間筋,dorsal interossei of foot,musculi interossei dorsales pedis,muscle,lower limb,basic_muscle,母趾を画面左に置いて見ると、隣り合う中足骨の間で、左右から中央に線維が集まります。第2趾へ向かう束が両側にあることにも注目します。
+pdf_kaibo4_bd3ba018ff,底側骨間筋,plantar interossei,musculi interossei plantares,muscle,lower limb,basic_muscle,母趾が画面右にあり、第1中足骨頭の下に種子骨が2つ見えます。第3〜5中足骨に沿う3本の筋はどれも第2趾側に寄っています。
 pdf_kaibo4_2cf3c13932,大腿筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_b940efb7d3,腸脛靱帯,iliotibial tract,tractus iliotibialis,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_8ec8eec85e,外側大腿筋間中隔,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -7183,10 +7183,10 @@ pdf_kaibo8_cd007357f3,ツチ骨隆起,,,sensory organ,general,pdf_reference_term
 pdf_kaibo8_830a311075,ツチ骨条,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_b182cdd22f,鼓膜臍,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_9a16890dec,線維軟骨輪,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_67caf426db,アブミ骨,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_67caf426db,アブミ骨,stapes,stapes,bone,head and neck,osteology_basic,長脚の先から小さな頭、前脚・後脚、そして底へとたどります。2本の脚の間には空間があり、底は前庭窓にはまります。
 pdf_kaibo8_a0c4e184fc,アブミ骨頭,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_2919c1e35e,アブミ骨底,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_7b775d53f7,キヌタ骨,incus,incus,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_7b775d53f7,キヌタ骨,incus,incus,bone,head and neck,osteology_basic,画面右へ突き出た短脚と、下へ伸びる長脚を見比べてください。長脚の先端はアブミ骨頭と向き合い、体はツチ骨頭に接します。
 pdf_kaibo8_7cdb3af645,キヌタ骨体,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_551ff5f95a,長脚,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_c764ae95a3,豆状突起,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
@@ -7515,10 +7515,10 @@ left_atrium,左心房,left atrium,atrium sinistrum,heart,thorax,basic_trunk,左�
 stomach,胃,stomach,gaster,viscera,abdomen,pdf_reference_terms,胃は食道と十二指腸の間にある消化管の器官です。
 gallbladder,胆嚢,gallbladder,vesica biliaris,viscera,abdomen,pdf_reference_terms,胆嚢は胆汁を貯留して濃縮する器官です。
 lateral_circumflex_femoral_artery,外側大腿回旋動脈,lateral circumflex femoral artery,arteria circumflexa femoris lateralis,vascular,lower limb,pdf_reference_terms,外側大腿回旋動脈は大腿深動脈から分岐して大腿近位部を走る動脈です。
-extensor_hallucis_longus,長母趾伸筋,extensor hallucis longus,musculus extensor hallucis longus,muscle,lower limb,pdf_reference_terms,長母趾伸筋は母趾を伸展する下腿前面の筋です。
+extensor_hallucis_longus,長母趾伸筋,extensor hallucis longus,musculus extensor hallucis longus,muscle,lower limb,basic_muscle,母趾は画面右です。末節骨へ続く腱を近位に追うと、下腿下部で前脛骨筋と長趾伸筋の間に細い筋腹が現れます。
 extensor_digitorum_longus,長趾伸筋,extensor digitorum longus,musculus extensor digitorum longus,muscle,lower limb,pdf_reference_terms,長趾伸筋は第2から第5趾を伸展する下腿前面の筋です。
 flexor_hallucis_longus,長母趾屈筋,flexor hallucis longus,musculus flexor hallucis longus,muscle,lower limb,pdf_reference_terms,長母趾屈筋は母趾を屈曲する下腿後面深層の筋です。
-flexor_digitorum_brevis,短趾屈筋,flexor digitorum brevis,musculus flexor digitorum brevis,muscle,lower limb,pdf_reference_terms,短趾屈筋は第2から第5趾を屈曲する足底の筋です。
+flexor_digitorum_brevis,短趾屈筋,flexor digitorum brevis,musculus flexor digitorum brevis,muscle,lower limb,basic_muscle,画面中央にある足底腱膜の白い断端を探します。その先の赤い筋腹は、第2〜5趾の方向へ分かれていきます。
 long_head_of_triceps_brachii,上腕三頭筋の長頭,long head of triceps brachii,caput longum musculi tricipitis brachii,muscle,upper limb,pdf_reference_terms,上腕三頭筋の長頭は肩甲骨から起こる上腕三頭筋の一部です。
 levator_veli_palatini,口蓋帆挙筋,levator veli palatini,musculus levator veli palatini,muscle,head and neck,pdf_reference_terms,口蓋帆挙筋は軟口蓋を挙上する筋です。
 tensor_veli_palatini,口蓋帆張筋,tensor veli palatini,musculus tensor veli palatini,muscle,head and neck,pdf_reference_terms,口蓋帆張筋は軟口蓋を緊張させる筋です。
@@ -7625,3 +7625,4 @@ core_sacral_nerves,仙骨神経,sacral nerves,nervi sacrales,nerve,spine,basic_t
 core_auditory_cortex,聴覚皮質,auditory cortex,cortex auditorius,brain,head and neck,pdf_reference_terms,聴覚情報の処理に関わる皮質です。
 core_somatosensory_cortex,体性感覚皮質,somatosensory cortex,cortex somatosensorius,brain,head and neck,pdf_reference_terms,体性感覚情報の処理に関わる皮質です。
 core_visual_cortex,視覚皮質,visual cortex,cortex visualis,brain,head and neck,pdf_reference_terms,視覚情報の処理に関わる皮質です。
+sobo_corrugator_supercilii,皺眉筋,corrugator supercilii,musculus corrugator supercilii,muscle,head and neck,basic_muscle,眉間から眼窩の上縁へ目を移します。眼裂を囲む輪状の線維とは異なる向きに、短い筋束が斜めに走ります。

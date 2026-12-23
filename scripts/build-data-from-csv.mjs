@@ -291,9 +291,11 @@ function addCorePlateQuestions(terms, images, questions, plateRows) {
     if (!image?.region || !label || image.labels.some(entry => entry.label === label)) {
       throw new Error(`${key}: unknown plate, missing region, or invalid label`);
     }
-    if (!term?.core || term.japanese !== note || !explanation || choices.length !== 4 ||
+    // A reviewed plate can mix core and extended vocabulary. Older rows default to core.
+    const scope = row.scope || 'core';
+    if (!term || scope !== (term.core ? 'core' : 'all') || term.japanese !== note || !explanation || choices.length !== 4 ||
         new Set(choices).size !== 4 || choices.some(id => !termHasCompleteNames(termsById.get(id)))) {
-      throw new Error(`${key}: check core answer, names, choices and explanation`);
+      throw new Error(`${key}: check answer scope, names, choices and explanation`);
     }
     const x = parseNumber(row.x, 'x', key);
     const y = parseNumber(row.y, 'y', key);
