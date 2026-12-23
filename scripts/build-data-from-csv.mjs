@@ -217,9 +217,11 @@ function buildTerms() {
   }));
 }
 
-function markCoreTerms(terms, questions) {
+function markCoreTerms(terms, questions, plateRows) {
   const termsById = new Map(terms.map(term => [term.id, term]));
   const answers = new Set(questions.map(question => question.answerTermId));
+  // These explicit answers are validated and added after vocabulary enrichment.
+  for (const row of plateRows) answers.add(row.termId);
   const rows = readCsv('core_terms.csv');
   for (const { termId, japanese } of rows) {
     const term = termsById.get(termId);
@@ -276,10 +278,10 @@ function addCorePractice(terms, questions) {
 
 // Some core terms only acquire their full names in addCorePractice. Load
 // these labels afterwards so existing plates keep their original choices.
-function addCorePlateQuestions(terms, images, questions) {
+function addCorePlateQuestions(terms, images, questions, plateRows) {
   const termsById = new Map(terms.map(term => [term.id, term]));
   const imagesById = new Map(images.map(image => [image.id, image]));
-  for (const row of readCsv('core_plate_labels.csv')) {
+  for (const row of plateRows) {
     const { imageId, label, termId, note, testSet, explanation } = row;
     const image = imagesById.get(imageId);
     const term = termsById.get(termId);
@@ -298,7 +300,7 @@ function addCorePlateQuestions(terms, images, questions) {
     image.labels.push({ label, termId, x, y, note });
     questions.push({
       id: generatedQuestionId(imageId, label, termId),
-      type: 'image_number_mcq', testSet, prompt: `図中の「${label}」で示す構造はどれか。`,
+      type: 'image_number_mcq', testSet, prompt: row.prompt?.trim() || `図中の「${label}」で示す構造はどれか。`,
       answerTermId: termId, choices, imageId, targetLabel: label, explanation, plateRegion: image.region,
     });
   }
@@ -647,9 +649,10 @@ try {
   const terms = buildTerms();
   const images = buildImages(terms);
   const questions = buildQuestions(terms, images);
-  markCoreTerms(terms, questions);
+  const plateRows = readCsv('core_plate_labels.csv');
+  markCoreTerms(terms, questions, plateRows);
   addCorePractice(terms, questions);
-  addCorePlateQuestions(terms, images, questions);
+  addCorePlateQuestions(terms, images, questions, plateRows);
   const testSets = buildTestSets();
 
   writeJson('terms.json', terms);

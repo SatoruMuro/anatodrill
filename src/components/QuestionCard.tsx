@@ -85,7 +85,12 @@ export function QuestionCard({
   const imageCredit = question.imageId ? imagesById.get(question.imageId) : undefined;
   const imagePath = imageCredit?.file ?? question.image;
   const isPlate = question.type === 'image_number_mcq';
-  const displayPrompt = isPlate ? '丸で示した構造はどれか。' : question.prompt.trim() || 'この構造物はどれか。';
+  // The quiz hides label numbers. Keep authored prompts, including questions about
+  // what passes through a marked opening, distinct from identifying the opening.
+  const prompt = question.prompt.trim();
+  const displayPrompt = isPlate && (!prompt || /^図中の「[0-9]+」で示す構造はどれか。$/.test(prompt))
+    ? '丸で示した構造はどれか。'
+    : prompt || 'この構造物はどれか。';
   const targetPlateLabel =
     imageCredit?.labels.find((label) => label.label === question.targetLabel) ??
     imageCredit?.labels.find((label) => label.termId === question.answerTermId);
