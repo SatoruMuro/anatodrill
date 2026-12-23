@@ -53,9 +53,12 @@ export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label:
   { value: 'hotspot', label: 'ホットスポット' },
 ];
 
-function matchesRegion(term: Term, region: DrillRegion): boolean {
+function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): boolean {
   if (region === 'all') return true;
   const value = term.region.trim().toLowerCase();
+  // A spinal illustration of the dura belongs with the spine. General terms
+  // remain available in the general filter as well as their plate region.
+  if (plateRegion && !(value === 'general' && region === 'general')) return plateRegion === region;
   const regions: Record<Exclude<DrillRegion, 'all'>, string[]> = {
     head_neck: ['head and neck', 'neck'],
     upper_limb: ['upper limb', 'shoulder'],
@@ -116,8 +119,7 @@ export function filterDrillQuestions(
       term &&
         (filters.scope !== 'core' || term.core) &&
         questionSupportsChoiceLanguage(question, filters.choiceLanguageMode, termsById) &&
-        (matchesRegion(term, filters.region) ||
-          (term.region === 'general' && question.plateRegion === filters.region)) &&
+        matchesRegion(term, filters.region, question.plateRegion) &&
         (filters.category === 'all' || categoryGroup(term) === filters.category) &&
         matchesQuestionFormat(question, filters.questionFormat),
     );

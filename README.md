@@ -89,6 +89,8 @@ The CSV build script is development-only. The deployed browser app still imports
 
 Every valid row in `image_labels.csv` automatically becomes one `image_number_mcq` unless an authored question already uses the same image/label pair. Generated choices prefer other structures on the same plate, and numbered questions are routed to head/neck, upper limb, lower limb, trunk, or muscle test sets from the answer term metadata.
 
+Use `content/csv/core_plate_labels.csv` for reviewed plates that depend on the vocabulary added by `core_practice.csv`. Register the image in `images.csv`, then enter each label once in the core plate file with its normalized coordinates, Japanese name, test set, three pipe-separated distractor IDs and explanation. These questions use the plate's region in drill filters. The text questions and their progress records remain available.
+
 More authoring details are in `docs/content-authoring.md`.
 
 After editing CSV content, a typical local review workflow is:

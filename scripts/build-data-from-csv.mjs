@@ -274,6 +274,36 @@ function addCorePractice(terms, questions) {
   }
 }
 
+// Some core terms only acquire their full names in addCorePractice. Load
+// these labels afterwards so existing plates keep their original choices.
+function addCorePlateQuestions(terms, images, questions) {
+  const termsById = new Map(terms.map(term => [term.id, term]));
+  const imagesById = new Map(images.map(image => [image.id, image]));
+  for (const row of readCsv('core_plate_labels.csv')) {
+    const { imageId, label, termId, note, testSet, explanation } = row;
+    const image = imagesById.get(imageId);
+    const term = termsById.get(termId);
+    const key = `core_plate_labels.csv: ${imageId}#${label}`;
+    const choices = [termId, ...parsePipeArray(row.distractors)];
+    if (!image?.region || !label || image.labels.some(entry => entry.label === label)) {
+      throw new Error(`${key}: unknown plate, missing region, or invalid label`);
+    }
+    if (!term?.core || term.japanese !== note || !explanation || choices.length !== 4 ||
+        new Set(choices).size !== 4 || choices.some(id => !termHasCompleteNames(termsById.get(id)))) {
+      throw new Error(`${key}: check core answer, names, choices and explanation`);
+    }
+    const x = parseNumber(row.x, 'x', key);
+    const y = parseNumber(row.y, 'y', key);
+    if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) throw new Error(`${key}: invalid position`);
+    image.labels.push({ label, termId, x, y, note });
+    questions.push({
+      id: generatedQuestionId(imageId, label, termId),
+      type: 'image_number_mcq', testSet, prompt: `図中の「${label}」で示す構造はどれか。`,
+      answerTermId: termId, choices, imageId, targetLabel: label, explanation, plateRegion: image.region,
+    });
+  }
+}
+
 function buildAuthoredQuestions() {
   return readCsv('questions.csv').map((row) => {
     const question = {
@@ -619,6 +649,7 @@ try {
   const questions = buildQuestions(terms, images);
   markCoreTerms(terms, questions);
   addCorePractice(terms, questions);
+  addCorePlateQuestions(terms, images, questions);
   const testSets = buildTestSets();
 
   writeJson('terms.json', terms);
