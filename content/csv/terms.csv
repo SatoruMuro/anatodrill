@@ -1992,7 +1992,7 @@ pdf_kaibo4_cc9ba76071,上双子筋,superior gemellus,musculus gemellus superior,
 pdf_kaibo4_7c62051bbb,下双子筋,inferior gemellus,musculus gemellus inferior,muscle,lower limb,basic_muscle,内閉鎖筋腱の下側に沿います。
 pdf_kaibo4_35496ac9ad,大腿方形筋,quadratus femoris,musculus quadratus femoris,muscle,lower limb,basic_muscle,坐骨結節から転子間稜へ横走します。
 pdf_kaibo4_be81fa49dc,縫工筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_7f8442f566,大腿四頭筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_7f8442f566,大腿四頭筋,quadriceps femoris,musculus quadriceps femoris,muscle,lower limb,basic_muscle,大腿直筋と内側広筋・外側広筋・中間広筋を合わせた名称です。
 pdf_kaibo4_312da2d13b,大腿直筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_02103359fb,直頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_53a5c94d7a,反転頭,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -2018,7 +2018,7 @@ pdf_kaibo4_7d20320a04,長母趾指伸筋,,,muscle,general,pdf_reference_terms,ka
 pdf_kaibo4_d5852faca5,長腓骨筋,fibularis longus,musculus fibularis longus,muscle,lower limb,basic_muscle,下腿外側を下り、腱は足底を横切ります。
 pdf_kaibo4_7c89e8f0a1,短腓骨筋,fibularis brevis,musculus fibularis brevis,muscle,lower limb,basic_muscle,下腿外側から第5中足骨底に腱を送ります。
 pdf_kaibo4_0936718212,下腿三頭筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_00f92ab6e3,腓腹筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_00f92ab6e3,腓腹筋,gastrocnemius,musculus gastrocnemius,muscle,lower limb,basic_muscle,下腿後面の浅層にあり、内側頭と外側頭が膝窩の下縁をつくります。
 pdf_kaibo4_586c923b8a,ヒラメ筋,soleus,musculus soleus,muscle,lower limb,basic_muscle,腓腹筋の深層で踵骨腱に続きます。
 pdf_kaibo4_d276ffad9c,踵骨腱,calcaneal tendon,tendo calcaneus,tendon,lower limb,basic_lower,下腿三頭筋と踵骨を結びます。
 pdf_kaibo4_424c100618,アキレス腱,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
