@@ -168,7 +168,7 @@ export function App() {
       {view === 'questions' ? (
         <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
       ) : null}
-      {view === 'plates' ? <PlateStudy images={images} termsById={termsById} /> : null}
+      {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
       {view === 'history' ? (
         <HistoryBackup data={learningData} terms={terms} testSets={testSets} onImportData={importData} />
       ) : null}

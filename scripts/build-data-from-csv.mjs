@@ -248,7 +248,8 @@ function addCorePractice(terms, questions) {
       throw new Error(`Missing fields or conflicting core term: ${id}`);
     }
     // The reference list includes typographic variants and sex markers.
-    const displayName = japanese.normalize('NFKC').replace(/[♀♂]$/, '');
+    // Keep Japanese parentheses around alternate names in learner-facing labels.
+    const displayName = japanese.normalize('NFKC').replace(/[♀♂]$/, '').replace(/\(([^()]+)\)/g, '（$1）');
     const term = { id, japanese: displayName, english, latin, category, region, testSet, explanation, core: true };
     if (current) Object.assign(current, term);
     else {

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import type { AnatomyImage, ImagePlateLabel, Term } from '../types/anatodrill';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { AnatomyImage, ImagePlateLabel, Question, Term } from '../types/anatodrill';
 import { detailLabel } from '../lib/questions';
 import { REGION_OPTIONS } from '../lib/drill';
 import { ImagePlate } from './ImagePlate';
@@ -7,14 +7,37 @@ import { ImagePlate } from './ImagePlate';
 interface PlateStudyProps {
   images: AnatomyImage[];
   termsById: Map<string, Term>;
+  questions: readonly Question[];
 }
 
-export function PlateStudy({ images, termsById }: PlateStudyProps) {
+export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
   const plates = useMemo(() => images.filter((image) => image.labels.length > 0), [images]);
   const [selectedPlateId, setSelectedPlateId] = useState(plates[0]?.id ?? '');
   const [selectedLabel, setSelectedLabel] = useState<ImagePlateLabel | null>(null);
   const selectedPlate = plates.find((plate) => plate.id === selectedPlateId);
   const selectedTerm = selectedLabel ? termsById.get(selectedLabel.termId) : undefined;
+  const platePanel = useRef<HTMLElement>(null);
+  const [nearby, setNearby] = useState<ImagePlateLabel[]>([]);
+  const explanation = selectedLabel && questions.find(q =>
+    q.imageId === selectedPlateId && q.targetLabel === selectedLabel.label &&
+    q.answerTermId === selectedLabel.termId
+  )?.explanation;
+
+  // Keep the reviewed points fixed. A separate button reaches each overlapping hit target.
+  useEffect(() => {
+    const viewer = platePanel.current?.querySelector('.plate-viewer');
+    if (!viewer || !selectedPlate) return;
+    const observer = new ResizeObserver(() => {
+      const boxes = Array.from(viewer.querySelectorAll('button.plate-marker'), el => el.getBoundingClientRect());
+      setNearby(selectedPlate.labels.filter((_, i) => {
+        const a = boxes[i];
+        return a && boxes.some((b, j) => i !== j &&
+          a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+      }));
+    });
+    observer.observe(viewer);
+    return () => observer.disconnect();
+  }, [selectedPlate]);
 
   if (!selectedPlate) {
     return (
@@ -41,6 +64,7 @@ export function PlateStudy({ images, termsById }: PlateStudyProps) {
             onChange={(event) => {
               setSelectedPlateId(event.target.value);
               setSelectedLabel(null);
+              setNearby([]);
             }}
           >
             {REGION_OPTIONS.filter(group => group.value !== 'all').map(group => {
@@ -56,7 +80,7 @@ export function PlateStudy({ images, termsById }: PlateStudyProps) {
       </section>
 
       <section className="content-grid plate-study-layout">
-        <article className="panel">
+        <article className="panel" ref={platePanel}>
           <ImagePlate
             image={selectedPlate}
             selectedLabel={selectedLabel?.label}
@@ -66,12 +90,26 @@ export function PlateStudy({ images, termsById }: PlateStudyProps) {
 
         <article className="panel term-reveal-panel">
           <h3>番号ラベル</h3>
+          {nearby.length > 0 && (
+            <div role="group" aria-label="近い番号を選ぶ">
+              <p className="muted">図で重なる番号は、ここからも選べます。</p>
+              <div className="button-row">
+                {nearby.map(point => (
+                  <button key={point.label} type="button"
+                    className={point === selectedLabel ? 'primary-button' : 'secondary-button'}
+                    aria-pressed={point === selectedLabel} onClick={() => setSelectedLabel(point)}>
+                    {point.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {selectedLabel && selectedTerm ? (
             <div className="term-detail">
               <span className="large-label">{selectedLabel.label}</span>
               <h4>{detailLabel(selectedTerm)}</h4>
               {selectedTerm.english && selectedTerm.latin
-                ? <p>{selectedTerm.explanation}</p>
+                ? <p>{explanation && !explanation.startsWith('番号') ? explanation : selectedTerm.explanation}</p>
                 : <p className="muted">日本語のみ登録済みです。現在は図版学習で確認できます。</p>}
               {selectedLabel.note && selectedLabel.note !== selectedTerm.japanese ? <p className="muted">Note: {selectedLabel.note}</p> : null}
             </div>
