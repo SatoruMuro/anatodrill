@@ -35,3 +35,4 @@ gray190_skull_anterior_plate,12,pdf_kaibo3_1_e724fc69b6,0.23540,0.89500,オト�
 gray193_ear_plate,7,pdf_kaibo3_1_1774d1f059,0.36932,0.43314,卵円孔,basic_head,pdf_kaibo3_1_0da02a16c9|pdf_kaibo3_1_6ca388bc5c|pdf_kaibo3_1_a61e83438a,蝶形骨大翼にある楕円形の孔です。下顎神経がここを通って中頭蓋窩から側頭下窩へ出ます。すぐ後外側に小さな棘孔があります。
 gray193_ear_plate,8,pdf_kaibo3_1_6ca388bc5c,0.45795,0.46275,棘孔,basic_head,pdf_kaibo3_1_0da02a16c9|pdf_kaibo3_1_1774d1f059|pdf_kaibo3_1_a61e83438a,蝶形骨大翼で卵円孔の後外側にある小さな孔です。通常、中硬膜動脈がここから中頭蓋窩に入ります。
 gray193_ear_plate,9,pdf_kaibo3_1_a61e83438a,0.36705,0.59647,頸静脈孔,basic_head,pdf_kaibo3_1_f88467bc83|pdf_kaibo3_1_726bac2a6f|pdf_kaibo3_1_1774d1f059,側頭骨と後頭骨の間にある孔です。舌咽神経、迷走神経、副神経がここを通り、S状静脈洞はここで内頸静脈に続きます。
+gray190_skull_anterior_plate,13,pdf_kaibo3_1_baf183761e,0.33742,0.66204,梨状口,basic_head,pdf_kaibo3_1_b3d4bd396a|pdf_kaibo3_1_db90d6a21e|pdf_kaibo3_1_5e521601e2,丸は、骨性鼻腔の前方にある洋梨形の開口を示しています。上縁を鼻骨が、外側縁と下縁を上顎骨がつくります。
