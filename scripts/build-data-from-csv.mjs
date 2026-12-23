@@ -231,6 +231,47 @@ function markCoreTerms(terms, questions) {
   if (rows.length < 10) throw new Error('Not enough core terms for the challenge');
 }
 
+// Enrich reference terms after generating plate questions. New vocabulary must
+// not silently activate a label or change distractors on an existing plate.
+function addCorePractice(terms, questions) {
+  const rows = readCsv('core_practice.csv');
+  const byId = new Map(terms.map(term => [term.id, term]));
+  const answers = new Set(questions.map(question => question.answerTermId));
+  for (const row of rows) {
+    const { termId: id, japanese, english, latin, category, region, testSet, explanation } = row;
+    const current = byId.get(id);
+    if (answers.has(id) || !id || !japanese || !english || !latin || !explanation ||
+        (current && (!isReferenceOnlyTerm(current) || current.japanese !== japanese || current.english || current.latin)) ||
+        (!current && !id.startsWith('core_'))) {
+      throw new Error(`Missing fields or conflicting core term: ${id}`);
+    }
+    const term = { id, japanese, english, latin, category, region, testSet, explanation, core: true };
+    if (current) Object.assign(current, term);
+    else {
+      terms.push(term);
+      byId.set(id, term);
+    }
+    answers.add(id);
+  }
+
+  for (const { termId, testSet, prompt, distractors, explanation } of rows) {
+    const choices = [termId, ...parsePipeArray(distractors)];
+    if (!prompt || prompt.includes(byId.get(termId).japanese) || choices.length !== 4) {
+      throw new Error(`Check core question or choices: ${termId}`);
+    }
+    for (const language of ['japanese', 'english', 'latin']) {
+      const names = choices.map(id => byId.get(id)?.[language]?.normalize('NFKC').trim().toLowerCase());
+      if (!names.every(Boolean) || new Set(names).size !== 4) {
+        throw new Error(`Missing or duplicate ${language} choice: ${termId}`);
+      }
+    }
+    questions.push({
+      id: `q_practice_${termId}`, type: 'text_mcq', testSet, prompt,
+      answerTermId: termId, choices, explanation,
+    });
+  }
+}
+
 function buildAuthoredQuestions() {
   return readCsv('questions.csv').map((row) => {
     const question = {
@@ -575,6 +616,7 @@ try {
   const images = buildImages(terms);
   const questions = buildQuestions(terms, images);
   markCoreTerms(terms, questions);
+  addCorePractice(terms, questions);
   const testSets = buildTestSets();
 
   writeJson('terms.json', terms);
