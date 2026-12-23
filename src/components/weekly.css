@@ -82,8 +82,8 @@ main.home{width:min(1080px,100% - 40px);padding-top:26px}
 }
 @media(max-width:820px){
   header.app-header{padding:10px 14px 0;gap:8px}
-  .app-header .brand-block{gap:9px}
-  .app-header .brand-mark{width:34px;height:34px;font-size:.85rem}
+  .app-header .brand-block{gap:7px}
+  .app-header .brand-mark{width:40px;height:34px}
   .app-header .brand-block h1{font-size:1.1rem}
   .app-header .brand-block .eyebrow{display:none}
   .app-header .main-nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;gap:4px;margin-inline:-14px;padding-inline:10px}

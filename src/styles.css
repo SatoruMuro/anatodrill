@@ -52,19 +52,15 @@ button:disabled {
 .brand-block {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   min-width: 210px;
 }
 
 .brand-mark {
-  display: grid;
-  width: 44px;
+  display: block;
+  width: 50px;
   height: 44px;
-  place-items: center;
-  border: 2px solid #0d6b5f;
-  border-radius: 8px;
-  color: #0d6b5f;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .brand-block h1,
@@ -78,6 +74,9 @@ button:disabled {
 
 .brand-block h1 {
   font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #102a24;
 }
 
 .eyebrow {

@@ -33,6 +33,26 @@ const tools = async (page: Page) => {
   await expect(page.getByRole('heading',{name:'教員用ツール'})).toBeVisible();
 };
 
+for (const width of [390, 1280]) {
+  test('the home footer is the only teacher entry and the atlas mark loads at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height: 844});
+    await page.route('https://script.google.com/**', r => r.abort());
+    await page.goto('./');
+    const header = page.getByRole('banner');
+    await expect(header.getByText(/教員用/)).toHaveCount(0);
+    await expect(header.getByRole('heading', {name:'AnatoDrill'})).toBeVisible();
+    const mark = header.locator('img.brand-mark');
+    await expect(mark).toBeVisible();
+    await mark.evaluate((img: HTMLImageElement) => img.decode());
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /anatodrill\.svg$/);
+    await expect(page.getByText(/教員用/)).toHaveCount(1);
+    await page.locator('main > footer:last-child').getByRole('link', {name:'教員用ツール'}).click();
+    await expect(page).toHaveURL(/\?teacher=1$/);
+    await expect(page.getByRole('heading', {name:'教員用ツール'})).toBeVisible();
+    await expect(header.getByText(/教員用/)).toHaveCount(0);
+  });
+}
+
 test('teacher prevents undersized pools and invalid assignments do not become regular tests', async ({ page }) => {
   await tools(page);
   await page.getByLabel('問題数（問）').fill('99999');

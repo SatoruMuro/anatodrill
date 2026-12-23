@@ -14,7 +14,6 @@ const items: Array<{ key: ViewKey; label: string }> = [
   { key: 'questions', label: '問題一覧' },
   { key: 'plates', label: '図版学習' },
   { key: 'history', label: '履歴・バックアップ' },
-  { key: 'teacher', label: '教員用' },
 ];
 
 const devItems: Array<{ key: ViewKey; label: string }> = [{ key: 'label_editor', label: 'ラベル作成' }];
@@ -25,9 +24,7 @@ export function Navigation({ current, onNavigate, isDevMode = false }: Navigatio
   return (
     <header className="app-header">
       <div className="brand-block">
-        <div className="brand-mark" aria-hidden="true">
-          AD
-        </div>
+        <img className="brand-mark" src={`${import.meta.env.BASE_URL}anatodrill.svg`} alt="" />
         <div>
           <p className="eyebrow">Anatomy Terminology</p>
           <h1>AnatoDrill</h1>

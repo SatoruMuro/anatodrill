@@ -4,6 +4,9 @@ export const ANATODRILL_SHARE_HASHTAG = '#AnatoDrill';
 
 const SHARE_CARD_SIZE = 1080;
 const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif';
+// Preload the header mark so native sharing stays in the original tap handler.
+const brandMark = new Image();
+brandMark.src = `${import.meta.env.BASE_URL}anatodrill.svg`;
 
 export function buildChallengeResultShareText(correct: number): string {
   return [
@@ -88,23 +91,17 @@ export function createChallengeShareCard(correct: number): File {
   context.lineWidth = 3;
   context.stroke();
 
-  context.strokeStyle = '#0d6b5f';
-  context.lineWidth = 5;
-  roundedRect(context, 120, 118, 120, 120, 24);
-  context.stroke();
-  context.fillStyle = '#0d6b5f';
-  context.font = `900 52px ${SHARE_CARD_FONT}`;
-  context.textAlign = 'center';
+  const showMark = brandMark.complete && brandMark.naturalWidth > 0;
+  if (showMark) context.drawImage(brandMark, 120, 110, 136, 136);
+  const titleX = showMark ? 275 : 120;
   context.textBaseline = 'middle';
-  context.fillText('AD', 180, 180);
-
   context.textAlign = 'left';
   context.fillStyle = '#0d6b5f';
   context.font = `800 28px ${SHARE_CARD_FONT}`;
-  context.fillText('ANATOMY TERMINOLOGY', 275, 153);
+  context.fillText('ANATOMY TERMINOLOGY', titleX, 153);
   context.fillStyle = '#17211e';
   context.font = `900 58px ${SHARE_CARD_FONT}`;
-  context.fillText('AnatoDrill', 275, 207);
+  context.fillText('AnatoDrill', titleX, 207);
 
   context.textAlign = 'center';
   context.fillStyle = '#17211e';
