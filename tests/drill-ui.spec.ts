@@ -28,7 +28,7 @@ test('10-question Challenge is prominent on mobile and starts in one tap', async
   expect(box?.y).toBeLessThan(844);
 
   await challengeButton.click();
-  await expect(page.getByRole('heading', { name: '解剖学10問Challenge' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '解剖学用語10問Challenge' })).toBeVisible();
   await expect(page.getByText('1 / 10')).toBeVisible();
 });
 
@@ -90,4 +90,19 @@ test('new answers are stored in the question modality', async ({ page }) => {
     return Object.values<{ modality: string }>(data.progress).map((record) => record.modality);
   });
   expect(modalities).not.toContain('image');
+});
+
+test('basic scope is the default and advanced includes the entire drill bank', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'ドリル' }).click();
+  const count = async () => Number((await page.getByText(/フィルタ対象/).innerText()).match(/\d+/)?.[0]);
+  const core = page.getByRole('radio', { name: /^基本編/ });
+  await expect(core).toBeChecked();
+  const basicCount = await count();
+  expect(basicCount).toBeGreaterThan(10);
+  await page.getByRole('radio', { name: /^発展編/ }).check();
+  expect(await count()).toBeGreaterThan(basicCount);
+  await core.check();
+  expect(await count()).toBe(basicCount);
 });

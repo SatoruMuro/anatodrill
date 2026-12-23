@@ -18,6 +18,7 @@ export type DrillQuestionFormat = 'all' | 'text' | 'image' | 'numbered_plate' | 
 export type ImageSourceType = 'placeholder' | 'gray_anatomy' | 'openstax' | 'wikimedia_commons' | 'other';
 
 export interface Term {
+  core?: boolean;
   id: string;
   japanese: string;
   english: string;

@@ -11,7 +11,9 @@ import type {
 } from '../types/anatodrill';
 import { CHOICE_LANGUAGE_OPTIONS, choiceLanguageModeLabel } from '../lib/choiceLanguage';
 import {
+  buildChallengeQueue,
   buildDrillQueue,
+  type DrillScope,
   CATEGORY_OPTIONS,
   countDrillCandidates,
   DRILL_PRESET_OPTIONS,
@@ -50,22 +52,11 @@ export function DrillMode({
   challengeMode = false,
   onRecordAnswer,
 }: DrillModeProps) {
-  const initialChallengeQueue = () => buildDrillQueue(
-    filterDrillQuestions(questions, termsById, {
-      choiceLanguageMode: 'trilingual',
-      region: 'all',
-      category: 'all',
-      questionFormat: 'all',
-    }),
-    'today10',
-    data,
-    'trilingual',
-  );
+  const [scope, setScope] = useState<DrillScope>(!challengeMode && initialPreset === 'weak10' ? 'all' : 'core');
   const [sessionId, setSessionId] = useState(1);
   const [index, setIndex] = useState(0);
   const [started, setStarted] = useState(challengeMode);
   const [completed, setCompleted] = useState(false);
-  const [queue, setQueue] = useState<Question[]>(initialChallengeQueue);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectQuestionIds, setIncorrectQuestionIds] = useState<string[]>([]);
   const [reviewingIncorrect, setReviewingIncorrect] = useState(false);
@@ -76,8 +67,8 @@ export function DrillMode({
   const [questionFormat, setQuestionFormat] = useState<DrillQuestionFormat>('all');
 
   const eligibleQuestions = useMemo(
-    () => filterDrillQuestions(questions, termsById, { choiceLanguageMode, region, category, questionFormat }),
-    [category, choiceLanguageMode, questionFormat, questions, region, termsById],
+    () => filterDrillQuestions(questions, termsById, { scope, choiceLanguageMode, region, category, questionFormat }),
+    [category, choiceLanguageMode, questionFormat, questions, region, scope, termsById],
   );
   const candidateCount = useMemo(
     () => countDrillCandidates(eligibleQuestions, preset, data, choiceLanguageMode),
@@ -85,7 +76,10 @@ export function DrillMode({
   );
   const selectedPreset = DRILL_PRESET_OPTIONS.find((option) => option.value === preset);
 
-  const createQueue = () => buildDrillQueue(eligibleQuestions, preset, data, choiceLanguageMode);
+  const createQueue = () => challengeMode
+    ? buildChallengeQueue(eligibleQuestions)
+    : buildDrillQueue(eligibleQuestions, preset, data, choiceLanguageMode);
+  const [queue, setQueue] = useState<Question[]>(() => challengeMode ? createQueue() : []);
 
   const start = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -149,6 +143,16 @@ export function DrillMode({
         </section>
 
         <form className="setup-form" onSubmit={start}>
+          <div className="drill-scope" role="radiogroup" aria-label="出題範囲">
+            <label>
+              <input type="radio" name="scope" checked={scope === 'core'} onChange={() => setScope('core')} />
+              <span>基本編<small>基本用語に絞る</small></span>
+            </label>
+            <label>
+              <input type="radio" name="scope" checked={scope === 'all'} onChange={() => setScope('all')} />
+              <span>発展編<small>基本編を含む全問題</small></span>
+            </label>
+          </div>
           <div className="drill-setup-grid">
             <label>
               問題数・出題方式
@@ -202,7 +206,7 @@ export function DrillMode({
         <main className="page-shell narrow">
           <section className="result-hero challenge-result">
             <p className="eyebrow">10問Challenge complete</p>
-            <h2>解剖学10問Challenge</h2>
+            <h2>解剖学用語10問Challenge</h2>
             <p className="challenge-score" aria-label={`${correctCount} / 10 正解`}>
               <strong>{correctCount}</strong><span>/ 10</span>
             </p>
@@ -267,8 +271,8 @@ export function DrillMode({
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">{challengeMode ? '10問Challenge' : 'Drill mode'}</p>
-          <h2>{challengeMode ? '解剖学10問Challenge' : selectedPreset?.label}</h2>
+          <p className="eyebrow">{scope === 'core' ? '基本編' : '発展編'}</p>
+          <h2>{challengeMode ? '解剖学用語10問Challenge' : selectedPreset?.label}</h2>
           <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
         </div>
         <span className="progress-pill">{index + 1} / {queue.length}</span>

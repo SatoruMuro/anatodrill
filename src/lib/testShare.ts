@@ -39,7 +39,7 @@ export function buildXShareUrl(attempt: TestAttempt, includeName: boolean): stri
 
 export function buildChallengeResultShareText(correct: number): string {
   return [
-    `解剖学10問Challenge、${correct}/10でした。`,
+    `解剖学用語10問Challenge、${correct}/10でした。`,
     '',
     ANATODRILL_CHALLENGE_URL,
     ANATODRILL_SHARE_HASHTAG,

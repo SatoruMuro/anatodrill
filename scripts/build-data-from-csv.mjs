@@ -217,6 +217,20 @@ function buildTerms() {
   }));
 }
 
+function markCoreTerms(terms, questions) {
+  const termsById = new Map(terms.map(term => [term.id, term]));
+  const answers = new Set(questions.map(question => question.answerTermId));
+  const rows = readCsv('core_terms.csv');
+  for (const { termId, japanese } of rows) {
+    const term = termsById.get(termId);
+    if (!term || term.core || term.japanese !== japanese || !term.english || !term.latin || !answers.has(termId)) {
+      throw new Error(`Invalid, duplicate or untested core term: ${termId} (${japanese})`);
+    }
+    term.core = true;
+  }
+  if (rows.length < 10) throw new Error('Not enough core terms for the challenge');
+}
+
 function buildAuthoredQuestions() {
   return readCsv('questions.csv').map((row) => {
     const question = {
@@ -560,6 +574,7 @@ try {
   const terms = buildTerms();
   const images = buildImages(terms);
   const questions = buildQuestions(terms, images);
+  markCoreTerms(terms, questions);
   const testSets = buildTestSets();
 
   writeJson('terms.json', terms);

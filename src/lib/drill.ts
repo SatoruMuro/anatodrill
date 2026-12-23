@@ -88,11 +88,21 @@ function matchesQuestionFormat(question: Question, format: DrillQuestionFormat):
   return question.type === 'image_label_mcq' || question.type === 'single_image_mcq';
 }
 
+export type DrillScope = 'core' | 'all';
+
 export interface DrillFilters {
+  scope?: DrillScope;
   choiceLanguageMode: SelectableChoiceLanguageMode;
   region: DrillRegion;
   category: DrillCategory;
   questionFormat: DrillQuestionFormat;
+}
+
+// Give each term the same chance even when several plates cover one structure.
+export function buildChallengeQueue(eligible: readonly Question[]): Question[] {
+  const byTerm = new Map<string, Question>();
+  for (const question of shuffle(eligible)) byTerm.set(question.answerTermId, question);
+  return shuffle([...byTerm.values()]).slice(0, 10);
 }
 
 export function filterDrillQuestions(
@@ -104,6 +114,7 @@ export function filterDrillQuestions(
     const term = termsById.get(question.answerTermId);
     return Boolean(
       term &&
+        (filters.scope !== 'core' || term.core) &&
         questionSupportsChoiceLanguage(question, filters.choiceLanguageMode, termsById) &&
         (matchesRegion(term, filters.region) ||
           (term.region === 'general' && question.plateRegion === filters.region)) &&

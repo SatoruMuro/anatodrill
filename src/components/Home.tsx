@@ -21,9 +21,9 @@ export function Home({ terms, questions, data, onNavigate, onStartChallenge, onS
     <main className="page-shell">
       <section className="dashboard-intro">
         <div>
-          <p className="eyebrow">AnatoDrill</p>
-          <h2>解剖学10問Challenge</h2>
-          <p className="challenge-copy">解剖学10問、何問いけますか？</p>
+          <p className="eyebrow">AnatoDrill・基本編</p>
+          <h2>解剖学用語10問Challenge</h2>
+          <p className="challenge-copy">あなたは何問正解できる？</p>
         </div>
         <div className="intro-actions">
           <button type="button" className="primary-button challenge-button" onClick={onStartChallenge}>
