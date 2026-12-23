@@ -245,7 +245,9 @@ function addCorePractice(terms, questions) {
         (!current && !id.startsWith('core_'))) {
       throw new Error(`Missing fields or conflicting core term: ${id}`);
     }
-    const term = { id, japanese, english, latin, category, region, testSet, explanation, core: true };
+    // The reference list includes typographic variants and sex markers.
+    const displayName = japanese.normalize('NFKC').replace(/[♀♂]$/, '');
+    const term = { id, japanese: displayName, english, latin, category, region, testSet, explanation, core: true };
     if (current) Object.assign(current, term);
     else {
       terms.push(term);
