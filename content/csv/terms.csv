@@ -2800,20 +2800,20 @@ pdf_kaibo5_858cf8dfea,喉頭蓋軟骨,,,viscera,general,pdf_reference_terms,kaib
 pdf_kaibo5_4fabcbbe18,甲状喉頭蓋靱帯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_665908036c,舌骨喉頭蓋靱帯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_dba1e0d930,前喉頭蓋脂肪体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_04a332faf4,輪状甲状筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_04a332faf4,輪状甲状筋,cricothyroid muscle,musculus cricothyroideus,muscle,head and neck,basic_muscle,気管から上へたどり、輪状軟骨の前方から扇状に広がる筋を探します。上へ向かう直部と、後方へ傾く斜部が並んでいます。
 pdf_kaibo5_22571f7d7d,直部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_8f509c12f2,斜部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_499ef31b75,後輪状披裂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_499ef31b75,後輪状披裂筋,posterior cricoarytenoid muscle,musculus cricoarytenoideus posterior,muscle,head and neck,basic_muscle,気管の直上で輪状軟骨板の白い隆起を探します。その両側から、線維が外上方の披裂軟骨に向かって集まります。
 pdf_kaibo5_316a92744e,下角輪状筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_996c096f7f,外側輪状披裂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_4d154c1bd7,声帯筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_069c8da403,甲状喉頭蓋筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_4740a695ac,甲状披裂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_996c096f7f,外側輪状披裂筋,lateral cricoarytenoid muscle,musculus cricoarytenoideus lateralis,muscle,head and neck,basic_muscle,輪状軟骨の側面にある楕円形の関節面を探します。その上に斜めの筋束があり、さらに上に甲状披裂筋が重なります。
+pdf_kaibo5_4d154c1bd7,声帯筋,vocalis muscle,musculus vocalis,muscle,head and neck,basic_muscle,中央の黒い声門裂から外へたどります。白い声帯靱帯のすぐ外側が声帯筋で、さらに外側に甲状披裂筋の外側部が並びます。
+pdf_kaibo5_069c8da403,甲状喉頭蓋筋,thyroepiglottic muscle,musculus thyroepiglotticus,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_4740a695ac,甲状披裂筋,thyroarytenoid muscle,musculus thyroarytenoideus,muscle,head and neck,basic_muscle,図の左が前方です。甲状軟骨の切り口のすぐ後ろから後方に走る幅広い束を、下にある外側輪状披裂筋と比べてください。
 pdf_kaibo5_296d76d1b8,甲状喉頭蓋部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_1981d58eb1,斜披裂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_1981d58eb1,斜披裂筋,oblique arytenoid muscle,musculus arytenoideus obliquus,muscle,head and neck,basic_muscle,後輪状披裂筋の上で、左下から右上へ走る線維を追ってください。反対向きの束と交わり、さらにその深層には水平な線維が見えます。
 pdf_kaibo5_317bb8df63,披裂喉頭蓋部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_ad3a64f306,横披裂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_c37359c617,披裂喉頭蓋筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_ad3a64f306,横披裂筋,transverse arytenoid muscle,musculus arytenoideus transversus,muscle,head and neck,basic_muscle,Ｘ字の交差部のすぐ上を拡大すると、左右に走る短い線維がのぞきます。矢状断では同じ筋が楕円形に見えます。
+pdf_kaibo5_c37359c617,披裂喉頭蓋筋,aryepiglottic muscle,musculus aryepiglotticus,muscle,head and neck,basic_muscle,斜披裂筋から続く線維を上外側へたどります。披裂喉頭蓋ヒダの中を喉頭蓋の外側縁へ向かう部分が披裂喉頭蓋筋です。
 pdf_kaibo5_dc5c84bcbb,喉頭腔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_803a21975a,喉頭口,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_f0f6f292ee,披裂喉頭蓋ヒダ,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -6949,14 +6949,14 @@ pdf_kaibo8_4fad3221ee,眼窩筋,,,sensory organ,general,pdf_reference_terms,kaib
 pdf_kaibo8_7d78b56821,上直筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_02f6b64e16,下直筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_08b484c378,内側直筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_7ff1a112bf,外側直筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_7ff1a112bf,外側直筋,lateral rectus muscle,musculus rectus lateralis,muscle,head and neck,basic_muscle,白い視神経の断面から外側へ目を移し、眼球の外側に続く赤い帯を追います。さらに外側にある大きな筋は、骨壁を隔てた側頭筋です。
 pdf_kaibo8_f7b6a56ea4,外側直筋制動靱帯,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_d4e4a7c281,総腱輪,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_a40a80dd96,上斜筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_a40a80dd96,上斜筋,superior oblique muscle,musculus obliquus superior,muscle,head and neck,basic_muscle,内側壁に沿って筋腹をたどると、眼窩の前内側で白い腱に変わります。反対側では滑車で向きを変えた腱が眼球の上を斜めに横切ります。
 pdf_kaibo8_5c5bab9402,滑車,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_033d995c30,上斜筋腱鞘,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_cbf44f7e5e,下斜筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_375518c833,上眼瞼挙筋,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_cbf44f7e5e,下斜筋,inferior oblique muscle,musculus obliquus inferior,muscle,head and neck,basic_muscle,下直筋はこの断面に沿って長く見えます。その下を横切る下斜筋は、横長の楕円として見えます。
+pdf_kaibo8_375518c833,上眼瞼挙筋,levator palpebrae superioris,musculus levator palpebrae superioris,muscle,head and neck,basic_muscle,筋腹から図の上方へたどると、上眼瞼に向かって白い腱膜が広がります。反対側ではこの筋を切って、深層の上直筋を見せています。
 pdf_kaibo8_44401fec79,浅板,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_000d5afc8e,深板,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_5140fd53e5,眼窩筋膜,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
