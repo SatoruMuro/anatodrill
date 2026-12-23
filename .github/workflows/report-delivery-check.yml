@@ -1,0 +1,24 @@
+name: Verify AnatoDrill report delivery
+on:
+  push:
+    branches: [qa/reports-20261223]
+permissions:
+  contents: read
+jobs:
+  report:
+    if: github.repository == 'SatoruMuro/anatodrill' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:data && npm run validate:data && node --test reporting/receiver.test.mjs && npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify one anonymous report with a retry
+        run: npx playwright test tests/delivery.spec.ts --retries=0 --workers=1 --trace=off --reporter=list
