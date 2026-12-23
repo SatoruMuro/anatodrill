@@ -16,7 +16,16 @@ AnatoDrill is a browser-only self-study app for memorizing anatomy terminology w
 - jsPDF certificate generation
 - Playwright responsive UI regression tests
 
-The app does not require authentication, a backend, a database, server-side processing, or external APIs.
+Studying and saving progress work entirely in the browser. Only an explicit question report contacts the optional Google Apps Script receiver. No learner account is required.
+
+### Question reports
+
+After answering a drill, challenge, review or preview question, learners can flag a problem without changing their score. The self-check test omits the link. The form sends a reason, optional comment, question and label details, displayed choices in order, selected answer, language, build revision and a per-submission UUID. It never reads learning history or participant details. Handwritten comments are untrusted input.
+
+1. Use a private Google spreadsheet with a tab named `報告一覧`, the header row in `reporting/Code.gs`, and the Tokyo time zone. Keep column F for editorial notes. Access to the sheet stays restricted to reviewers.
+2. In a private Apps Script project, paste the receiver and replace its spreadsheet ID placeholder there only. Deploy a versioned web app that runs as the owner and accepts anonymous POSTs. The receiver only appends reports, limits bursts, and rejects unexpected fields. Monitor quotas since a public URL can receive unsolicited traffic.
+3. Configure only the public `https://script.google.com/macros/s/…/exec` URL as `VITE_REPORT_URL` at build time. Without an endpoint the feature is hidden. The URL is public, so never use a secret in it. Run `npm run build:data` and `node --test reporting/receiver.test.mjs`. Build with a dummy Apps Script URL to run the intercepted UI tests offline.
+4. Before release, test from a browser with no Google login, check the receipt ID against column S and retry the same payload to confirm it is recorded once. The browser requires a matching acknowledgement, including after redirects.
 
 ## Local Development
 
@@ -127,7 +136,7 @@ Editor-only tools can be opened online with the hidden query-string URL:
 https://SatoruMuro.github.io/anatodrill/?dev=1
 ```
 
-The editor page has no password gate. Anyone who knows the hidden `?dev=1` URL can open it, so do not place private source material or secrets in the deployed app. The app still has no backend, login system, or external API dependency.
+The editor page has no password gate. Anyone who knows the hidden `?dev=1` URL can open it, so do not place private source material or secrets in the deployed app. The editor has no access to the private report log.
 
 The deployment workflow runs build/data validation plus Playwright checks at iPhone, tablet, and desktop viewports before publishing.
 

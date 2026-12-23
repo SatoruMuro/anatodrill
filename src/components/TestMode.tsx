@@ -324,6 +324,7 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
       </section>
 
       <QuestionCard
+        allowReport={false}
         key={`${current.id}-test-${choiceLanguageMode}-${index}`}
         question={current}
         termsById={termsById}

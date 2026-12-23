@@ -6,6 +6,8 @@ import { termChoiceLabel } from '../lib/choiceLanguage';
 import { ZoomableImage } from './ZoomableImage';
 import { ImagePlate } from './ImagePlate';
 import { questionModality } from '../lib/modality';
+import { reportUrl } from '../lib/report';
+import { QuestionReport } from './QuestionReport';
 
 interface QuestionCardProps {
   question: Question;
@@ -14,6 +16,7 @@ interface QuestionCardProps {
   sequenceLabel: string;
   choiceLanguageMode?: ChoiceLanguageMode;
   continueLabel?: string;
+  allowReport?: boolean;
   onAnswer: (record: AnswerRecord) => void;
   onContinue: () => void;
 }
@@ -73,6 +76,7 @@ export function QuestionCard({
   sequenceLabel,
   choiceLanguageMode = 'bilingual',
   continueLabel = '次へ',
+  allowReport = true,
   onAnswer,
   onContinue,
 }: QuestionCardProps) {
@@ -294,6 +298,20 @@ export function QuestionCard({
           </button>
         </div>
       ) : null}
+      {allowReport && reportUrl && answerState?.selectedTermId && (
+        <QuestionReport context={{
+          questionId: question.id,
+          prompt: displayPrompt,
+          imageId: question.imageId ?? null,
+          target: isPlate && targetPlateLabel
+            ? { label: targetPlateLabel.label, x: targetPlateLabel.x, y: targetPlateLabel.y }
+            : null,
+          language: choiceLanguageMode,
+          choices: choices.map(term => ({ id: term.id, text: choiceLabel(term, question, choiceLanguageMode) })),
+          answerId: answerTerm.id,
+          selectedId: answerState.selectedTermId,
+        }} />
+      )}
     </article>
   );
 }
