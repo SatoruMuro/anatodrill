@@ -332,7 +332,7 @@ gray516_plate,1,internal_carotid_artery,0.55667,0.41410,内頸動脈
 gray516_plate,2,anterior_cerebral_artery,0.47333,0.37592,前大脳動脈
 gray516_plate,3,middle_cerebral_artery,0.31500,0.36123,中大脳動脈
 gray516_plate,4,posterior_communicating_artery,0.45667,0.45374,後交通動脈
-gray516_plate,5,posterior_cerebral_artery,0.41167,0.51982,後大脳動脈
+gray516_plate,5,posterior_cerebral_artery,0.49033,0.49016,後大脳動脈
 gray516_plate,6,basilar_artery,0.50333,0.55066,脳底動脈
 gray516_plate,7,vertebral_artery,0.55667,0.70631,椎骨動脈
 gray516_plate,8,olfactory_bulb,0.56562,0.17333,嗅球
@@ -406,10 +406,10 @@ gray525_plate,1,deltoid,0.28726,0.11667,三角筋
 gray525_plate,2,biceps_brachii,0.25918,0.56889,上腕二頭筋
 gray525_plate,3,triceps_brachii,0.60691,0.49778,上腕三頭筋
 gray525_plate,4,brachial_artery,0.40173,0.65444,上腕動脈
-gray525_plate,5,brachial_vein,0.48164,0.56667,上腕静脈
+gray525_plate,5,basilic_vein,0.48164,0.56667,尺側皮静脈
 gray525_plate,6,deep_brachial_artery,0.50972,0.40778,上腕深動脈
-gray525_plate,7,superior_ulnar_collateral_artery,0.53866,0.59772,上尺側側副動脈
-gray525_plate,8,inferior_ulnar_collateral_artery,0.48380,0.72444,下尺側側副動脈
+gray525_plate,7,superior_ulnar_collateral_artery,0.45648,0.57722,上尺側側副動脈
+gray525_plate,8,inferior_ulnar_collateral_artery,0.41296,0.74000,下尺側側副動脈
 gray528_plate,1,brachial_artery,0.50361,0.20000,上腕動脈
 gray528_plate,2,radial_artery,0.35663,0.43000,橈骨動脈
 gray528_plate,3,ulnar_artery,0.60482,0.47111,尺骨動脈
