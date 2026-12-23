@@ -23,3 +23,8 @@ gray742_plate,4,thalamus,0.422,0.48252,視床,basic_head,pdf_kaibo7_b30275c021|p
 gray744_plate,1,anterior_commissure,0.32145,0.6578,前交連,basic_head,corpus_callosum|fornix|pdf_kaibo7_0d30d4c4b2,脳弓柱の下方で正中を横切る白質の束です。左右の側頭葉などを連絡します。
 gray744_plate,2,pdf_kaibo7_b30275c021,0.39909,0.45489,尾状核,basic_head,thalamus|pdf_kaibo7_02f0c90810|pdf_kaibo7_86b8e2b8e3,側脳室の外側壁に沿う灰白質で、内包の内側に位置します。
 gray744_plate,3,pdf_kaibo7_0d30d4c4b2,0.43164,0.52495,内包,basic_head,corpus_callosum|fornix|anterior_commissure,尾状核とレンズ核の間の白質です。この位置は内包の前脚にあたります。
+gray495_plate,1,tricuspid_valve,0.75778,0.69347,三尖弁,basic_trunk,pdf_kaibo6_cf656b5960|pdf_kaibo6_47239ed456|pdf_kaibo6_49c7ec9375,右心房と右心室の間にある右房室弁です。図の右下にあり、右心室の収縮時に右心房への逆流を防ぎます。
+gray495_plate,2,pdf_kaibo6_cf656b5960,0.32222,0.64322,僧帽弁,basic_trunk,tricuspid_valve|pdf_kaibo6_47239ed456|pdf_kaibo6_49c7ec9375,左心房と左心室の間にある左房室弁です。図の左下にあり、通常は前尖と後尖の2枚の弁尖からなります。
+gray495_plate,3,pdf_kaibo6_47239ed456,0.37778,0.50503,大動脈弁,basic_trunk,pdf_kaibo6_49c7ec9375|tricuspid_valve|pdf_kaibo6_cf656b5960,左心室の流出路と大動脈の間にある半月弁です。図では二つの房室弁に挟まれ、肺動脈弁よりも中央に位置します。
+gray495_plate,4,pdf_kaibo6_49c7ec9375,0.16556,0.20477,肺動脈弁,basic_trunk,pdf_kaibo6_47239ed456|pdf_kaibo6_cf656b5960|tricuspid_valve,右心室の流出路と肺動脈幹の間にある半月弁です。図の左上にあり、大動脈弁よりも前方に位置します。
+gray950_plate,1,arytenoid_cartilage,0.45625,0.68688,披裂軟骨,basic_head,pdf_kaibo5_10897a17c4|pdf_kaibo5_e2b5b42961|cuneiform_cartilage,左右一対の錐体状の軟骨です。底は輪状軟骨板の上縁と関節し、頂には小角軟骨がのります。図では各軟骨を離して示しています。
