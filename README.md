@@ -18,6 +18,17 @@ AnatoDrill is a browser-based self-study app for memorizing anatomy terminology 
 
 Studying and saving progress work in the browser. No learner account is required. There are two separate Apps Script deployments, one for voluntary question reports and one for the weekly Challenge leaderboard.
 
+### Illustrated questions
+
+The learner question bank contains only illustrated items. Challenge, practice, review, browsing and classroom tests use the same generated bank. The build still reads the original text-only CSV records and retains their vocabulary. Existing text progress and previous tests remain in History and in backup files. The home screen and active review queue use image progress.
+
+### Teacher tools
+
+1. Open [課題を作成](https://satorumuro.github.io/anatodrill/?teacher=1). Choose the level, regions, categories, answer language, question count and pass percentage. Check the candidate pool, then create a URL and QR code. Keep the distributed URL so you can compare submissions against it.
+2. The student link encodes the settings and an assignment identifier. Every attempt draws a fresh sample of eligible questions. The minimum number correct is the requested percentage rounded up to a whole question. An invalid code or an insufficient pool stops the attempt. Students submit the PDF through the class's usual channel.
+3. Open [合格証を集計](https://satorumuro.github.io/anatodrill/?teacher=collect). Optionally paste the original assignment URL, then select or drop the PDFs. Export the full list and available response details to an Excel workbook before leaving. The collector processes files locally, without uploading or retaining them.
+4. Check flagged rows against the submitted files. Shared certificate IDs, identical question sequences and identical responses can all result from legitimate resubmissions or chance. Neither the links nor the PDFs authenticate the participant. The reader expects the original AnatoDrill PDF layout and a consistent ID on every page. Scanned images and older layouts may be unreadable. Summaries with no response sheet are flagged.
+
 ### Sharing a Challenge
 
 Only a completed 10-question Challenge offers social sharing. X and Threads open a draft with this run's score and a direct Challenge link. Instagram and Facebook use the device share sheet when available. Otherwise the learner can attach the saved PNG and paste the text manually. Sharing receives only the score. It never reads a test attempt, a learner name, a student ID or a leaderboard nickname.
@@ -105,7 +116,7 @@ The CSV build script is development-only. The deployed browser app still imports
 
 Every valid row in `image_labels.csv` automatically becomes one `image_number_mcq` unless an authored question already uses the same image/label pair. Generated choices prefer other structures on the same plate, and numbered questions are routed to head/neck, upper limb, lower limb, trunk, or muscle test sets from the answer term metadata.
 
-Use `content/csv/core_plate_labels.csv` for reviewed plates that depend on the vocabulary added by `core_practice.csv`. Register the image in `images.csv`, then enter each label once in the core plate file with its normalized coordinates, Japanese name, test set, three pipe-separated distractor IDs and explanation. These questions use the plate's region in drill filters. The text questions and their progress records remain available.
+Use `content/csv/core_plate_labels.csv` for reviewed plates that depend on the vocabulary added by `core_practice.csv`. Register the image in `images.csv`, then enter each label once in the core plate file with its normalized coordinates, Japanese name, test set, three pipe-separated distractor IDs and explanation. These questions use the plate's region in drill filters. The original text questions remain in the source CSV files and their progress records stay in backups.
 
 More authoring details are in `docs/content-authoring.md`.
 
@@ -230,7 +241,7 @@ Image assets live in:
 
 Image-based questions should reference `imageId`, not a raw file path. The `imageId` must exist in `src/data/images.json`, which stores title, source, author, edition/year, license, source URL, modification status, and modification description for every image used by the app.
 
-The supported multiple-choice question types include `text_mcq`, `image_label_mcq`, `image_number_mcq`, and `single_image_mcq`. Use `single_image_mcq` for one isolated structure image, such as a bone, organ, specimen, histology image, or structure photo. If its CSV `prompt` field is blank, the app asks `この構造物はどれか。`.
+The active multiple-choice question types are `image_label_mcq`, `image_number_mcq`, and `single_image_mcq`. The build excludes archived `text_mcq` records from the published bank. Use `single_image_mcq` for one isolated structure image, such as a bone, organ, specimen, histology image, or structure photo. If its CSV `prompt` field is blank, the app asks `この構造物はどれか。`.
 
 Reusable numbered image plates are also defined in `images.json`. A plate uses the same image metadata plus a `labels` array:
 
@@ -275,11 +286,11 @@ Gray single-structure files under `public/images/gray/single/` are used for `sin
 
 ## Tests And Results
 
-The classroom test (授業用テスト) draws 30 questions at random from every question that supports the selected Japanese, English, Latin, or trilingual answer mode. The setup screen shows the full eligible pool size; if fewer than 30 questions are eligible, AnatoDrill uses all available questions. The passing score is 80%.
+The default classroom test (授業用テスト) draws 30 questions at random from every illustrated question that supports the selected Japanese, English, Latin, or trilingual answer mode. The setup screen shows the full eligible pool size. If fewer than 30 questions are eligible, AnatoDrill uses all available questions. The passing score is 80%.
 
 Regional test-set metadata remains in the generated data for internal question organization and compatibility with older test history, but it does not limit the current test pool.
 
-Completed test attempts store the full-range scope ID, Japanese title, version, passing score, completion time, duration, score, pass/fail result, certificate ID, and app version. After a test, users can download:
+Completed test attempts store the scope ID or assignment code, Japanese title, version, passing score, completion time, duration, score, pass/fail result, certificate ID, and app version. After a test, users can download:
 
 - PDF certificate, only when passing
 - JSON result record

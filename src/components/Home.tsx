@@ -23,7 +23,7 @@ const icons = {
   history: 'M3 3v17h18 M6 15l5-5 3 3 6-8',
 };
 export function Home({terms, questions, data, onNavigate, onStartChallenge, onStartDrill}: HomeProps) {
-  const summary = progressSummary(terms, data);
+  const summary = progressSummary(terms, data, undefined, 'image');
   const latest = data.attempts[0];
   const actions = [
     ['quiz','テーマ別に解く','部位・言語を選ぶ',()=>onNavigate('drill')],
@@ -42,7 +42,7 @@ export function Home({terms, questions, data, onNavigate, onStartChallenge, onSt
           </div>
           <p className="cover-label">AnatoDrill　基本編</p>
           <h2 aria-label="解剖学用語10問Challenge">解剖学用語<br/><em>10</em>問<span>Challenge</span></h2>
-          <p className="cover-copy">毎回ランダムに10問。<br/>何度でも挑戦できます。</p>
+          <p className="cover-copy">解剖図からランダムに10問。<br/>何度でも挑戦できます。</p>
           <button className="primary-button challenge-button" type="button" onClick={onStartChallenge}>
             10問Challengeを開始
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>
@@ -67,7 +67,8 @@ export function Home({terms, questions, data, onNavigate, onStartChallenge, onSt
         </section>
       </div>
       <footer className="home-meta">
-        <span>収録 {summary.total.toLocaleString('ja-JP')}語　全{questions.length.toLocaleString('ja-JP')}問</span>
+        <span>図版 {new Set(questions.map(q => q.imageId)).size}枚　全{questions.length.toLocaleString('ja-JP')}問</span>
+        <a className="teacher-link" href="?teacher=1">教員用ツール</a>
         <button type="button" onClick={()=>onNavigate('credits')}>画像クレジット</button>
         <span>v{APP_VERSION}</span>
       </footer>

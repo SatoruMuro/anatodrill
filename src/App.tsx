@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import imagesJson from './data/images.json';
 import questionsJson from './data/questions.json';
 import testSetsJson from './data/testSets.json';
@@ -18,6 +18,7 @@ import { progressKey, updateProgressRecord } from './lib/progress';
 import { buildImageMap, buildTermMap } from './lib/questions';
 import { loadLearningData, saveLearningData } from './lib/storage';
 
+const TeacherTools = lazy(() => import('./components/TeacherTools'));
 const images = imagesJson as AnatomyImage[];
 const testSets = testSetsJson as TestSet[];
 const terms = termsJson as Term[];
@@ -25,10 +26,13 @@ const questions = questionsJson as Question[];
 const knownTermIds = new Set(terms.map((term) => term.id));
 const initialSearchParams = new URLSearchParams(window.location.search);
 const isDevMode = initialSearchParams.get('dev') === '1';
-const isDirectChallenge = !isDevMode && initialSearchParams.get('challenge') === '10';
+const assigned = initialSearchParams.getAll('test');
+const assignment = assigned.length === 1 ? assigned[0] : assigned.length ? '' : null;
+const teacher = initialSearchParams.get('teacher');
+const isDirectChallenge = !isDevMode && assignment === null && initialSearchParams.get('challenge') === '10';
 
 export function App() {
-  const [view, setView] = useState<ViewKey>(() => (isDevMode ? 'label_editor' : isDirectChallenge ? 'drill' : 'home'));
+  const [view, setView] = useState<ViewKey>(() => (isDevMode ? 'label_editor' : assignment !== null ? 'test' : teacher ? 'teacher' : isDirectChallenge ? 'drill' : 'home'));
   const [learningData, setLearningData] = useState<LearningData>(() => loadLearningData(knownTermIds));
   const [storageError, setStorageError] = useState(false);
   const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
@@ -146,8 +150,14 @@ export function App() {
           onRecordAnswer={recordAnswer}
         />
       ) : null}
+      {view === 'teacher' && (
+        <Suspense fallback={<p className="page-shell">教員用ツールを読み込み中…</p>}>
+          <TeacherTools questions={questions} terms={termsById} collect={teacher === 'collect'} />
+        </Suspense>
+      )}
       {view === 'test' ? (
         <TestMode
+          code={assignment}
           questions={questions}
           termsById={termsById}
           imagesById={imagesById}

@@ -19,13 +19,7 @@ interface QuestionDiagnostics {
   messages: string[];
 }
 
-const QUESTION_TYPE_OPTIONS: QuestionType[] = [
-  'text_mcq',
-  'single_image_mcq',
-  'image_label_mcq',
-  'image_number_mcq',
-  'image_hotspot',
-];
+const QUESTION_TYPE_OPTIONS: QuestionType[] = ['image_number_mcq', 'single_image_mcq'];
 
 const IMAGE_QUESTION_TYPES = new Set<QuestionType>([
   'single_image_mcq',
@@ -299,7 +293,7 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
             <option value="all">すべて</option>
             {QUESTION_TYPE_OPTIONS.map((type) => (
               <option key={type} value={type}>
-                {type}
+                {questionTypeLabels[type]}
               </option>
             ))}
           </select>

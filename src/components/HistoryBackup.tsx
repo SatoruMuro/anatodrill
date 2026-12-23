@@ -126,14 +126,14 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
               <dd>
                 全体: 解答済み {languageSummary.answered} / 習熟 {languageSummary.mastered} / 復習期限 {languageSummary.due}
                 <br />
-                文字: 解答済み {textSummary.answered} / 習熟 {textSummary.mastered} / 復習期限 {textSummary.due}
+                旧・文章問題: 解答済み {textSummary.answered} / 習熟 {textSummary.mastered} / 復習期限 {textSummary.due}
                 <br />
                 画像: 解答済み {imageSummary.answered} / 習熟 {imageSummary.mastered} / 復習期限 {imageSummary.due}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="muted">旧形式の日本語・英語併記履歴は、上段の全体集計とバックアップに保持されます。</p>
+        <p className="muted">過去の文章問題の記録も全体集計とバックアップに残ります。現在の復習対象は図の問題のみです。</p>
       </section>
 
       <section className="content-grid two-columns">
@@ -188,6 +188,9 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
                         <dt>出題範囲</dt>
                         <dd>{attempt.testSetTitleJa}</dd>
                       </div>
+                      {attempt.testSetId.startsWith('A1-') && (
+                        <div><dt>課題コード</dt><dd>{attempt.testSetId}</dd></div>
+                      )}
                       <div>
                         <dt>choiceLanguage</dt>
                         <dd>{choiceLanguageModeLabel(attempt.choiceLanguageMode)}</dd>

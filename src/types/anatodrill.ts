@@ -13,7 +13,7 @@ export type LearningModality = 'text' | 'image';
 
 export type DrillPreset = 'today10' | 'twenty' | 'weak10' | 'unlearned10' | 'all';
 
-export type DrillQuestionFormat = 'all' | 'text' | 'image' | 'numbered_plate' | 'hotspot';
+export type DrillQuestionFormat = 'all' | 'image' | 'numbered_plate' | 'hotspot';
 
 export type ImageSourceType = 'placeholder' | 'gray_anatomy' | 'openstax' | 'wikimedia_commons' | 'other';
 
@@ -178,6 +178,7 @@ export type ViewKey =
   | 'drill'
   | 'review'
   | 'test'
+  | 'teacher'
   | 'questions'
   | 'plates'
   | 'history'

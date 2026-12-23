@@ -121,3 +121,4 @@ main.home{width:min(1080px,100% - 40px);padding-top:26px}
 .weekly .run-added{font-size:.89rem;margin:-4px 0 10px;text-align:center;color:var(--pine);font-weight:650}
 .weekly .rank-invite{gap:6px}
 @media(max-width:365px){.weekly-result .rank-invite .rank-link{font-size:.78rem}.weekly-result .rank-invite small{font-size:.75rem}}
+.home-meta .teacher-link{color:#09685c;font-weight:700;text-underline-offset:4px}

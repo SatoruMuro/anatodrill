@@ -47,13 +47,11 @@ export const CATEGORY_OPTIONS: Array<{ value: DrillCategory; label: string }> = 
 
 export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label: string }> = [
   { value: 'all', label: 'すべて' },
-  { value: 'text', label: '用語問題' },
-  { value: 'image', label: '画像問題' },
+  { value: 'image', label: '画像同定（図全体）' },
   { value: 'numbered_plate', label: '図版問題（丸で表示）' },
-  { value: 'hotspot', label: 'ホットスポット' },
 ];
 
-function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): boolean {
+export function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): boolean {
   if (region === 'all') return true;
   const value = term.region.trim().toLowerCase();
   // A spinal illustration of the dura belongs with the spine. General terms
@@ -73,7 +71,7 @@ function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): b
   return regions[region].includes(value);
 }
 
-function categoryGroup(term: Term): Exclude<DrillCategory, 'all'> {
+export function categoryGroup(term: Term): Exclude<DrillCategory, 'all'> {
   const value = term.category.trim().toLowerCase();
   if (value === 'bone') return 'bone';
   if (value === 'muscle') return 'muscle';
@@ -85,7 +83,6 @@ function categoryGroup(term: Term): Exclude<DrillCategory, 'all'> {
 
 function matchesQuestionFormat(question: Question, format: DrillQuestionFormat): boolean {
   if (format === 'all') return true;
-  if (format === 'text') return question.type === 'text_mcq';
   if (format === 'numbered_plate') return question.type === 'image_number_mcq';
   if (format === 'hotspot') return question.type === 'image_hotspot';
   return question.type === 'image_label_mcq' || question.type === 'single_image_mcq';

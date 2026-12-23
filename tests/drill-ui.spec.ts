@@ -123,19 +123,20 @@ test('region, category, format, and language filters are available on mobile', a
 test('new answers are stored in the question modality', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'ドリル' }).click();
-  await page.getByLabel('問題形式').selectOption('text');
+  await expect(page.getByLabel('問題形式').locator('option[value=text]')).toHaveCount(0);
+  await page.getByLabel('問題形式').selectOption('numbered_plate');
   await page.getByRole('button', { name: 'ドリル開始' }).click();
   await page.locator('.choice-button').first().click();
 
   await expect.poll(async () => page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('anatodrill.learningData.v2') ?? 'null');
     return Object.values<{ modality: string }>(data.progress).map((record) => record.modality);
-  })).toContain('text');
+  })).toContain('image');
   const modalities = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('anatodrill.learningData.v2') ?? 'null');
     return Object.values<{ modality: string }>(data.progress).map((record) => record.modality);
   });
-  expect(modalities).not.toContain('image');
+  expect(modalities).not.toContain('text');
 });
 
 test('basic scope is the default and advanced includes the entire drill bank', async ({ page }) => {

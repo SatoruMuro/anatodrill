@@ -653,12 +653,15 @@ try {
   const testSets = buildTestSets();
 
   writeJson('terms.json', terms);
-  writeJson('questions.json', questions);
+  // Preserve the source bank and vocabulary needed by older progress and backups.
+  // Every learner-facing mode consumes this single illustrated question bank.
+  const illustrated = questions.filter(q => q.type !== 'text_mcq');
+  writeJson('questions.json', illustrated);
   writeJson('images.json', images);
   writeJson('testSets.json', testSets);
 
   console.log(
-    `Built JSON data from CSV: ${terms.length} terms, ${questions.length} questions, ${images.length} images, ${testSets.length} test sets.`,
+    `Built JSON data from CSV: ${terms.length} terms, ${illustrated.length} illustrated questions (${questions.length - illustrated.length} text questions archived), ${images.length} images, ${testSets.length} test sets.`,
   );
 } catch (error) {
   console.error(`Failed to build JSON data from CSV: ${error.message}`);

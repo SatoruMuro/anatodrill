@@ -8,13 +8,12 @@ const publicRoot = join(root, 'public');
 const csvRoot = join(root, 'content', 'csv');
 
 const QUESTION_TYPES = new Set([
-  'text_mcq',
   'image_label_mcq',
   'image_number_mcq',
   'image_hotspot',
   'single_image_mcq',
 ]);
-const MCQ_TYPES = new Set(['text_mcq', 'image_label_mcq', 'image_number_mcq', 'single_image_mcq']);
+const MCQ_TYPES = new Set(['image_label_mcq', 'image_number_mcq', 'single_image_mcq']);
 const IMAGE_QUESTION_TYPES = new Set(['image_label_mcq', 'image_number_mcq', 'image_hotspot', 'single_image_mcq']);
 
 const errors = [];

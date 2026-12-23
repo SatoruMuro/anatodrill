@@ -81,6 +81,8 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
     doc.text(title, 36, 91);
   }
 
+  const assigned = payload.testSetId.startsWith('A1-');
+  const shortTitle = assigned ? '指定課題 ' + payload.testSetId.split('-')[1] : payload.testSetTitleJa;
   header('合格証', answers ? '解剖学用語　／　授業用テスト' : '解剖学用語　／　セルフチェックテスト');
   font(11, muted);
   doc.text('以下の受験者は、記載のテストで合格基準に達しました。', 36, 119);
@@ -104,7 +106,7 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
     ['選択肢の言語', payload.choiceLanguageLabel],
     ['完了日時', formatDateTime(payload.completedAt)],
     ['所要時間', formatDuration(payload.durationSeconds)],
-    ['出題範囲ID・版', payload.testSetId + '  /  ' + payload.testSetVersion],
+    [assigned ? '課題コード・版' : '出題範囲ID・版', payload.testSetId + '  /  ' + payload.testSetVersion],
     ['アプリの版', APP_NAME + '  v' + payload.appVersion],
     ['解答記録', answers ? '全' + answers.length + '問（次ページ以降）' : '個別の解答記録なし'],
   ];
@@ -115,7 +117,7 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
     const height = 42 + (lines.length - 1) * 16;
     if (y + height > 707) {
       doc.addPage();
-      header('合格証（続き）', payload.testSetTitleJa);
+      header('合格証（続き）', shortTitle);
       y = 119;
     }
     line(y);
@@ -151,7 +153,7 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
       const height = Math.max(38, 6 + Math.max(...cells.map(cell => cell.length)) * lineHeight);
       if (i === 0 || rows === 15 || y + height > 777) {
         doc.addPage();
-        header('解答記録', payload.testSetTitleJa + '　／　' + payload.choiceLanguageLabel);
+        header('解答記録', shortTitle + '　／　' + payload.choiceLanguageLabel);
         font(10, muted);
         doc.text(correct + ' / ' + total + ' 問正解　　' + score + '%', right, 90, { align: 'right' });
         doc.setFillColor(pine).rect(36, 110, width, 26, 'F');

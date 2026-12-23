@@ -69,14 +69,14 @@ test('wrong receipt and offline retry preserve the submission and drill state',a
   });
   await page.goto('./');
   await page.getByRole('button',{name:'ドリル',exact:true}).click();
-  await page.getByLabel('問題形式').selectOption('text');
+  await page.getByLabel('問題形式').selectOption('numbered_plate');
   await page.getByLabel('表示言語').selectOption('english');
   await page.getByRole('button',{name:'ドリル開始'}).click();
   await page.locator('.choice-button').first().click();
   const saved=await page.evaluate(()=>localStorage.getItem('anatodrill.learningData.v2'));
   await page.getByRole('button',{name:report}).click();
   const dialog=page.getByRole('dialog',{name:report});
-  await expect(dialog.getByRole('radio')).toHaveCount(4);
+  await expect(dialog.getByRole('radio')).toHaveCount(6);
   await dialog.getByText('その他').click();
   await dialog.getByText('報告を送信').click();
   for(const n of [1,2]) {
@@ -87,7 +87,7 @@ test('wrong receipt and offline retry preserve the submission and drill state',a
   await expect(page.getByText(/ご報告ありがとうございます/)).toBeVisible();
   expect(bodies).toHaveLength(3);
   expect(new Set(bodies).size).toBe(1);
-  expect(JSON.parse(bodies[0])).toMatchObject({imageId:null,target:null,language:'english',comment:''});
+  expect(JSON.parse(bodies[0])).toMatchObject({imageId:expect.any(String),target:expect.any(Object),language:'english',comment:''});
   expect(await page.evaluate(()=>localStorage.getItem('anatodrill.learningData.v2'))).toBe(saved);
   await page.getByRole('button',{name:'次へ',exact:true}).click();
   await expect(page.getByText('2 / 10')).toBeVisible();
