@@ -4904,8 +4904,8 @@ pdf_kaibo7_aa8cfa78c8,テント切痕,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_a52b649873,小脳鎌,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f7ceb68e02,鞍隔膜,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5215359a39,三叉神経腔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_427a088a9b,硬膜下腔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_3fad152577,硬膜上腔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_427a088a9b,硬膜下腔,subdural space,spatium subdurale,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_3fad152577,硬膜上腔,epidural space,spatium epidurale,meninges,spine,basic_trunk,脊柱管の壁と脊髄硬膜の間にある硬膜上腔には、脂肪組織や内椎骨静脈叢があります。図の上側が後方です。
 pdf_kaibo7_e03244cab3,脊髄硬膜,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f51afcbd8e,クモ膜,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a43a6ba70b,クモ膜下腔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -4941,7 +4941,7 @@ pdf_kaibo7_fa12d5f516,脈絡糸球,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_87753f06c8,脊髄軟膜,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_e4348771ab,歯状靱帯,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0acaaed5b0,中間頸部中隔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_36ec6c908a,終糸,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_36ec6c908a,終糸,filum terminale,filum terminale,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_019e6844bf,硬膜部,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_666479c5c1,尾骨靱帯,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_31853bc000,軟膜部,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -4949,12 +4949,12 @@ pdf_kaibo7_28cddf4ccc,軟膜終糸,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_fca71855bf,脊髄,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5e0b06088c,頸膨大,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5d0f01c149,腰仙膨大,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_05e48a7140,腰膨大,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_b4217ce7cc,脊髄円錐,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_05e48a7140,腰膨大,lumbosacral enlargement,intumescentia lumbosacralis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_b4217ce7cc,脊髄円錐,conus medullaris,conus medullaris,nervous system,spine,basic_trunk,脊髄の下端は円錐状に細くなります。その先には終糸が続き、周囲を馬尾の神経根が下ります。
 pdf_kaibo7_6fd4d56865,脊髄終糸,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f204d478cf,終室,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_fc3fdb5560,前正中裂,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_574caf7af9,後正中溝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_fc3fdb5560,前正中裂,anterior median fissure,fissura mediana anterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_574caf7af9,後正中溝,posterior median sulcus,sulcus medianus posterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0c5d58d4d3,後正中中隔,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_59d6d2c8db,前外側溝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ff54622585,後外側溝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6255,8 +6255,8 @@ pdf_kaibo7_0bfeec84c7,関節神経,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_9a7ba2474c,筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_609c20aec0,脊髄神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_8513217bab,根糸,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_90220f2ca4,前根,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_19b0d436b2,後根,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_90220f2ca4,前根,anterior root of spinal nerve,radix anterior nervi spinalis,nerve,spine,basic_trunk,前根は脊髄から出る遠心性の神経線維を含みます。後根と合流して脊髄神経を作ります。
+pdf_kaibo7_19b0d436b2,後根,posterior root of spinal nerve,radix posterior nervi spinalis,nerve,spine,basic_trunk,後根は求心性の神経線維を含みます。後根にある脊髄神経節には一次感覚ニューロンの細胞体があります。
 pdf_kaibo7_fb87dc2060,脊髄神経幹,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5730d72fe1,反回枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ed828321bb,馬尾,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6424,7 +6424,7 @@ pdf_kaibo7_885ea44f89,通枝,,,nervous system,general,pdf_reference_terms,kaibo7
 pdf_kaibo7_8756952011,鼓索神経との交通枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5a73da373d,迷走神経脳神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_80631be573,咽頭神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_234b8e70ab,上喉頭神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_234b8e70ab,上喉頭神経,superior laryngeal nerve,nervus laryngeus superior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5475fe80ff,外枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_6f04c33767,内枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_7a8abacbfe,反回神経下喉頭,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6460,7 +6460,7 @@ pdf_kaibo7_3a953eb626,後頭下神経,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_8dbd5011a0,大後頭神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0a23e5b056,第三後頭神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0467d8d91b,後頸神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_cfb33ccd5e,頸神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_cfb33ccd5e,頸神経叢,cervical plexus,plexus cervicalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_069e657682,頸神経ワナ,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_c123bf7519,上根,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_1ac392f3ba,下根,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6482,7 +6482,7 @@ pdf_kaibo7_949eb8fe7b,中神経幹,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_579923d478,下神経幹,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0dea4596ae,鎖骨上部,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ed8a68a796,肩甲背神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_731b59ff9c,長胸神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_731b59ff9c,長胸神経,long thoracic nerve,nervus thoracicus longus,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5cf906d725,鎖骨下筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_e06659f28c,肩甲上神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_d7718f2141,肩甲下神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6522,20 +6522,20 @@ pdf_kaibo7_0bcefe8892,尺骨神経との交通,,,nervous system,general,pdf_refe
 pdf_kaibo7_e42d572efb,腋窩神経,axillary nerve,nervus axillaris,nerve,general,basic_upper,腋窩神経は上腕骨外科頸に沿って後方へ回り、三角筋の深面を走ります。
 pdf_kaibo7_02b94b1e99,上外側上腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f16c4d6195,胸神経T1-T12,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_b4b7905c8c,肋間神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_b4b7905c8c,肋間神経,intercostal nerve,nervus intercostalis,nerve,thorax,basic_trunk,第1〜第11胸神経の前枝を肋間神経といいます。図で示したのは第6肋間神経です。
 pdf_kaibo7_907da508b6,胸外側皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_e75f660119,腹外側皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_447b2235fe,肋間上腕神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ece55e5a93,胸前皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b707814de2,腹前皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_f5342b3650,肋下神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_f5342b3650,肋下神経,subcostal nerve,nervus subcostalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_060e69d759,腰神経L1-L5,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_1b7f8720c5,上殿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_413fcb1e34,後神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_abc923303c,仙骨神経・尾骨神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_dec9fdaf74,中殿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ba5e2e6dd6,腰仙骨神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_c163b0f084,腰神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_c163b0f084,腰神経叢,lumbar plexus,plexus lumbalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_38c831985b,腸骨下腹神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_80e486e90f,前皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a16e90365d,腸骨鼡径神経,ilioinguinal nerve,nervus ilioinguinalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6552,11 +6552,11 @@ pdf_kaibo7_95d3b5c046,伏在神経,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_bc8e00d2b9,膝蓋下枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a5e684a875,内側下腿皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_bc9f0957ab,腰仙骨神経幹,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_fee7927b8d,仙骨神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_fee7927b8d,仙骨神経叢,sacral plexus,plexus sacralis,nerve,pelvis,basic_trunk,仙骨神経叢は腰仙骨幹と仙骨神経の前枝からなり、梨状筋の前面に広がります。坐骨神経や上殿神経、下殿神経などがここから分かれます。
 pdf_kaibo7_957d58789d,内閉鎖筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_5d0bafaedb,梨状筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_11ed798a72,大腿方形筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_b39ab889bd,上殿神経,superior gluteal nerve,nervus gluteus superior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_b39ab889bd,上殿神経,superior gluteal nerve,nervus gluteus superior,nerve,lower limb,basic_trunk,上殿神経は主にL4〜S1に由来し、梨状筋の上方から殿部に出ます。中殿筋、小殿筋、大腿筋膜張筋を支配します。
 pdf_kaibo7_845a0b3373,下殿神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_e459b33420,後大腿皮神経,posterior femoral cutaneous nerve,nervus cutaneus femoris posterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_615cbf3515,下殿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6600,7 +6600,7 @@ pdf_kaibo7_c2e044145a,総底側趾指神,,,nervous system,general,pdf_reference_
 pdf_kaibo7_fa5bb02431,固有底側趾指,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ae6cd571f0,自律神経系,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_3e6dfa3982,交感神経,sympathetic nerves,nervi sympathici,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_317b8384ee,交感神経幹,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_317b8384ee,交感神経幹,sympathetic trunk,truncus sympathicus,nerve,general,basic_trunk,交感神経幹は脊柱の両側を縦に走ります。上下の神経節どうしが神経線維の束でつながっています。
 pdf_kaibo7_2957d9c958,幹神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f546a4d12c,節間枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_57cce45014,灰白交通枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6625,7 +6625,7 @@ pdf_kaibo7_c05f1f6265,椎骨動脈神経,,,nervous system,general,pdf_reference_
 pdf_kaibo7_06eeaa035d,胸神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_496595072e,胸心臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_7fc2a9df83,胸肺枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_2f9420d238,大内臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_2f9420d238,大内臓神経,greater splanchnic nerve,nervus splanchnicus major,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_c3906bed58,内臓神経神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_15147a34bb,小内臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_4da4e0f49d,最下内臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
