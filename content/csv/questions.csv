@@ -133,3 +133,4 @@ q_core_occipital_lobe,text_mcq,basic_head,内側面に鳥距溝をもち、そ�
 q_core_temporal_lobe,text_mcq,basic_head,外側溝の下方にあり、横側頭回に一次聴覚野をもつ大脳の葉はどれか。,temporal_lobe,temporal_lobe|parietal_lobe|occipital_lobe|frontal_lobe,,,側頭葉の上面は外側溝の奥に隠れており、ここに横側頭回がある。,
 q_core_telencephalon,text_mcq,basic_head,二次脳胞のうち、左右の大脳半球に発達し、その内腔が側脳室になるのはどれか。,telencephalon,telencephalon|midbrain|metencephalon|myelencephalon,,,前脳は終脳と間脳に分かれる。終脳の内腔は側脳室に、間脳の内腔は第三脳室になる。,
 q_core_thalamus,text_mcq,basic_head,間脳のうち、第三脳室の側壁の上部をつくり、体性感覚などを大脳皮質へ中継する構造はどれか。,thalamus,thalamus|midbrain|pons|mammillary_body,,,視床は第三脳室を挟んで左右に位置する。第三脳室の側壁では、視床下溝が視床と視床下部の境界になる。,
+q_auto_gray778_plate_label_3_core_mandibular_nerve,image_number_mcq,basic_head,図中の「3」で示す構造はどれか。,core_mandibular_nerve,core_mandibular_nerve|core_ophthalmic_nerve|core_maxillary_nerve|core_facial_nerve,gray778_plate,3,下顎神経は三叉神経の第3枝で、卵円孔を通ります。舌神経や下歯槽神経はその枝です。,
