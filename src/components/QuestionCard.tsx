@@ -121,6 +121,8 @@ export function QuestionCard({
       termId: question.answerTermId,
       choiceLanguageMode,
       modality: questionModality(question),
+      selectedTermId: state.selectedTermId,
+      point: state.point,
       correct: state.correct,
     });
   };

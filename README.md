@@ -4,7 +4,7 @@
 
 [Start the 10-question Challenge](https://satorumuro.github.io/anatodrill/?challenge=10)
 
-AnatoDrill is a browser-based self-study app for memorizing anatomy terminology with focused 10/20-question drills, weak-item and unlearned-item practice, filtered randomized drills, spaced repetition reviews, image-based questions, self-check tests, local backup, and PDF certificate generation. Drill, review, and test choices can be displayed in Japanese/English/Latin together, Japanese only, English only, or Latin only.
+AnatoDrill is a browser-based self-study app for memorizing anatomy terminology with focused 10/20-question drills, weak-item and unlearned-item practice, filtered randomized drills, spaced repetition reviews, image-based questions, classroom tests, local backup, and PDF certificate generation. Drill, review, and test choices can be displayed in Japanese/English/Latin together, Japanese only, English only, or Latin only.
 
 ## Tech Stack
 
@@ -17,6 +17,10 @@ AnatoDrill is a browser-based self-study app for memorizing anatomy terminology 
 - Playwright responsive UI regression tests
 
 Studying and saving progress work in the browser. No learner account is required. There are two separate Apps Script deployments, one for voluntary question reports and one for the weekly Challenge leaderboard.
+
+### Sharing a Challenge
+
+Only a completed 10-question Challenge offers social sharing. X and Threads open a draft with this run's score and a direct Challenge link. Instagram and Facebook use the device share sheet when available. Otherwise the learner can attach the saved PNG and paste the text manually. Sharing receives only the score. It never reads a test attempt, a learner name, a student ID or a leaderboard nickname.
 
 ### Weekly Challenge leaderboard
 
@@ -32,7 +36,7 @@ The home page and result screen show local weekly totals even without participat
 
 ### Question reports
 
-After answering a drill, challenge, review or preview question, learners can flag a problem without changing their score. The self-check test omits the link. The form sends a reason, optional comment, question and label details, displayed choices in order, selected answer, language, build revision and a per-submission UUID. It never reads learning history or participant details. Handwritten comments are untrusted input.
+After answering a drill, challenge, review or preview question, learners can flag a problem without changing their score. The classroom test omits the link. The form sends a reason, optional comment, question and label details, displayed choices in order, selected answer, language, build revision and a per-submission UUID. It never reads learning history or participant details. Handwritten comments are untrusted input.
 
 1. Use a private Google spreadsheet with a tab named `報告一覧`, the header row in `reporting/Code.gs`, and the Tokyo time zone. Keep column F for editorial notes. Access to the sheet stays restricted to reviewers.
 2. In a private Apps Script project, paste the receiver and replace its spreadsheet ID placeholder there only. Deploy a versioned web app that runs as the owner and accepts anonymous POSTs. The receiver only appends reports, limits bursts, and rejects unexpected fields. Monitor quotas since a public URL can receive unsolicited traffic.
@@ -271,7 +275,7 @@ Gray single-structure files under `public/images/gray/single/` are used for `sin
 
 ## Tests And Results
 
-Test mode does not ask users to select a regional test set. It draws 30 questions at random from every question that supports the selected Japanese, English, Latin, or trilingual answer mode. The setup screen shows the full eligible pool size; if fewer than 30 questions are eligible, AnatoDrill uses all available questions. The passing score is 80%.
+The classroom test (授業用テスト) draws 30 questions at random from every question that supports the selected Japanese, English, Latin, or trilingual answer mode. The setup screen shows the full eligible pool size; if fewer than 30 questions are eligible, AnatoDrill uses all available questions. The passing score is 80%.
 
 Regional test-set metadata remains in the generated data for internal question organization and compatibility with older test history, but it does not limit the current test pool.
 
@@ -281,11 +285,9 @@ Completed test attempts store the full-range scope ID, Japanese title, version, 
 - JSON result record
 - CSV result record
 
-The PDF certificate includes the app name, certificate title, name, student ID, question scope, scope ID, scope version, date/time, question count, correct answers, score percentage, passing score, pass/fail result, certificate ID, app version, and this disclaimer:
+The certificate shows the participant, score, scope, language, date, duration and pass threshold. Every page carries the same certificate ID. New attempts include a response sheet in question order, with the prompt or plate and label, the selected response, the correct answer and the grading decision. The browser saves a snapshot with the attempt so PDFs can be regenerated from history or a restored backup even if the question bank changes. Older attempts without individual answers produce only a summary. The PDF is a browser-generated study record. Its ID is a reference for matching pages and does not authenticate the document.
 
-```text
-This certificate is a self-check record generated by a browser-based learning app. It is not an official academic transcript.
-```
+The full study backup includes the answers. Individual result exports retain the existing summary format. The classroom test has no social sharing controls and sends no attempt data to the leaderboard.
 
 JSON and CSV result exports include:
 
@@ -327,6 +329,6 @@ At runtime, the app loads these files from the Vite base path, for example:
 /anatodrill/fonts/NotoSansJP-Bold.ttf
 ```
 
-The font ArrayBuffer is converted to base64 in the browser, then registered with jsPDF through `addFileToVFS` and `addFont`. If the Japanese font cannot be loaded, certificate generation falls back to an English-only PDF and writes a console warning.
+The font ArrayBuffer is converted to base64 in the browser, then registered with jsPDF through `addFileToVFS` and `addFont`. If bold is unavailable, the regular face is used. If the regular face cannot be loaded, the app offers a retry so Japanese names and answers are never silently omitted.
 
 Noto Sans JP is distributed under the SIL Open Font License 1.1. The app does not load external fonts or external font APIs at runtime.

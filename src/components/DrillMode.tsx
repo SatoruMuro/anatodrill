@@ -23,7 +23,7 @@ import {
   type DrillCategory,
   type DrillRegion,
 } from '../lib/drill';
-import { buildChallengeXShareUrl } from '../lib/testShare';
+import { ChallengeShare } from './ChallengeShare';
 import { finishChallenge, type Run } from '../lib/weekly';
 import { Weekly } from './Weekly';
 import { QuestionCard } from './QuestionCard';
@@ -230,15 +230,9 @@ export function DrillMode({
               <button type="button" className={incorrectQuestionIds.length ? 'secondary-button' : 'primary-button'} onClick={restart}>
                 もう一度10問Challenge
               </button>
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => window.open(buildChallengeXShareUrl(correctCount), '_blank', 'noopener,noreferrer')}
-              >
-                Xで結果をシェア
-              </button>
             </div>
           </section>
+          {finished.current && <ChallengeShare correct={finished.current.correct} />}
         </main>
       );
     }

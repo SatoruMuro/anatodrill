@@ -1,5 +1,7 @@
-import type { CertificatePayload, TestAttempt, TestResultRecord } from '../types/anatodrill';
-import { choiceLanguageModeLabel } from './choiceLanguage';
+import type {
+  AnatomyImage, AnswerRecord, CertificatePayload, Question, Term, TestAnswer, TestAttempt, TestResultRecord,
+} from '../types/anatodrill';
+import { choiceLanguageModeLabel, termChoiceLabel } from './choiceLanguage';
 
 const RESULT_FIELDS: Array<keyof TestResultRecord> = [
   'appVersion',
@@ -59,9 +61,39 @@ export function buildTestResultRecord(attempt: TestAttempt): TestResultRecord {
   };
 }
 
+export function snapshotTestAnswer(
+  question: Question,
+  record: AnswerRecord,
+  terms: ReadonlyMap<string, Term>,
+  images: ReadonlyMap<string, AnatomyImage>,
+): TestAnswer {
+  const label = (id: string) => {
+    const term = terms.get(id);
+    return term ? termChoiceLabel(term, record.choiceLanguageMode) : id;
+  };
+  const image = question.imageId && images.get(question.imageId);
+  const reference = image ? image.title : question.imageId;
+  const prompt = question.type === 'image_number_mcq' && question.targetLabel
+    ? `図中の番号 ${question.targetLabel}`
+    : question.prompt;
+  const { point, selectedTermId } = record;
+  const selected = selectedTermId ? label(selectedTermId)
+    : point ? `画像上の位置 (x ${point.x.toFixed(1)}%, y ${point.y.toFixed(1)}%)`
+    : '自己採点';
+  return {
+    questionId: record.questionId,
+    question: [reference, prompt].filter(Boolean).join('\n') || question.id,
+    selected,
+    answer: label(record.termId),
+    correct: record.correct,
+  };
+}
+
 export function buildCertificatePayload(attempt: TestAttempt): CertificatePayload {
   return {
     certificateId: attempt.certificateId,
+    answers: attempt.answers,
+    durationSeconds: attempt.durationSeconds,
     participant: {
       name: attempt.name,
       studentId: attempt.studentId,

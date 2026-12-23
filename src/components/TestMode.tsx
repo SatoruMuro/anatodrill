@@ -5,6 +5,7 @@ import type {
   Question,
   SelectableChoiceLanguageMode,
   Term,
+  TestAnswer,
   TestAttempt,
   TestParticipant,
 } from '../types/anatodrill';
@@ -17,9 +18,8 @@ import {
 import { formatDateTime, formatDuration } from '../lib/dates';
 import { generateCertificatePdf } from '../lib/pdf';
 import { takeRandom } from '../lib/random';
-import { buildCertificatePayload, downloadTestResultCsv, downloadTestResultJson } from '../lib/testResults';
+import { buildCertificatePayload, downloadTestResultCsv, downloadTestResultJson, snapshotTestAnswer } from '../lib/testResults';
 import { QuestionCard } from './QuestionCard';
-import { TestResultShare } from './TestResultShare';
 
 interface TestModeProps {
   questions: Question[];
@@ -53,7 +53,8 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
   const [choiceLanguageMode, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>('trilingual');
   const [queue, setQueue] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<AnswerRecord[]>([]);
+  const [answers, setAnswers] = useState<TestAnswer[]>([]);
+  const [pdfError, setPdfError] = useState(false);
   const [startedAt, setStartedAt] = useState<Date | null>(null);
   const [result, setResult] = useState<TestAttempt | null>(null);
   const [isGeneratingCertificate, setIsGeneratingCertificate] = useState(false);
@@ -86,15 +87,18 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
 
     setQueue(takeRandom(languageEligibleQuestions, effectiveQuestionCount));
     setAnswers([]);
+    setPdfError(false);
     setIndex(0);
     setStartedAt(new Date());
     setResult(null);
     setPhase('running');
+    window.scrollTo(0, 0);
   };
 
   const recordAnswer = (record: AnswerRecord) => {
     onRecordAnswer(record);
-    setAnswers((current) => [...current, record]);
+    const snapshot = snapshotTestAnswer(queue[index], record, termsById, imagesById);
+    setAnswers((current) => [...current, snapshot]);
   };
 
   const finishTest = () => {
@@ -107,6 +111,7 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
       id: `attempt-${completedAt.getTime()}`,
       name: participant.name.trim(),
       studentId: hasNoStudentId ? '' : participant.studentId.trim(),
+      answers,
       testSetId: ALL_RANGE_TEST_ID,
       testSetTitleJa: ALL_RANGE_TEST_TITLE,
       testSetVersion: ALL_RANGE_TEST_VERSION,
@@ -132,10 +137,12 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
       return;
     }
 
+    setPdfError(false);
     setIsGeneratingCertificate(true);
     try {
       await generateCertificatePdf(buildCertificatePayload(result));
     } catch (error) {
+      setPdfError(true);
       console.warn('AnatoDrill PDF: certificate generation failed.', error);
     } finally {
       setIsGeneratingCertificate(false);
@@ -147,8 +154,8 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
       <main className="page-shell narrow">
         <section className="mode-heading">
           <div>
-            <p className="eyebrow">Test mode</p>
-            <h2>セルフチェックテスト</h2>
+            <p className="eyebrow">Class test</p>
+            <h2>授業用テスト</h2>
           </div>
           <span className="progress-pill">合格 {PASSING_SCORE}%</span>
         </section>
@@ -208,7 +215,7 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
 
           <section className="test-set-detail" aria-label="テスト内容">
             <h3>{ALL_RANGE_TEST_TITLE}</h3>
-            <p>登録されている全分野の問題からランダムに出題します。</p>
+            <p>全分野からランダムに出題します。合格すると、氏名・学籍番号と全問の解答記録を含む提出用の合格証PDFを保存できます。</p>
             <dl className="compact-list">
               <div>
                 <dt>出題範囲</dt>
@@ -282,6 +289,16 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
             </div>
           </dl>
           <div className="button-row">
+            {result.passed && result.certificateId ? (
+              <button
+                type="button"
+                className="primary-button"
+                disabled={isGeneratingCertificate}
+                onClick={createCertificate}
+              >
+                {isGeneratingCertificate ? 'PDF生成中' : '合格証PDFを保存'}
+              </button>
+            ) : null}
             <button type="button" className="secondary-button" onClick={() => setPhase('setup')}>
               再受験
             </button>
@@ -291,19 +308,10 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
             <button type="button" className="secondary-button" onClick={() => downloadTestResultCsv(result)}>
               CSV結果
             </button>
-            {result.passed && result.certificateId ? (
-              <button
-                type="button"
-                className="primary-button"
-                disabled={isGeneratingCertificate}
-                onClick={createCertificate}
-              >
-                {isGeneratingCertificate ? 'PDF生成中' : 'PDF証明書を作成'}
-              </button>
-            ) : null}
           </div>
+          {result.passed && <p className="muted">合格証PDFには{result.total}問の解答記録が付きます。保存した履歴から再発行できます。</p>}
+          {pdfError && <p role="alert" className="error-text">合格証を作成できませんでした。通信状況を確認し、もう一度お試しください。</p>}
         </section>
-        <TestResultShare attempt={result} />
       </main>
     );
   }
@@ -314,7 +322,7 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">Test mode</p>
+          <p className="eyebrow">Class test</p>
           <h2>{ALL_RANGE_TEST_TITLE}</h2>
           <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
         </div>
@@ -334,6 +342,7 @@ export function TestMode({ questions, termsById, imagesById, onRecordAnswer, onS
         continueLabel={index + 1 === queue.length ? '結果を見る' : '次へ'}
         onAnswer={recordAnswer}
         onContinue={() => {
+          window.scrollTo(0, 0);
           if (index + 1 >= queue.length) {
             finishTest();
           } else {

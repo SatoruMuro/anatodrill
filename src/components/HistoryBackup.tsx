@@ -19,6 +19,7 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [generatingPdfAttemptId, setGeneratingPdfAttemptId] = useState<string | null>(null);
+  const [pdfErrorId, setPdfErrorId] = useState<string | null>(null);
   const knownTermIds = useMemo(() => new Set(terms.map((term) => term.id)), [terms]);
   const testSetsById = useMemo(() => buildTestSetMap(testSets), [testSets]);
   const summary = progressSummary(terms, data);
@@ -70,10 +71,12 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
       return;
     }
 
+    setPdfErrorId(null);
     setGeneratingPdfAttemptId(attempt.id);
     try {
       await generateCertificatePdf(buildCertificatePayload(attempt));
     } catch (error) {
+      setPdfErrorId(attempt.id);
       console.warn('AnatoDrill PDF: certificate generation failed from history.', error);
     } finally {
       setGeneratingPdfAttemptId(null);
@@ -207,6 +210,10 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
                     ) : (
                       <small>Version {attempt.testSetVersion}</small>
                     )}
+                    {attempt.passed && <small>{attempt.answers
+                      ? `解答記録付き（${attempt.total}問）`
+                      : '個別の解答記録がないため、合格証のみ再発行できます。'}</small>}
+                    {pdfErrorId === attempt.id && <p className="error-text" role="alert">合格証を作成できませんでした。通信状況を確認し、もう一度お試しください。</p>}
                     <div className="attempt-actions">
                       <button type="button" className="secondary-button" onClick={() => downloadTestResultJson(attempt)}>
                         JSON
@@ -218,10 +225,10 @@ export function HistoryBackup({ data, terms, testSets, onImportData }: HistoryBa
                         <button
                           type="button"
                           className="primary-button"
-                          disabled={generatingPdfAttemptId === attempt.id}
+                          disabled={generatingPdfAttemptId !== null}
                           onClick={() => downloadAttemptPdf(attempt.id)}
                         >
-                          {generatingPdfAttemptId === attempt.id ? 'PDF生成中' : 'PDF'}
+                          {generatingPdfAttemptId === attempt.id ? 'PDF生成中' : '合格証PDFを再発行'}
                         </button>
                       ) : null}
                     </div>

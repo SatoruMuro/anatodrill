@@ -33,6 +33,7 @@ test('10-question Challenge is prominent on mobile and starts in one tap', async
 });
 
 test('direct Challenge URL starts immediately and shows a scored result', async ({ page }) => {
+  await page.route('https://script.google.com/**', route => route.abort());
   await page.goto('./?challenge=10');
   await expect(page.getByText('1 / 10')).toBeVisible();
 
@@ -52,6 +53,51 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
   await expect(page.locator('.challenge-score')).toContainText('/ 10');
   await expect(page.getByRole('button', { name: 'もう一度10問Challenge' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Xで結果をシェア' })).toBeVisible();
+  const score = await page.locator('.challenge-score strong').innerText();
+  const preview = page.locator('.share-text-preview pre');
+  const text = await preview.innerText();
+  expect(text).toBe(`解剖学用語10問Challenge、${score}/10でした。\n\nhttps://satorumuro.github.io/anatodrill/?challenge=10\n#AnatoDrill`);
+  await expect(page.locator('.sns-share-button')).toHaveCount(4);
+  await expect(page.locator('.challenge-share-panel input')).toHaveCount(0);
+  for (const width of [320, 390, 820, 1280]) {
+    await page.setViewportSize({width, height: 844});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (process.env.CERT_QA) await page.screenshot({ path: '../share-' + width + '.png', fullPage: true });
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'), page.getByRole('button', { name: '結果画像を保存' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe(`AnatoDrill-Challenge-${score}-of-10.png`);
+  if (process.env.CERT_QA) await download.saveAs('../challenge.png');
+
+  await page.evaluate(() => {
+    window.open = url => { document.body.dataset.url = String(url); return null; };
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {writeText: async (value: string) => { document.body.dataset.copied = value; }},
+    });
+    Object.defineProperty(navigator, 'canShare', { value: () => true });
+    Object.defineProperty(navigator, 'share', {
+      value: async ({ text, files }: ShareData) => {
+        document.body.dataset.shared = JSON.stringify([text, files?.[0].name, files?.[0].type]);
+      },
+    });
+  });
+  for (const name of ['Xで結果をシェア', 'Threads']) {
+    await page.getByRole('button', { name, exact: true }).click();
+    const url = new URL(await page.locator('body').getAttribute('data-url') ?? '');
+    expect(url.hostname).toBe(name === 'Threads' ? 'www.threads.com' : 'x.com');
+    expect(url.searchParams.get('text')).toBe(text);
+  }
+  await page.getByRole('button', { name: '本文をコピー' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', text);
+  for (const name of ['Instagram', 'Facebook']) {
+    await page.evaluate(() => { delete document.body.dataset.shared; });
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('body')).toHaveAttribute('data-shared',
+      JSON.stringify([text, download.suggestedFilename(), 'image/png']));
+  }
+  await page.getByRole('button', { name: 'もう一度10問Challenge' }).click();
+  await expect(page.locator('.challenge-share-panel')).toHaveCount(0);
 });
 
 test('region, category, format, and language filters are available on mobile', async ({ page }) => {

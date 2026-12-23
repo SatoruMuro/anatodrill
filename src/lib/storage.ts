@@ -1,4 +1,4 @@
-import type { LearningData, LearningModality, TermProgress, TestAttempt } from '../types/anatodrill';
+import type { LearningData, LearningModality, TermProgress, TestAnswer, TestAttempt } from '../types/anatodrill';
 import { isChoiceLanguageMode } from './choiceLanguage';
 import { APP_NAME, APP_VERSION } from './constants';
 import { createEmptyLearningData, progressKey } from './progress';
@@ -52,6 +52,21 @@ function finiteNumber(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
+function normalizeAnswers(value: unknown, total: number, correct: number): TestAnswer[] | undefined {
+  // Older attempts have totals only. Never invent or print a partial answer sheet.
+  if (!Array.isArray(value) || !value.length || value.length !== total) return undefined;
+  const answers: TestAnswer[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) return undefined;
+    const { questionId, question, selected, answer, correct } = item;
+    if (typeof questionId !== 'string' || !questionId || typeof question !== 'string' || !question ||
+        typeof selected !== 'string' || !selected || typeof answer !== 'string' || !answer ||
+        typeof correct !== 'boolean') return undefined;
+    answers.push({ questionId, question, selected, answer, correct });
+  }
+  return answers.filter(item => item.correct).length === correct ? answers : undefined;
+}
+
 function normalizeAttempt(value: unknown): TestAttempt | null {
   if (!isRecord(value)) return null;
   const id = stringValue(value.id);
@@ -76,6 +91,7 @@ function normalizeAttempt(value: unknown): TestAttempt | null {
     durationSeconds < 0 || !certificateId || !appVersion
   ) return null;
   return {
+    answers: normalizeAnswers(value.answers, total, correct),
     id, name, studentId, testSetId, testSetTitleJa, testSetVersion, choiceLanguageMode, completedAt,
     total, correct, score, passingScore, passed: value.passed, durationSeconds, certificateId, appVersion,
   };
@@ -127,9 +143,9 @@ export function validateLearningData(value: unknown, knownTermIds: Set<string>):
 }
 
 function parseStored(key: string, knownTermIds: Set<string>): LearningData | null {
-  const raw = localStorage.getItem(key);
-  if (!raw) return null;
   try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
     return validateLearningData(JSON.parse(raw) as unknown, knownTermIds);
   } catch {
     return null;

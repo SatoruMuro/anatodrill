@@ -109,7 +109,17 @@ export interface TermProgress {
   level: number;
 }
 
+// Snapshot the wording at submission so reissues survive edits to the question bank.
+export interface TestAnswer {
+  questionId: string;
+  question: string;
+  selected: string;
+  answer: string;
+  correct: boolean;
+}
+
 export interface TestAttempt {
+  answers?: TestAnswer[];
   id: string;
   name: string;
   studentId: string;
@@ -154,6 +164,8 @@ export interface LearningData {
 }
 
 export interface AnswerRecord {
+  selectedTermId?: string;
+  point?: { x: number; y: number };
   questionId: string;
   termId: string;
   choiceLanguageMode: ChoiceLanguageMode;
@@ -178,6 +190,8 @@ export interface TestParticipant {
 }
 
 export interface CertificatePayload {
+  answers?: TestAnswer[];
+  durationSeconds: number;
   certificateId: string;
   participant: TestParticipant;
   testSetId: string;

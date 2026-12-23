@@ -10,7 +10,7 @@ const items: Array<{ key: ViewKey; label: string }> = [
   { key: 'home', label: 'ホーム' },
   { key: 'drill', label: 'ドリル' },
   { key: 'review', label: '今日の復習' },
-  { key: 'test', label: 'テスト' },
+  { key: 'test', label: '授業用テスト' },
   { key: 'questions', label: '問題一覧' },
   { key: 'plates', label: '図版学習' },
   { key: 'history', label: '履歴・バックアップ' },

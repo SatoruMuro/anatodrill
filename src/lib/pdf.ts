@@ -1,18 +1,11 @@
 import { jsPDF } from 'jspdf';
 import type { CertificatePayload } from '../types/anatodrill';
 import { APP_NAME } from './constants';
-import { formatDateTime } from './dates';
+import { formatDateTime, formatDuration } from './dates';
 
 const JAPANESE_FONT_FAMILY = 'NotoSansJP';
 const REGULAR_FONT_FILE = 'NotoSansJP-Regular.ttf';
 const BOLD_FONT_FILE = 'NotoSansJP-Bold.ttf';
-
-interface CertificateFont {
-  family: string;
-  normalStyle: 'normal';
-  boldStyle: 'normal' | 'bold';
-  supportsJapanese: boolean;
-}
 
 function fontUrl(fileName: string): string {
   return `${import.meta.env.BASE_URL}fonts/${fileName}`;
@@ -40,130 +33,163 @@ async function fetchFontAsBase64(fileName: string): Promise<string> {
   return arrayBufferToBase64(await response.arrayBuffer());
 }
 
-async function registerJapaneseFonts(doc: jsPDF): Promise<CertificateFont> {
+async function registerJapaneseFonts(doc: jsPDF) {
+  // Never silently drop Japanese names or answers from a submission.
+  const regular = await fetchFontAsBase64(REGULAR_FONT_FILE);
+  doc.addFileToVFS(REGULAR_FONT_FILE, regular);
+  doc.addFont(REGULAR_FONT_FILE, JAPANESE_FONT_FAMILY, 'normal');
   try {
-    const regularBase64 = await fetchFontAsBase64(REGULAR_FONT_FILE);
-    doc.addFileToVFS(REGULAR_FONT_FILE, regularBase64);
-    doc.addFont(REGULAR_FONT_FILE, JAPANESE_FONT_FAMILY, 'normal');
-
-    let boldStyle: CertificateFont['boldStyle'] = 'normal';
-    try {
-      const boldBase64 = await fetchFontAsBase64(BOLD_FONT_FILE);
-      doc.addFileToVFS(BOLD_FONT_FILE, boldBase64);
-      doc.addFont(BOLD_FONT_FILE, JAPANESE_FONT_FAMILY, 'bold');
-      boldStyle = 'bold';
-    } catch (error) {
-      console.warn('AnatoDrill PDF: Noto Sans JP bold font could not be loaded. Regular font will be used.', error);
-    }
-
-    return {
-      family: JAPANESE_FONT_FAMILY,
-      normalStyle: 'normal',
-      boldStyle,
-      supportsJapanese: true,
-    };
-  } catch (error) {
-    console.warn('AnatoDrill PDF: Noto Sans JP font could not be loaded. Falling back to English-only PDF output.', error);
-    return {
-      family: 'helvetica',
-      normalStyle: 'normal',
-      boldStyle: 'bold',
-      supportsJapanese: false,
-    };
+    const bold = await fetchFontAsBase64(BOLD_FONT_FILE);
+    doc.addFileToVFS(BOLD_FONT_FILE, bold);
+    doc.addFont(BOLD_FONT_FILE, JAPANESE_FONT_FAMILY, 'bold');
+    return 'bold';
+  } catch {
+    return 'normal';
   }
 }
 
-function asciiFallback(value: string, fallback: string): string {
-  return /^[\x20-\x7E]*$/.test(value) && value.trim() ? value : fallback;
-}
-
-function certificateRows(payload: CertificatePayload, supportsJapanese: boolean): Array<[string, string]> {
-  if (supportsJapanese) {
-    return [
-      ['氏名', payload.participant.name],
-      ['学籍番号', payload.participant.studentId || 'なし'],
-      ['出題範囲', payload.testSetTitleJa],
-      ['出題範囲ID', payload.testSetId],
-      ['Version', payload.testSetVersion],
-      ['選択肢', payload.choiceLanguageLabel],
-      ['日時', formatDateTime(payload.completedAt)],
-      ['問題数', String(payload.total)],
-      ['正答数', String(payload.correct)],
-      ['スコア', `${payload.score}%`],
-      ['合格基準', `${payload.passingScore}%`],
-      ['判定', payload.passed ? '合格' : '未合格'],
-      ['証明書ID', payload.certificateId],
-      ['アプリバージョン', payload.appVersion],
-    ];
-  }
-
-  return [
-    ['Name', asciiFallback(payload.participant.name, 'Name contains non-Latin characters')],
-    [
-      'Student ID',
-      payload.participant.studentId
-        ? asciiFallback(payload.participant.studentId, 'Student ID contains non-Latin characters')
-        : 'Not provided',
-    ],
-    ['Question scope', asciiFallback(payload.testSetTitleJa, 'Japanese scope name omitted')],
-    ['Question scope ID', asciiFallback(payload.testSetId, 'Scope ID contains non-Latin characters')],
-    ['Scope version', asciiFallback(payload.testSetVersion, 'Scope version contains non-Latin characters')],
-    ['Choice language', asciiFallback(payload.choiceLanguageLabel, 'Choice language contains non-Latin characters')],
-    ['Date and time', formatDateTime(payload.completedAt)],
-    ['Number of questions', String(payload.total)],
-    ['Correct answers', String(payload.correct)],
-    ['Score percentage', `${payload.score}%`],
-    ['Passing score', `${payload.passingScore}%`],
-    ['Pass/fail result', payload.passed ? 'Pass' : 'Fail'],
-    ['Certificate ID', payload.certificateId],
-    ['App version', payload.appVersion],
-  ];
-}
+const pine = '#0D6B5F';
+const ink = '#172F2B';
+const muted = '#526963';
+const rule = '#CFDDD8';
+const pale = '#EAF6F2';
+const brick = '#A13927';
 
 export async function generateCertificatePdf(payload: CertificatePayload): Promise<void> {
-  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-  const font = await registerJapaneseFonts(doc);
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const margin = 54;
-  let y = 72;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
+  const boldStyle = await registerJapaneseFonts(doc);
+  const right = doc.internal.pageSize.getWidth() - 36;
+  const width = right - 36;
+  const { participant, answers, total, correct, score } = payload;
+  doc.setProperties({ title: APP_NAME + ' 合格証 ' + payload.certificateId });
 
-  doc.setDrawColor(13, 107, 95);
-  doc.setLineWidth(2);
-  doc.rect(36, 36, pageWidth - 72, 770);
+  function font(size: number, color = ink, bold = false) {
+    doc.setFont(JAPANESE_FONT_FAMILY, bold ? boldStyle : 'normal');
+    doc.setFontSize(size);
+    doc.setTextColor(color);
+  }
+  function line(y: number) {
+    doc.setLineWidth(0.6).setDrawColor(rule).line(36, y, right, y);
+  }
+  function header(title: string, info: string) {
+    doc.setFillColor(pine).rect(36, 31, 24, 4, 'F');
+    font(13, pine, true);
+    doc.text(APP_NAME, 36, 54);
+    font(10, muted);
+    doc.text(info, right, 54, { align: 'right' });
+    font(23, ink, true);
+    doc.text(title, 36, 91);
+  }
 
-  doc.setFont(font.family, font.boldStyle);
-  doc.setFontSize(18);
-  doc.text(APP_NAME, margin, y);
-
-  y += 42;
-  doc.setFontSize(22);
-  doc.text('Anatomy Terminology Self-Check Certificate', margin, y, {
-    maxWidth: pageWidth - margin * 2,
+  header('合格証', answers ? '解剖学用語　／　授業用テスト' : '解剖学用語　／　セルフチェックテスト');
+  font(11, muted);
+  doc.text('以下の受験者は、記載のテストで合格基準に達しました。', 36, 119);
+  doc.setFillColor(pale).roundedRect(36, 145, width, 90, 6, 6, 'F');
+  const summary = [
+    ['得点', score + '%'], ['正答数', correct + ' / ' + total + ' 問'],
+    ['合格基準', payload.passingScore + '%'], ['判定', '合格'],
+  ];
+  summary.forEach(([title, value], i) => {
+    const x = 36 + width * (i + 0.5) / summary.length;
+    font(10, muted);
+    doc.text(title, x, 173, { align: 'center' });
+    font(19, pine, true);
+    doc.text(value, x, 211, { align: 'center' });
   });
 
-  y += 48;
-  doc.setFont(font.family, font.normalStyle);
-  doc.setFontSize(12);
+  const details = [
+    ['氏名', participant.name],
+    ['学籍番号', participant.studentId || 'なし'],
+    ['テスト', payload.testSetTitleJa],
+    ['選択肢の言語', payload.choiceLanguageLabel],
+    ['完了日時', formatDateTime(payload.completedAt)],
+    ['所要時間', formatDuration(payload.durationSeconds)],
+    ['出題範囲ID・版', payload.testSetId + '  /  ' + payload.testSetVersion],
+    ['アプリの版', APP_NAME + '  v' + payload.appVersion],
+    ['解答記録', answers ? '全' + answers.length + '問（次ページ以降）' : '個別の解答記録なし'],
+  ];
+  let y = 266;
+  for (const [label, value] of details) {
+    font(12);
+    const lines: string[] = doc.splitTextToSize(value, right - 184);
+    const height = 42 + (lines.length - 1) * 16;
+    if (y + height > 707) {
+      doc.addPage();
+      header('合格証（続き）', payload.testSetTitleJa);
+      y = 119;
+    }
+    line(y);
+    font(10, muted);
+    doc.text(label, 45, y + 26);
+    font(12);
+    doc.text(lines, 184, y + 26, { lineHeightFactor: 16 / 12 });
+    y += height;
+  }
+  line(y);
+  font(9.5, muted);
+  doc.text('この合格証は受験者のブラウザで作成した学習記録です。大学等が発行する公式の成績証明書ではありません。', 36, y + 35,
+    { maxWidth: width, lineHeightFactor: 1.5 });
 
-  const rows = certificateRows(payload, font.supportsJapanese);
+  if (answers?.length) {
+    // Keep each response on a single page, including long Latin terms and Japanese prompts.
+    const cellX = [68, 230, 374];
+    const cellWidths = [151, 134, 134];
+    const lineHeight = 10.4;
+    const size = 9;
+    let rows = 0;
+    answers.forEach((record, i) => {
+      font(size);
+      const cells = [record.question, record.selected, record.answer].map((value, j): string[] => {
+        const content = j === 0 ? value : value.split(' / ').join('\n');
+        const lines: string[] = doc.splitTextToSize(content, cellWidths[j]);
+        // Hang closing punctuation in the gutter instead of leaving it on its own line.
+        for (let k = lines.length - 1; k > 0; k--) {
+          if (/^[。、）」]$/.test(lines[k])) lines[k - 1] += lines.splice(k, 1)[0];
+        }
+        return lines;
+      });
+      const height = Math.max(38, 6 + Math.max(...cells.map(cell => cell.length)) * lineHeight);
+      if (i === 0 || rows === 15 || y + height > 777) {
+        doc.addPage();
+        header('解答記録', payload.testSetTitleJa + '　／　' + payload.choiceLanguageLabel);
+        font(10, muted);
+        doc.text(correct + ' / ' + total + ' 問正解　　' + score + '%', right, 90, { align: 'right' });
+        doc.setFillColor(pine).rect(36, 110, width, 26, 'F');
+        font(9, '#FFFFFF', true);
+        doc.text('No.', 42, 127);
+        doc.text('設問・図版', cellX[0], 127);
+        doc.text('受験者の解答', cellX[1], 127);
+        doc.text('正答', cellX[2], 127);
+        doc.text('判定', 536, 127, { align: 'center' });
+        y = 136;
+        rows = 0;
+      }
+      if (!record.correct || rows % 2 === 1) {
+        doc.setFillColor(record.correct ? '#F5F9F8' : '#FFF2ED').rect(36, y, width, height, 'F');
+      }
+      const center = y + height / 2 + 3;
+      font(9, muted, true);
+      doc.text(String(i + 1), 49, center, { align: 'center' });
+      cells.forEach((lines, j) => {
+        font(size, j === 1 && !record.correct ? brick : ink);
+        doc.text(lines, cellX[j], center - (lines.length - 1) * lineHeight / 2, { lineHeightFactor: lineHeight / size });
+      });
+      font(9, record.correct ? pine : brick, true);
+      doc.text(record.correct ? '正解' : '不正解', 536, center, { align: 'center' });
+      y += height;
+      line(y);
+      rows++;
+    });
+  }
 
-  rows.forEach(([label, value]) => {
-    doc.setFont(font.family, font.boldStyle);
-    doc.text(`${label}:`, margin, y);
-    doc.setFont(font.family, font.normalStyle);
-    doc.text(value, margin + 150, y, { maxWidth: pageWidth - margin * 2 - 150 });
-    y += 28;
-  });
-
-  y += 20;
-  doc.setFont(font.family, font.normalStyle);
-  doc.setTextColor(80, 80, 80);
-  doc.text(
-    'This certificate is a self-check record generated by a browser-based learning app. It is not an official academic transcript.',
-    margin,
-    y,
-    { maxWidth: pageWidth - margin * 2 },
-  );
-
+  const pages = doc.getNumberOfPages();
+  for (let i = 1; i <= pages; i++) {
+    doc.setPage(i);
+    line(789);
+    font(9, pine, true);
+    doc.text('証明書ID　' + payload.certificateId, 36, 808);
+    font(9, muted);
+    doc.text(i + ' / ' + pages, right, 808, { align: 'right' });
+  }
   doc.save(`AnatoDrill-certificate-${payload.certificateId}.pdf`);
 }

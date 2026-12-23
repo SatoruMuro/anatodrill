@@ -1,41 +1,9 @@
-import type { TestAttempt } from '../types/anatodrill';
-import { choiceLanguageModeLabel } from './choiceLanguage';
-
-export const ANATODRILL_HOME_URL = 'https://satorumuro.github.io/anatodrill/';
+const ANATODRILL_HOME_URL = 'https://satorumuro.github.io/anatodrill/';
 export const ANATODRILL_CHALLENGE_URL = `${ANATODRILL_HOME_URL}?challenge=10`;
 export const ANATODRILL_SHARE_HASHTAG = '#AnatoDrill';
 
 const SHARE_CARD_SIZE = 1080;
 const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif';
-
-function shareResultLabel(attempt: TestAttempt): string {
-  return attempt.passed ? '合格' : '未合格';
-}
-
-export function buildTestResultShareText(attempt: TestAttempt, includeName: boolean): string {
-  const lines = ['AnatoDrillの全範囲テストに挑戦しました！'];
-  const name = attempt.name.trim();
-
-  if (includeName && name) {
-    lines.push(`${name}さんの結果`);
-  }
-
-  lines.push(
-    `スコア：${attempt.score}%（${attempt.correct}/${attempt.total}問正解）`,
-    `判定：${shareResultLabel(attempt)}`,
-    `選択肢：${choiceLanguageModeLabel(attempt.choiceLanguageMode)}`,
-    '',
-    'あなたと通る、アナトドリル',
-    ANATODRILL_HOME_URL,
-    ANATODRILL_SHARE_HASHTAG,
-  );
-
-  return lines.join('\n');
-}
-
-export function buildXShareUrl(attempt: TestAttempt, includeName: boolean): string {
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(buildTestResultShareText(attempt, includeName))}`;
-}
 
 export function buildChallengeResultShareText(correct: number): string {
   return [
@@ -50,14 +18,14 @@ export function buildChallengeXShareUrl(correct: number): string {
   return `https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeResultShareText(correct))}`;
 }
 
-export function buildThreadsShareUrl(attempt: TestAttempt, includeName: boolean): string {
+export function buildThreadsShareUrl(correct: number): string {
   return `https://www.threads.com/intent/post?text=${encodeURIComponent(
-    buildTestResultShareText(attempt, includeName),
+    buildChallengeResultShareText(correct),
   )}`;
 }
 
 export function buildFacebookShareUrl(): string {
-  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(ANATODRILL_HOME_URL)}`;
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(ANATODRILL_CHALLENGE_URL)}`;
 }
 
 function roundedRect(
@@ -82,22 +50,6 @@ function roundedRect(
   context.closePath();
 }
 
-function fitText(
-  context: CanvasRenderingContext2D,
-  text: string,
-  maxWidth: number,
-): string {
-  if (context.measureText(text).width <= maxWidth) {
-    return text;
-  }
-
-  let fitted = text;
-  while (fitted.length > 1 && context.measureText(`${fitted}…`).width > maxWidth) {
-    fitted = fitted.slice(0, -1);
-  }
-  return `${fitted}…`;
-}
-
 function dataUrlToFile(dataUrl: string, fileName: string): File {
   const [, base64 = ''] = dataUrl.split(',');
   const binary = atob(base64);
@@ -110,7 +62,7 @@ function dataUrlToFile(dataUrl: string, fileName: string): File {
   return new File([bytes], fileName, { type: 'image/png' });
 }
 
-export function createTestResultShareCard(attempt: TestAttempt, includeName: boolean): File {
+export function createChallengeShareCard(correct: number): File {
   const canvas = document.createElement('canvas');
   canvas.width = SHARE_CARD_SIZE;
   canvas.height = SHARE_CARD_SIZE;
@@ -119,9 +71,6 @@ export function createTestResultShareCard(attempt: TestAttempt, includeName: boo
   if (!context) {
     throw new Error('結果画像を作成できませんでした。');
   }
-
-  const name = attempt.name.trim();
-  const resultColor = attempt.passed ? '#0d6b5f' : '#a33a2b';
 
   context.fillStyle = '#f4f8f6';
   context.fillRect(0, 0, SHARE_CARD_SIZE, SHARE_CARD_SIZE);
@@ -157,37 +106,22 @@ export function createTestResultShareCard(attempt: TestAttempt, includeName: boo
   context.font = `900 58px ${SHARE_CARD_FONT}`;
   context.fillText('AnatoDrill', 275, 207);
 
-  context.fillStyle = resultColor;
-  roundedRect(context, 120, 292, 190, 72, 36);
-  context.fill();
-  context.fillStyle = '#ffffff';
-  context.font = `900 34px ${SHARE_CARD_FONT}`;
   context.textAlign = 'center';
-  context.fillText(shareResultLabel(attempt), 215, 328);
-
-  context.fillStyle = '#53635e';
-  context.font = `800 31px ${SHARE_CARD_FONT}`;
-  context.textAlign = 'left';
-  context.fillText('全範囲テスト', 342, 329);
-
-  context.fillStyle = resultColor;
-  context.font = `900 190px ${SHARE_CARD_FONT}`;
-  context.textAlign = 'center';
-  context.fillText(`${attempt.score}%`, 540, 515);
-
   context.fillStyle = '#17211e';
-  context.font = `800 38px ${SHARE_CARD_FONT}`;
-  context.fillText(`${attempt.correct} / ${attempt.total} 問正解`, 540, 635);
+  context.font = `800 56px ${SHARE_CARD_FONT}`;
+  context.fillText('解剖学用語10問Challenge', 540, 343);
 
-  context.fillStyle = '#53635e';
-  context.font = `700 30px ${SHARE_CARD_FONT}`;
-  context.fillText(`選択肢：${choiceLanguageModeLabel(attempt.choiceLanguageMode)}`, 540, 694);
-
-  if (includeName && name) {
-    context.fillStyle = '#17211e';
-    context.font = `800 34px ${SHARE_CARD_FONT}`;
-    context.fillText(fitText(context, `${name} さん`, 800), 540, 762);
+  context.fillStyle = '#0d6b5f';
+  context.font = `900 178px ${SHARE_CARD_FONT}`;
+  context.fillText(`${correct} / 10`, 540, 530);
+  for (let i = 0; i < 10; i++) {
+    context.fillStyle = i < correct ? '#0d6b5f' : '#dce5e1';
+    roundedRect(context, 155 + 78 * i, 660, 68, 24, 12);
+    context.fill();
   }
+  context.fillStyle = '#17211e';
+  context.font = `800 37px ${SHARE_CARD_FONT}`;
+  context.fillText(correct === 10 ? '全問正解！' : `10問中${correct}問正解`, 540, 747);
 
   context.strokeStyle = '#dce5e1';
   context.lineWidth = 3;
@@ -202,16 +136,16 @@ export function createTestResultShareCard(attempt: TestAttempt, includeName: boo
 
   context.fillStyle = '#0d6b5f';
   context.font = `800 27px ${SHARE_CARD_FONT}`;
-  context.fillText(ANATODRILL_HOME_URL, 540, 927);
+  context.fillText(ANATODRILL_CHALLENGE_URL, 540, 927, 830);
   context.fillText(ANATODRILL_SHARE_HASHTAG, 540, 967);
 
   return dataUrlToFile(
     canvas.toDataURL('image/png'),
-    `AnatoDrill-result-${attempt.score}percent.png`,
+    `AnatoDrill-Challenge-${correct}-of-10.png`,
   );
 }
 
-export function downloadTestResultShareCard(file: File): void {
+export function downloadChallengeShareCard(file: File): void {
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   link.href = url;
@@ -222,7 +156,7 @@ export function downloadTestResultShareCard(file: File): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-export async function copyTestResultShareText(text: string): Promise<void> {
+export async function copyChallengeShareText(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
     return;

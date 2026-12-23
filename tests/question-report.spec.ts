@@ -111,14 +111,14 @@ test('10-question challenge sends only once on a double click',async({page})=>{
   await expect(page.getByText('1 / 10')).toBeVisible();
 });
 
-test('self-check test offers no report and sends no participant details', async ({page}) => {
+test('class test offers no report and sends no participant details', async ({page}) => {
   let calls = 0;
   await page.route(endpoint, route => {
     calls++;
     return route.abort();
   });
   await page.goto('./');
-  await page.getByRole('button', {name:'テスト', exact:true}).click();
+  await page.getByRole('button', {name:'授業用テスト', exact:true}).click();
   await page.getByLabel('氏名').fill('テスト受験者');
   await page.getByLabel('学籍番号', {exact:true}).fill('TEST001');
   await page.getByRole('button', {name:'テスト開始'}).click();

@@ -30,7 +30,7 @@ export function Home({terms, questions, data, onNavigate, onStartChallenge, onSt
     ['plate','図版で学ぶ','番号から構造を確認',()=>onNavigate('plates')],
     ['weak','苦手10問',summary.weak ? '苦手項目 '+summary.weak+'件' : '間違えた問題を優先',()=>onStartDrill('weak10')],
     ['review','今日の復習',summary.due ? '復習の対象 '+summary.due+'件' : '今は復習なし',()=>onNavigate('review')],
-    ['test','セルフテスト','得点と結果を記録',()=>onNavigate('test')],
+    ['test','授業用テスト','30問・合格証PDF',()=>onNavigate('test')],
     ['history','学習記録','履歴とバックアップ',()=>onNavigate('history')],
   ] as const;
   return (

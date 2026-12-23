@@ -30,6 +30,7 @@ const isDirectChallenge = !isDevMode && initialSearchParams.get('challenge') ===
 export function App() {
   const [view, setView] = useState<ViewKey>(() => (isDevMode ? 'label_editor' : isDirectChallenge ? 'drill' : 'home'));
   const [learningData, setLearningData] = useState<LearningData>(() => loadLearningData(knownTermIds));
+  const [storageError, setStorageError] = useState(false);
   const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
   const [challengeMode, setChallengeMode] = useState(isDirectChallenge);
   const termsById = useMemo(() => buildTermMap(terms), []);
@@ -37,7 +38,13 @@ export function App() {
   const isEditorMode = isDevMode;
 
   useEffect(() => {
-    saveLearningData(learningData);
+    try {
+      saveLearningData(learningData);
+      setStorageError(false);
+    } catch {
+      // A full browser store must not prevent a student from saving the PDF.
+      setStorageError(true);
+    }
   }, [learningData]);
 
   const recordAnswer = (record: AnswerRecord) => {
@@ -94,6 +101,11 @@ export function App() {
   return (
     <>
       <Navigation current={view} onNavigate={navigate} isDevMode={isEditorMode} />
+      {storageError && (
+        <div className="warning-band" role="alert">
+          このブラウザに学習履歴を保存できません。ページを閉じる前に、必要な合格証PDFやバックアップを保存してください。
+        </div>
+      )}
       {isEditorMode ? (
         <aside className="dev-mode-notice">
           <span>編集者モードです。一括更新JSON・CSVには、ラベルと要登録用語が一緒に保存されます。</span>
