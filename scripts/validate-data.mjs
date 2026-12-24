@@ -336,6 +336,15 @@ const terms = requireArray(readJson('src/data/terms.json'), 'src/data/terms.json
 const questions = requireArray(readJson('src/data/questions.json'), 'src/data/questions.json');
 const images = requireArray(readJson('src/data/images.json'), 'src/data/images.json');
 const testSets = requireArray(readJson('src/data/testSets.json'), 'src/data/testSets.json');
+// Use the same Japanese anatomical spelling in labels, choices and explanations.
+for (const [source, entries] of Object.entries({ terms, images, questions, testSets })) {
+  for (const entry of entries) {
+    if (JSON.stringify(entry).includes('\u81a3')) {
+      addError(`${source} ${entry.id}: 「ちつ」の表記は「腟」に統一してください。`);
+    }
+  }
+}
+
 const csvTerms = readCsv('terms.csv');
 const csvImageLabels = readCsv('image_labels.csv');
 const csvImageSuggestions = readCsv('image_suggestions.csv');

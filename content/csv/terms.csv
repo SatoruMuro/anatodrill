@@ -543,7 +543,7 @@ pdf_kaibo3_1_38632749c9,翼棘突起,,,bone,general,pdf_reference_terms,kaibo3_1
 pdf_kaibo3_1_e0aec5f3d7,岩様部,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_b18186411b,錐体乳突部,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_3cc9279f9d,後頭縁,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_2c61661f66,乳様突起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_2c61661f66,乳様突起,mastoid process,processus mastoideus,bone,head neck,pdf_reference_terms,側頭骨の乳様突起には胸鎖乳突筋などが付きます。外耳道の後ろを探しましょう。
 pdf_kaibo3_1_696dfd8b61,乳突切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_7b5a8314e1,後頭動脈溝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_d173572a28,乳突孔,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -604,7 +604,7 @@ pdf_kaibo3_1_150d285b0a,茎状突起鞘,,,bone,general,pdf_reference_terms,kaibo
 pdf_kaibo3_1_65ddddc75b,鱗部,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_d33b55085d,頭頂切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_b3cea01c8f,中側頭動脈溝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_d232a4d3a3,頬骨突起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_d232a4d3a3,頬骨突起,zygomatic process of temporal bone,processus zygomaticus ossis temporalis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_1095ec9cb0,乳突上稜,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_f5b82f2dfd,道上小窩,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_95ee5bbe53,道上棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -871,7 +871,7 @@ pdf_kaibo3_1_d421d613f6,胸骨柄,,,bone,general,pdf_reference_terms,kaibo3_1.pd
 pdf_kaibo3_1_bddf4c9b7a,鎖骨切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_6d4c1595db,頸切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_6dff12ef15,胸骨角,sternal angle,angulus sterni,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_090a126b15,胸骨体,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_090a126b15,胸骨体,body of sternum,corpus sterni,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_269ce7ea67,剣状突起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_179c86a374,肋骨切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_9b7cefd36d,胸上骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -997,11 +997,11 @@ pdf_kaibo3_1_1f2301678f,外唇,,,bone,general,pdf_reference_terms,kaibo3_1.pdf �
 pdf_kaibo3_1_79ac56231e,腸骨結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_8b1161955a,中間線,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_9d4b73d11e,内唇,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_1481454ab9,上前腸骨棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_355ce8bc22,下前腸骨棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_ddb441e133,上後腸骨棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_3c1eefb704,下後腸骨棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_1e13cf7b4f,腸骨窩,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_1481454ab9,上前腸骨棘,anterior superior iliac spine,spina iliaca anterior superior,bone,pelvis,pdf_reference_terms,腸骨稜を前へたどると上前腸骨棘に達します。下前腸骨棘との間には切れ込みがあります。
+pdf_kaibo3_1_355ce8bc22,下前腸骨棘,anterior inferior iliac spine,spina iliaca anterior inferior,bone,pelvis,pdf_reference_terms,上前腸骨棘から前縁を下にたどると、寛骨臼の手前で下前腸骨棘に達します。
+pdf_kaibo3_1_ddb441e133,上後腸骨棘,posterior superior iliac spine,spina iliaca posterior superior,bone,pelvis,pdf_reference_terms,上後腸骨棘は腸骨稜の後端で、その下に小さな切れ込みを隔てて下後腸骨棘があります。
+pdf_kaibo3_1_3c1eefb704,下後腸骨棘,posterior inferior iliac spine,spina iliaca posterior inferior,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_1e13cf7b4f,腸骨窩,iliac fossa,fossa iliaca,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_9d46dff700,殿筋面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_6a14afdd42,前殿筋線,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_fe43c2c694,後殿筋線,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1009,23 +1009,23 @@ pdf_kaibo3_1_4fd1cd1ca8,下殿筋線,,,bone,general,pdf_reference_terms,kaibo3_1
 pdf_kaibo3_1_87cfb3f02a,仙骨盤面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_c2f86ab3ed,腸骨粗面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_21db0b1ae0,坐骨体,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_2d37dacc11,坐骨枝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_2d37dacc11,坐骨枝,ramus of ischium,ramus ossis ischii,bone,pelvis,pdf_reference_terms,坐骨枝は坐骨結節の側から恥骨下枝に続き、閉鎖孔の下縁を作ります。
 pdf_kaibo3_1_4ed9763d17,坐骨結節,ischial tuberosity,tuber ischiadicum,bone,pelvis,basic_lower,坐骨の下部で後下方に突出します。
-pdf_kaibo3_1_80b268aab0,坐骨棘,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_80b268aab0,坐骨棘,ischial spine,spina ischiadica,bone,pelvis,pdf_reference_terms,坐骨棘を境に上方が大坐骨切痕、下方が小坐骨切痕です。
 pdf_kaibo3_1_65c4bed1f8,大坐骨切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_dc67e42db0,小坐骨切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_a79e2691ee,恥骨体,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_5e8841efb8,恥骨結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_5e8841efb8,恥骨結節,pubic tubercle,tuberculum pubicum,bone,pelvis,pdf_reference_terms,恥骨稜を恥骨結合から外側へたどると恥骨結節に達します。鼠径靱帯の付着部です。
 pdf_kaibo3_1_f64b70c4bc,恥骨結合面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_332cb7edcb,恥骨稜,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_97c3793d1f,恥骨上枝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_97c3793d1f,恥骨上枝,superior ramus of pubis,ramus superior ossis pubis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_5484784fdc,腸恥隆起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_44676eb180,恥骨櫛,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_d0717529f8,閉鎖稜,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_d371afa92e,閉鎖溝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_8e13570dfe,前閉鎖結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_a993320e12,後閉鎖結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_5ff38c769f,恥骨下枝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_5ff38c769f,恥骨下枝,inferior ramus of pubis,ramus inferior ossis pubis,bone,pelvis,pdf_reference_terms,恥骨下枝は恥骨体から外下方に伸び、坐骨枝と連続します。
 pdf_kaibo3_1_40b14cc9af,骨盤腔,pelvic cavity,cavitas pelvis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_ac42e3e1b4,恥骨弓,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_538a68a828,恥骨下角,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1079,13 +1079,13 @@ pdf_kaibo3_1_61a579c9e9,膝蓋骨尖,apex of patella,apex patellae,bone,lower li
 pdf_kaibo3_1_cecce75a20,腓骨関節面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_2a1e696705,前顆間区,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_fceee8c58e,後顆間区,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_5b9505c1d6,顆間隆起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_5b9505c1d6,顆間隆起,intercondylar eminence,eminentia intercondylaris,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_6b08dce546,内側顆間結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_efd675636d,外側顆間結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_1be7868aba,脛骨体,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_630eab6a1c,脛骨粗面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_630eab6a1c,脛骨粗面,tibial tuberosity,tuberositas tibiae,bone,lower limb,pdf_reference_terms,膝蓋骨から下に伸びる膝蓋靱帯は脛骨粗面に付きます。
 pdf_kaibo3_1_8a7a0ab39c,ヒラメ筋線,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_0ffd64a100,内果,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_0ffd64a100,内果,medial malleolus,malleolus medialis,bone,lower limb,pdf_reference_terms,脛骨の下端が内側に突出して内果を作り、腓骨の外果とともに距骨を挟みます。
 pdf_kaibo3_1_30d7460b7c,内果溝,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_a09caf892a,内果関節面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_480120e68a,腓骨切痕,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1137,7 +1137,7 @@ pdf_kaibo3_1_421fb88bf1,長腓骨筋腱溝,,,bone,general,pdf_reference_terms,ka
 pdf_kaibo3_1_ef58b3e894,腓骨筋滑車,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_42eaa10d8f,立方骨関節面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 navicular_bone,舟状骨,navicular bone,os naviculare,bone,lower limb,basic_lower|osteology_basic,舟状骨は距骨と3個の楔状骨の間に位置する足根骨です。
-pdf_kaibo3_1_250600a1be,舟状骨粗面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_250600a1be,舟状骨粗面,tuberosity of navicular,tuberositas ossis navicularis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_9dcfcf69d0,内側楔,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_5236ce0c25,状骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 intermediate_cuneiform_bone,中間楔状骨,intermediate cuneiform bone,os cuneiforme intermedium,bone,lower limb,basic_lower|osteology_basic,中間楔状骨は3個の楔状骨の中央にあり、舟状骨と第2中足骨の間に位置します。
@@ -1147,7 +1147,7 @@ pdf_kaibo3_1_4f4f50cb14,立方骨粗面,,,bone,general,pdf_reference_terms,kaibo
 pdf_kaibo3_1_607f676a1c,踵骨突起,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 metatarsal_bone,中足骨,metatarsal bones,ossa metatarsalia,bone,lower limb,basic_lower|osteology_basic,中足骨は足根骨と趾骨の間に並ぶ5本の骨です。
 pdf_kaibo3_1_359f75dc83,第一中足骨粗面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_638cb4bb84,第五中足骨粗面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_638cb4bb84,第五中足骨粗面,tuberosity of fifth metatarsal,tuberositas ossis metatarsalis quinti,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_ccdc14ac49,趾指骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_2b7d3f5de0,趾指節骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_a7779fff12,趾指節骨底,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1164,7 +1164,7 @@ pdf_kaibo3_2_c563d70004,骨の連結,,,joint,general,pdf_reference_terms,kaibo3_
 pdf_kaibo3_2_4c93dab838,不動関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_60e984311a,可動関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_a3269b1590,半関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_cd38dc60ac,骨間膜,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_cd38dc60ac,骨間膜,interosseous membrane,membrana interossea,ligament,lower limb,pdf_reference_terms,下腿骨間膜は脛骨と腓骨の骨間縁を結び、前方と後方の筋群の境になります。
 pdf_kaibo3_2_23c6da70ee,線維性の連結,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_d1cb355a76,靱帯結合,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_f34cbc0c46,頭蓋の靱帯結合,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1327,7 +1327,7 @@ pdf_kaibo3_2_75aaaecf22,蓋膜,,,joint,general,pdf_reference_terms,kaibo3_2.pdf 
 pdf_kaibo3_2_0f235fb1bb,脊柱の関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_e1691f9c07,椎間関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_83afb218da,腰仙関節,lumbosacral joint,junctura lumbosacralis,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_b6ce0a5f5d,腸腰靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_b6ce0a5f5d,腸腰靱帯,iliolumbar ligament,ligamentum iliolumbale,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_5dcecd4fdf,仙尾関節,sacrococcygeal joint,junctura sacrococcygea,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_ebbd02deef,浅後仙尾靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_18efa43e43,深後仙尾靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1382,10 +1382,10 @@ pdf_kaibo3_2_5a5028717d,肘関節,elbow joint,articulatio cubiti,joint,upper lim
 pdf_kaibo3_2_84fbe2ef2b,腕尺関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_323547f250,腕橈関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_e013fd37bb,上橈尺関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_8c4b87eb31,内側側副靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_a7b7324e4d,外側側副靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_e12a48c192,橈骨輪状靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_6ea2d4918a,方形靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_8c4b87eb31,内側側副靱帯,medial collateral ligament of knee,ligamentum collaterale tibiale,ligament,lower limb,pdf_reference_terms,膝の内側側副靱帯は脛側側副靱帯とも呼ばれます。深層の線維は内側半月と連続します。
+pdf_kaibo3_2_a7b7324e4d,外側側副靱帯,lateral collateral ligament of knee,ligamentum collaterale fibulare,ligament,lower limb,pdf_reference_terms,膝の外側側副靱帯は腓側側副靱帯とも呼ばれます。外側半月とは付着しません。
+pdf_kaibo3_2_e12a48c192,橈骨輪状靱帯,annular ligament of radius,ligamentum anulare radii,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_6ea2d4918a,方形靱帯,quadrate ligament,ligamentum quadratum,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_0f1fdb5721,嚢状陥凹,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_2ae2f7f01b,下橈尺関節,distal radioulnar joint,articulatio radioulnaris distalis,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_6051710047,手の関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1424,12 +1424,12 @@ pdf_kaibo3_2_6994e7e534,手の指節間関節,,,joint,general,pdf_reference_term
 pdf_kaibo3_2_4abb3df046,下肢帯の連結,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_bc945d3332,閉鎖膜,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_0dce08d6e7,閉鎖管,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_a4e201077c,仙結節靱帯,sacrotuberous ligament,ligamentum sacrotuberale,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_a4e201077c,仙結節靱帯,sacrotuberous ligament,ligamentum sacrotuberale,ligament,pelvis,pdf_reference_terms,仙結節靱帯は仙骨や尾骨などから坐骨結節へ向かい、その深部には仙棘靱帯があります。
 pdf_kaibo3_2_d8266d0067,状突起,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_656ca8e76b,仙棘靱帯,sacrospinous ligament,ligamentum sacrospinale,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_8c636f0615,大坐骨孔,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_c5d4fb8886,小坐骨孔,lesser sciatic foramen,foramen ischiadicum minus,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_723ee31a18,仙腸関節,sacroiliac joint,articulatio sacroiliaca,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_723ee31a18,仙腸関節,sacroiliac joint,articulatio sacroiliaca,joint,pelvis,pdf_reference_terms,仙骨の両側にある仙腸関節は、体幹の重みを左右の寛骨に伝えます。
 pdf_kaibo3_2_e4b4708814,前仙腸靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_974e7925d1,骨間仙腸靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_19fc7c55bd,後仙腸靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1820,7 +1820,7 @@ pdf_kaibo4_70088a51f8,腸腰筋筋膜,,,muscle,general,pdf_reference_terms,kaibo
 pdf_kaibo4_15a17849c0,腰筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_d630a11f58,腸骨筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_f72f650322,腸恥筋膜弓,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_ebf9c00c76,横筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_ebf9c00c76,横筋筋膜,transversalis fascia,fascia transversalis,fascia,abdomen,pdf_reference_terms,この高さでは側腹筋の腱膜がすべて腹直筋の前に回ります。腹直筋の後方で、横筋筋膜を示す点線と腹膜を示す実線を区別しましょう。
 pdf_kaibo4_778bcb4926,窩間靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_8c17e91c9f,腸骨恥骨靱帯,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_987024ea1e,腹部の被覆筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1838,14 +1838,14 @@ pdf_kaibo4_1fe3c63c38,脂肪組織層,,,muscle,general,pdf_reference_terms,kaibo
 pdf_kaibo4_daf39b8d66,骨盤部の筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_d589605e64,臓側骨盤筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_a3a5bcb62f,直腸前立腺筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_0ef4247d23,直腸,rectum,rectum,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_0ef4247d23,直腸,rectum,rectum,viscera,pelvis,pdf_reference_terms,直腸の下端は肛門挙筋に囲まれる。切り口とその下の筋の位置を見比べよう。
 pdf_kaibo4_6fa52bd9e1,膀胱中隔♂,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_584c8c21d7,直腸腟筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_dc8ecd7620,直腸腟中,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_34d44fa588,隔♀,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_9ce77c9efb,壁側骨盤筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_d1daa5b481,骨盤内筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_9eeba6c28a,閉鎖筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_9eeba6c28a,閉鎖筋膜,obturator fascia,fascia obturatoria,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_8a2cd159e0,骨盤筋膜腱弓,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_14163661ab,梨状筋筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_640da43adb,上骨盤隔膜筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -1861,7 +1861,7 @@ pdf_kaibo4_57735d7ce6,直腸膀胱筋,,,muscle,general,pdf_reference_terms,kaibo
 pdf_kaibo4_b2f64aa7fa,仙骨前筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_ca16628bea,直腸仙骨筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_2416e41d55,下骨盤隔膜筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_1217b26532,骨盤隔膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_1217b26532,骨盤隔膜,pelvic diaphragm,diaphragma pelvis,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_6d1ffa6eb2,肛門挙筋,levator ani,musculus levator ani,muscle,pelvis,basic_muscle,骨盤側壁から内側に広がり、骨盤底をつくります。
 pdf_kaibo4_f49aa7a2e1,恥骨尾骨筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_52fd4c0600,恥骨会陰筋,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -2041,7 +2041,7 @@ pdf_kaibo4_21e4fe23ec,足の虫様筋,lumbricals of foot,musculi lumbricales ped
 pdf_kaibo4_dae24e9f4d,足の背側骨間筋,dorsal interossei of foot,musculi interossei dorsales pedis,muscle,lower limb,basic_muscle,母趾を画面左に置いて見ると、隣り合う中足骨の間で、左右から中央に線維が集まります。第2趾へ向かう束が両側にあることにも注目します。
 pdf_kaibo4_bd3ba018ff,底側骨間筋,plantar interossei,musculi interossei plantares,muscle,lower limb,basic_muscle,母趾が画面右にあり、第1中足骨頭の下に種子骨が2つ見えます。第3〜5中足骨に沿う3本の筋はどれも第2趾側に寄っています。
 pdf_kaibo4_2cf3c13932,大腿筋膜,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
-pdf_kaibo4_b940efb7d3,腸脛靱帯,iliotibial tract,tractus iliotibialis,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
+pdf_kaibo4_b940efb7d3,腸脛靱帯,iliotibial tract,tractus iliotibialis,ligament,lower limb,pdf_reference_terms,大腿筋膜の外側で厚くなった部分が腸脛靱帯です。大腿外側を下り、脛骨の外側に付きます。
 pdf_kaibo4_8ec8eec85e,外側大腿筋間中隔,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_806b60632e,内側大腿筋間中隔,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
 pdf_kaibo4_c9787c245f,内転筋管,,,muscle,general,pdf_reference_terms,kaibo4.pdf から追加した解剖学用語です。
@@ -2536,7 +2536,7 @@ pdf_kaibo5_5fc5e6468e,縦筋層,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_67bc087c0b,輪筋層,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d56cfe4f7e,幽門括約筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_16688c5079,斜線維,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_7c7748389a,小腸,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_7c7748389a,小腸,small intestine,intestinum tenue,viscera,abdomen,pdf_reference_terms,後腹壁から続く腹膜の二重のひだが小腸間膜です。両側の結腸と比べて、腸管と腹壁の間にどれだけ間隔があるかを見てください。
 pdf_kaibo5_7f642ef330,輪状ヒダ,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_5fb83ccb16,腸絨毛,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d03add48fd,腸腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2558,7 +2558,7 @@ pdf_kaibo5_f3f4a3b992,大十二指腸乳頭,,,viscera,general,pdf_reference_term
 pdf_kaibo5_08d24c3f5d,小十二指腸乳頭,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_4942f9648b,十二指腸腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_f18a3df65e,空腸,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_d9eccfb0ae,回腸,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_d9eccfb0ae,回腸,ileum,ileum,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_8c81dc570b,回腸終末部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_41b3955cb1,回腸憩室,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7f27e782f8,大腸,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2851,7 +2851,7 @@ pdf_kaibo5_012e4883d5,気管腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_bcfc34942c,気管支,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_75b7136c90,気管支樹,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_851aa1c01c,右主気管支,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_1ed19ad597,左主気管支,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_1ed19ad597,左主気管支,left main bronchus,bronchus principalis sinister,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_e65c400e5d,葉気管支と区域気管支,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_662d629c45,右上葉気管支,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_0c669b5542,肺尖枝B1,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2921,7 +2921,7 @@ pdf_kaibo5_06697fdfa1,肺胞,,,viscera,general,pdf_reference_terms,kaibo5.pdf �
 pdf_kaibo5_8764d5157a,胸膜上膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_b2891a336b,横隔胸膜筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_ccf94c18a7,胸膜腔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_973eff45be,胸膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_973eff45be,胸膜,pleura,pleura,viscera,thorax,pdf_reference_terms,胸膜のうち胸壁に沿う部分が壁側胸膜、肺に沿う部分が臓側胸膜です。この図では二つの間の隙間を見やすく広げています。
 pdf_kaibo5_68cb0a2037,胸膜頂,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_9d448805ce,横隔膜部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_49941441d6,臓側胸膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2948,7 +2948,7 @@ pdf_kaibo5_d8c3cf6aed,中縦隔,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_d50939401b,縦隔の後部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_6ea25cc709,後縦隔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_033d5c450d,心膜腔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_3901a53d12,腎臓,kidney,ren,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_3901a53d12,腎臓,kidney,ren,viscera,abdomen,pdf_reference_terms,内側縁のくぼみは腎門です。動脈と静脈を大血管からたどって、左右の腎門を探してみましょう。
 pdf_kaibo5_bc87281435,腎門,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_79cbac0d06,腎洞,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_fdae40f102,上端,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3072,7 +3072,7 @@ pdf_kaibo5_c1cf23bb8d,下迷細管,,,viscera,general,pdf_reference_terms,kaibo5.
 pdf_kaibo5_9eb03e9a51,精巣垂,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_1c3df4a41f,精巣上体垂,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_8fccfe5023,精巣傍体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_4e920759b3,精管,ductus deferens,ductus deferens,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_4e920759b3,精管,ductus deferens,ductus deferens,viscera,pelvis,pdf_reference_terms,精管は精嚢の内側で太くなり、精嚢の導管と合流して射精管となる。
 pdf_kaibo5_88b5ba6c9f,陰嚢,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_faf363be08,精索部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_5b7efe452d,鼡径部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3087,7 +3087,7 @@ pdf_kaibo5_2f32c1e75d,外精筋膜,,,viscera,general,pdf_reference_terms,kaibo5.
 pdf_kaibo5_ec4afaebe6,精巣挙筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d90f8350b2,内精筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d812d8133e,鞘状突起痕跡,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_cc1b3cf4ad,前立腺,prostate,prostata,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_cc1b3cf4ad,前立腺,prostate,prostata,viscera,pelvis,pdf_reference_terms,前立腺は膀胱の下方にあり、後面は直腸に向き合う。図では中央に射精管の走行が見える。
 pdf_kaibo5_bf45ad40fd,前立腺底,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d11c633155,近位部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_0c150ba6e8,傍尿道腺組織部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3105,13 +3105,13 @@ pdf_kaibo5_57eea8161c,前立腺管,,,viscera,general,pdf_reference_terms,kaibo5.
 pdf_kaibo5_8f4c1d09c2,筋質,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_c5c41015a6,膀胱前立腺筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_1726c8c985,三角部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_916ba426b5,尿道球腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_916ba426b5,尿道球腺,bulbourethral gland,glandula bulbourethralis,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_afaad4c9b6,尿道球腺管,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_83558f1bfe,男性の外生殖器,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_264f149e8e,陰茎,penis,penis,viscera,pelvis,basic_trunk,陰茎海綿体と尿道海綿体を含みます。
 pdf_kaibo5_1d61cfb00a,陰茎根,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_e464408c17,陰茎体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_72c894ea02,陰茎脚,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_72c894ea02,陰茎脚,crus of penis,crus penis,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_05b8a0e563,陰茎背,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7ef4233f77,尿道面,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_0116c28a52,陰茎亀頭,glans penis,glans penis,viscera,pelvis,basic_trunk,尿道海綿体の遠位端が膨らんだ部分です。
@@ -3121,9 +3121,9 @@ pdf_kaibo5_129e2c9198,亀頭頸,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_565042dd1d,包皮,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7e01497a47,包皮小体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_cad3f8472a,陰茎縫線,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_6409e94b17,陰茎海綿体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_b668662dc1,尿道海綿体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_a8b52f0786,尿道球,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_6409e94b17,陰茎海綿体,corpus cavernosum of penis,corpus cavernosum penis,viscera,pelvis,pdf_reference_terms,陰茎海綿体は背側に左右一対あり、腹側の尿道海綿体と区別できる。
+pdf_kaibo5_b668662dc1,尿道海綿体,corpus spongiosum of penis,corpus spongiosum penis,viscera,pelvis,pdf_reference_terms,尿道海綿体は腹側の正中にあり、内部を尿道が通る。根元は膨らんで尿道球となる。
+pdf_kaibo5_a8b52f0786,尿道球,bulb of penis,bulbus penis,viscera,pelvis,pdf_reference_terms,尿道球は尿道海綿体の近位端が膨らんだ部分。外側を球海綿体筋が覆う。
 pdf_kaibo5_4380b1975b,陰茎海綿体白膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_c2d6f30216,尿道海綿体白膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_4e3e785106,陰茎中隔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3208,7 +3208,7 @@ pdf_kaibo5_64e8d490fa,腟部,,,viscera,general,pdf_reference_terms,kaibo5.pdf �
 pdf_kaibo5_6274a073a3,外子宮口,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_68687f4c55,前唇,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_e172a001c6,後唇,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_1f247d3b13,子宮頸管,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_1f247d3b13,子宮頸管,cervical canal of uterus,canalis cervicis uteri,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_44fbed0a14,状ヒダ,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_78a50d4622,子宮頸腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_6f205b4aef,子宮傍組織,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3300,15 +3300,15 @@ pdf_kaibo5_6b729ab93b,深会陰横筋,deep transverse perineal muscle,musculus t
 pdf_kaibo5_fb9ce641ee,尿道圧迫筋♀,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_48080c6984,尿道腟括約筋♀,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_6d10c77196,上尿生殖隔膜筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_fa254ef57a,会陰膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_fa254ef57a,会陰膜,perineal membrane,membrana perinei,fascia,pelvis,pdf_reference_terms,会陰膜は浅会陰隙と深会陰隙を隔てる。図では一部を残して取り除き、奥の筋を露出している。
 pdf_kaibo5_9c721dfb17,下尿生殖隔膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_06c86baed3,会陰横靱帯♂,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_8d769370b4,浅会陰鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_2d91c4a1dd,浅会陰横筋,superficial transverse perineal muscle,musculus transversus perinei superficialis,muscle,pelvis,basic_muscle,坐骨結節付近から会陰体に向かいます。
 pdf_kaibo5_9ecaef378e,坐骨海綿体筋,ischiocavernosus,musculus ischiocavernosus,muscle,pelvis,basic_muscle,陰核脚または陰茎脚を覆います。
 pdf_kaibo5_597820c275,球海綿体筋,bulbospongiosus,musculus bulbospongiosus,muscle,pelvis,basic_muscle,女性では前庭球、男性では陰茎球を覆います。
-pdf_kaibo5_c4061c14a3,浅会陰筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_3c1a139a19,坐骨肛門窩,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_c4061c14a3,浅会陰筋膜,superficial perineal fascia,fascia superficialis perinei,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_3c1a139a19,坐骨肛門窩,ischioanal fossa,fossa ischioanalis,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7d8e3a5b4e,坐骨直腸窩,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_de41e61402,坐骨肛門窩脂肪体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_1f622f3df8,骨直腸窩脂肪体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3320,9 +3320,9 @@ pdf_kaibo5_ea9099f810,腹膜外鮎,,,viscera,general,pdf_reference_terms,kaibo5.
 pdf_kaibo5_ac8bcbe6e0,腹膜後鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_ede1eee406,恥骨後鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_f96f610411,鼡径靱帯後鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_0232895872,壁側腹膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_56a03eb664,臓側腹膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_29d391feb4,腸間膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_0232895872,壁側腹膜,parietal peritoneum,peritoneum parietale,viscera,abdomen,pdf_reference_terms,腹壁に沿う部分が壁側腹膜です。後腹壁までたどると、腸間膜を経て腸管を覆う臓側腹膜に続きます。
+pdf_kaibo5_56a03eb664,臓側腹膜,visceral peritoneum,peritoneum viscerale,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_29d391feb4,腸間膜,mesentery,mesenterium,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_5598b7e9d9,腸間膜根,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_612d9729d6,結腸間膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_fe00de348c,横行結腸間膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -4100,7 +4100,7 @@ pdf_kaibo6_22906ca82b,上前区動脈,,,vascular,general,pdf_reference_terms,kai
 pdf_kaibo6_2c232a2bd4,下前区動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_545caa73d3,下区動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_203fe3eaa5,尿管枝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_ab9064a47f,精巣動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_ab9064a47f,精巣動脈,testicular artery,arteria testicularis,artery,abdomen,pdf_reference_terms,男性の性腺動脈を精巣動脈と呼びます。腎動脈より下で腹大動脈から分かれ、尿管の前を横切って深鼠径輪に向かいます。
 pdf_kaibo6_c9e08ce63a,精巣上体枝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_8dc349e3e3,卵巣動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_951f7104a1,卵管枝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
@@ -4148,7 +4148,7 @@ pdf_kaibo6_f531be50de,陰核深動脈,,,vascular,general,pdf_reference_terms,kai
 pdf_kaibo6_1af568a47f,陰茎深動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_693babcc82,陰茎貫通動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_f8bf7a2491,外腸骨動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_677e51434e,下腹壁動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_677e51434e,下腹壁動脈,inferior epigastric artery,arteria epigastrica inferior,artery,abdomen,pdf_reference_terms,下腹壁動脈は外腸骨動脈から分かれて上内側に走ります。弓状線の高さを越えて腹直筋の後面を上行します。
 pdf_kaibo6_0b1b87a76f,閉鎖動脈との吻,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_c0f440bda8,合枝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_13c1ae2fad,副閉鎖動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
@@ -4156,7 +4156,7 @@ pdf_kaibo6_a6ee5fb0fe,精巣挙筋動脈,,,vascular,general,pdf_reference_terms,
 pdf_kaibo6_4a61441652,挙睾,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_ee9683a38e,筋動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_309662f294,子宮円索動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_0c2fca9b95,深腸骨回旋動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_0c2fca9b95,深腸骨回旋動脈,deep circumflex iliac artery,arteria circumflexa ilium profunda,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_0305aa7ed5,下肢の動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_3a1ff488c8,大腿動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_d09bdba7f5,浅腹壁動脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
@@ -4583,17 +4583,17 @@ pdf_kaibo6_4ef18822a0,後陰嚢静脈,,,vascular,general,pdf_reference_terms,kai
 pdf_kaibo6_c20f4d606d,尿道球静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_73d9db342e,腟前庭球静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_e6d090c254,外腸骨静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_6ddbaab904,下腹壁静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_6ddbaab904,下腹壁静脈,inferior epigastric vein,vena epigastrica inferior,vein,pelvis,pdf_reference_terms,外腸骨静脈へ向かう下腹壁静脈は、下腹壁動脈に伴って走ります。腸骨稜の方向へ伸びる深腸骨回旋静脈と見比べましょう。
 pdf_kaibo6_045a501daa,恥丘静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_5eeae0a361,恥丘枝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_222b11d245,副閉鎖静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_be18949c88,深腸骨回旋静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_be18949c88,深腸骨回旋静脈,deep circumflex iliac vein,vena circumflexa ilium profunda,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_79c6ec922b,下肢の静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_c5fe1b1992,下肢の浅静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_0c4a86ae9d,大伏在静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_dc54625fd6,外陰部静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_d898b02935,浅腸骨回旋静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_3a4c83a143,浅腹壁静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_3a4c83a143,浅腹壁静脈,superficial epigastric vein,vena epigastrica superficialis,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_d6399b38ac,副伏在静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_bfb8d68d4c,外側副伏在静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_4ef9fc94c3,内側副伏在静脈,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
@@ -6342,14 +6342,14 @@ pdf_kaibo7_1ce00f1661,鼓膜張筋神経,,,nervous system,general,pdf_reference_
 pdf_kaibo7_ed8fa37c16,咬筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_82f40fca94,深側頭神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_2238250970,外側翼突筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_a08a306692,頬神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_e63784cb27,耳介側頭神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_a08a306692,頬神経,buccal nerve,nervus buccalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_e63784cb27,耳介側頭神経,auriculotemporal nerve,nervus auriculotemporalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_4564c897a1,外耳道神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_78102f200f,鼓膜枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b0cb1e788f,顔面神経との交通,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_d7fcecd39b,前耳介神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_9af4b8c4db,浅側頭枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_2627b81e7f,舌神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_2627b81e7f,舌神経,lingual nerve,nervus lingualis,nerve,head neck,pdf_reference_terms,下顎骨へ入る下歯槽神経の前方で、舌神経は口腔底を前へ曲がり、舌の前方3分の2の一般感覚を伝えます。
 pdf_kaibo7_975310412d,口峡枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_884d6df518,舌下神経との交通,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b30945b2d0,鼓索神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6360,7 +6360,7 @@ pdf_kaibo7_688e61fd1f,顎下神経,,,nervous system,general,pdf_reference_terms,
 pdf_kaibo7_c6f93272e6,節感覚根,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_6a4356be88,舌下神経節への神,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_56ceab8b79,舌下神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_918a23d197,下歯槽神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_918a23d197,下歯槽神経,inferior alveolar nerve,nervus alveolaris inferior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a8dab53d34,顎舌骨筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_1546545de1,下歯神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_98d59f5344,下歯枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6494,9 +6494,9 @@ pdf_kaibo7_4d58c3bffd,外側神経束,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_3eed84b4b0,内側神経束,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_330bda836d,後神経束,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ea49b9dad8,筋皮神経,musculocutaneous nerve,nervus musculocutaneus,nerve,general,basic_upper,筋皮神経は烏口腕筋、上腕二頭筋、上腕筋を支配し、末梢では外側前腕皮神経となります。
-pdf_kaibo7_00aba9d62b,外側前腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_9a70c8121d,内側上腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_d66fad7a78,内側前腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_00aba9d62b,外側前腕皮神経,lateral cutaneous nerve of forearm,nervus cutaneus antebrachii lateralis,nerve,upper limb,pdf_reference_terms,母指を目印に橈側を見つけると、筋皮神経から続く外側前腕皮神経を肘から手首へ追えます。
+pdf_kaibo7_9a70c8121d,内側上腕皮神経,medial cutaneous nerve of arm,nervus cutaneus brachii medialis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_d66fad7a78,内側前腕皮神経,medial cutaneous nerve of forearm,nervus cutaneus antebrachii medialis,nerve,upper limb,pdf_reference_terms,小指側から肘へたどると、前腕の内側に枝を送る神経が見えます。上腕内側で終わる隣の枝と区別できます。
 pdf_kaibo7_cc43438978,正中神経,median nerve,nervus medianus,nerve,general,basic_upper,正中神経は上腕を下る途中で上腕動脈の前を外側から内側に横切り、肘窩へ向かいます。
 pdf_kaibo7_022de6cdfa,正中神経内側,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_6cc8f4242d,正中神経外側,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6512,9 +6512,9 @@ pdf_kaibo7_30a2a260f6,尺骨神経の筋枝,,,nervous system,general,pdf_referen
 pdf_kaibo7_15d56eec40,手背枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_6e1693520e,背側指神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_014a6533e4,橈骨神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_641765829b,後上腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_641765829b,後上腕皮神経,posterior cutaneous nerve of arm,nervus cutaneus brachii posterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_764fdf2cbf,下外側上腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_cb339c9e23,後前腕皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_cb339c9e23,後前腕皮神経,posterior cutaneous nerve of forearm,nervus cutaneus antebrachii posterior,nerve,upper limb,pdf_reference_terms,後前腕皮神経は橈骨神経の枝です。前腕の背面を、肘の上から手首の近くまで縦にたどれます。
 pdf_kaibo7_3f78bc6229,後骨間神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ac3d53a0c7,後前腕,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_486cf9a910,骨間神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6536,19 +6536,19 @@ pdf_kaibo7_abc923303c,仙骨神経・尾骨神経,,,nervous system,general,pdf_r
 pdf_kaibo7_dec9fdaf74,中殿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ba5e2e6dd6,腰仙骨神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_c163b0f084,腰神経叢,lumbar plexus,plexus lumbalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_38c831985b,腸骨下腹神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_38c831985b,腸骨下腹神経,iliohypogastric nerve,nervus iliohypogastricus,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_80e486e90f,前皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_a16e90365d,腸骨鼡径神経,ilioinguinal nerve,nervus ilioinguinalis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_a16e90365d,腸骨鼡径神経,ilioinguinal nerve,nervus ilioinguinalis,nerve,lower limb,pdf_reference_terms,第1腰神経から上の2本を追うと、腸骨下腹神経のすぐ下に腸骨鼠径神経が見えます。鼠径管を通って鼠径部に向かいます。
 pdf_kaibo7_31c3083d75,前陰唇神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_13379f7cab,前陰嚢神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_8d60badadb,陰部大腿神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_8d60badadb,陰部大腿神経,genitofemoral nerve,nervus genitofemoralis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ddd828fa12,陰部枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f586cc7b17,大腿枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_af9d93fea8,外側大腿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_af9d93fea8,外側大腿皮神経,lateral cutaneous nerve of thigh,nervus cutaneus femoris lateralis,nerve,lower limb,pdf_reference_terms,大腿の外側縁に沿って下る皮神経です。大腿動脈に伴う太い大腿神経よりも外側を走ります。
 pdf_kaibo7_59c3006a15,閉鎖神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_54ae3997ea,副閉鎖神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_509e8499a1,大腿神経,femoral nerve,nervus femoralis,nerve,general,basic_lower,大腿神経は鼡径靱帯の深部を通って大腿に入り、大腿四頭筋などに枝を送ります。
-pdf_kaibo7_95d3b5c046,伏在神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_95d3b5c046,伏在神経,saphenous nerve,nervus saphenus,nerve,lower limb,pdf_reference_terms,大腿神経から分かれて大腿の内側へ向かい、膝を越えて下腿内側に分布する感覚神経です。
 pdf_kaibo7_bc8e00d2b9,膝蓋下枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a5e684a875,内側下腿皮枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_bc9f0957ab,腰仙骨神経幹,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6558,7 +6558,7 @@ pdf_kaibo7_5d0bafaedb,梨状筋神経,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_11ed798a72,大腿方形筋神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b39ab889bd,上殿神経,superior gluteal nerve,nervus gluteus superior,nerve,lower limb,basic_trunk,上殿神経は主にL4〜S1に由来し、梨状筋の上方から殿部に出ます。中殿筋、小殿筋、大腿筋膜張筋を支配します。
 pdf_kaibo7_845a0b3373,下殿神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_e459b33420,後大腿皮神経,posterior femoral cutaneous nerve,nervus cutaneus femoris posterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_e459b33420,後大腿皮神経,posterior femoral cutaneous nerve,nervus cutaneus femoris posterior,nerve,lower limb,pdf_reference_terms,坐骨神経の内側を下る細い枝に注目します。後大腿皮神経は大腿後面の皮膚に感覚枝を送ります。
 pdf_kaibo7_615cbf3515,下殿皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_f93834c09e,会陰枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_8850a7f9ce,貫通皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6579,16 +6579,16 @@ pdf_kaibo7_ca5728349b,総腓骨神経,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_0f9b9047b9,外側腓腹皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b011bd535c,腓側交通枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_75e8b32151,腓腹交通,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_97761bbc41,浅腓骨神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_97761bbc41,浅腓骨神経,superficial fibular nerve,nervus fibularis superficialis,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_cedf4e4207,内側足背皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_179b50491e,中間足背皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_d908c2cdf5,足背趾指神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_9e8b01ecc2,深腓骨神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_9e8b01ecc2,深腓骨神経,deep fibular nerve,nervus fibularis profundus,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_7cc0f10a28,背側趾指神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_524e9a9a46,脛骨神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_78f27321c1,下腿骨間神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_085f6d7b5b,内側腓腹皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_f78d049348,腓腹神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_f78d049348,腓腹神経,sural nerve,nervus suralis,nerve,lower limb,pdf_reference_terms,青い小伏在静脈と並走する黄色い神経を、外果の後方から足の外側縁まで追ってみましょう。
 pdf_kaibo7_313d416c29,外側足背皮神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_204a49d5a7,外側踵骨枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_ec157f7fb7,内側踵骨枝,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6632,7 +6632,7 @@ pdf_kaibo7_4da4e0f49d,最下内臓神経,,,nervous system,general,pdf_reference_
 pdf_kaibo7_d9e0abc87e,腰神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_31a071ddc5,腰内臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_c21aeabd89,仙骨神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_4ddf34d05f,仙骨内臓神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_4ddf34d05f,仙骨内臓神経,sacral splanchnic nerves,nervi splanchnici sacrales,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_9393388578,不対神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_b6caf3c4a8,交感神経傍神経節,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_35fa907604,副交感神経,parasympathetic nerves,nervi parasympathici,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -6714,7 +6714,7 @@ pdf_kaibo7_c3bfdcc03a,腸骨動脈神経叢,,,nervous system,general,pdf_referen
 pdf_kaibo7_87da9c30a8,大腿動脈神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_e7defb46d3,上下腹神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a76974f906,仙骨前,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_811f8689da,下腹神経,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_811f8689da,下腹神経,hypogastric nerve,nervus hypogastricus,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_c7483b94be,下下腹神経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_8c908fda79,骨盤神,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_613dc00520,経叢,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -7626,3 +7626,18 @@ core_auditory_cortex,聴覚皮質,auditory cortex,cortex auditorius,brain,head a
 core_somatosensory_cortex,体性感覚皮質,somatosensory cortex,cortex somatosensorius,brain,head and neck,pdf_reference_terms,体性感覚情報の処理に関わる皮質です。
 core_visual_cortex,視覚皮質,visual cortex,cortex visualis,brain,head and neck,pdf_reference_terms,視覚情報の処理に関わる皮質です。
 sobo_corrugator_supercilii,皺眉筋,corrugator supercilii,musculus corrugator supercilii,muscle,head and neck,basic_muscle,眉間から眼窩の上縁へ目を移します。眼裂を囲む輪状の線維とは異なる向きに、短い筋束が斜めに走ります。
+ad_patellar_ligament,膝蓋靱帯,patellar ligament,ligamentum patellae,ligament,lower limb,pdf_reference_terms,膝蓋靱帯は膝蓋骨の下端と脛骨粗面を結び、大腿四頭筋の力を脛骨に伝えます。
+ad_deep_perineal_pouch,深会陰隙,deep perineal pouch,spatium profundum perinei,landmark,pelvis,pdf_reference_terms,深会陰隙は会陰膜より上方にある。男性では外尿道括約筋や尿道球腺がここに位置する。
+ad_superficial_perineal_pouch,浅会陰隙,superficial perineal pouch,spatium superficiale perinei,landmark,pelvis,pdf_reference_terms,浅会陰隙（superficial perineal pouch）
+ad_retropubic_space,恥骨後隙,retropubic space,spatium retropubicum,landmark,pelvis,pdf_reference_terms,恥骨後隙（retropubic space）
+ad_deep_dorsal_vein_of_penis,陰茎深背静脈,deep dorsal vein of penis,vena dorsalis profunda penis,vein,pelvis,pdf_reference_terms,陰茎深背静脈（deep dorsal vein of penis）
+ad_pelvic_splanchnic_nerves,骨盤内臓神経,pelvic splanchnic nerves,nervi splanchnici pelvici,nerve,pelvis,pdf_reference_terms,骨盤内臓神経は第2～4仙骨神経の前枝から起こり、骨盤内の臓器へ向かう副交感神経線維を運ぶ。
+ad_first_dorsal_interosseous_muscle_of_hand,第一背側骨間筋,first dorsal interosseous muscle of hand,musculus interosseus dorsalis primus manus,muscle,upper limb,pdf_reference_terms,母指と示指の間にある筋です。筋線維が示指の橈側へ集まる様子から、示指を中指から離す働きを読み取れます。
+ad_second_dorsal_interosseous_muscle_of_hand,第二背側骨間筋,second dorsal interosseous muscle of hand,musculus interosseus dorsalis secundus manus,muscle,upper limb,pdf_reference_terms,第二背側骨間筋（second dorsal interosseous muscle of hand）
+ad_third_dorsal_interosseous_muscle_of_hand,第三背側骨間筋,third dorsal interosseous muscle of hand,musculus interosseus dorsalis tertius manus,muscle,upper limb,pdf_reference_terms,第三背側骨間筋（third dorsal interosseous muscle of hand）
+ad_fourth_dorsal_interosseous_muscle_of_hand,第四背側骨間筋,fourth dorsal interosseous muscle of hand,musculus interosseus dorsalis quartus manus,muscle,upper limb,pdf_reference_terms,第四背側骨間筋（fourth dorsal interosseous muscle of hand）
+ad_intercostal_artery,肋間動脈,intercostal artery,arteria intercostalis,artery,thorax,pdf_reference_terms,肋間動脈には前肋間動脈と後肋間動脈があります。図では後肋間動脈が肋間神経のすぐ上を走っています。
+ad_preganglionic_parasympathetic_fibre,副交感神経節前線維,preganglionic parasympathetic fibre,fibra presynaptica parasympathica,nerve,head neck,pdf_reference_terms,中脳から動眼神経とともに走る副交感神経の節前線維は、毛様体神経節でニューロンを替えます。円の手前と先を見分けましょう。
+ad_postganglionic_parasympathetic_fibre,副交感神経節後線維,postganglionic parasympathetic fibre,fibra postsynaptica parasympathica,nerve,head neck,pdf_reference_terms,毛様体神経節に細胞体をもつニューロンの軸索が、短毛様体神経を通って瞳孔括約筋に達します。
+ad_preganglionic_sympathetic_fibre,交感神経節前線維,preganglionic sympathetic fibre,fibra presynaptica sympathica,nerve,head neck,pdf_reference_terms,交感神経節前線維（preganglionic sympathetic fibre）
+ad_postganglionic_sympathetic_fibre,交感神経節後線維,postganglionic sympathetic fibre,fibra postsynaptica sympathica,nerve,head neck,pdf_reference_terms,上頸神経節でニューロンを替えた交感神経線維は、内頸動脈に沿って頭蓋内に入り、瞳孔散大筋に向かいます。
