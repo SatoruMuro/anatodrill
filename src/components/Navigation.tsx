@@ -11,7 +11,7 @@ interface NavigationProps {
 const items: Array<{ key: ViewKey; label: string }> = [
   { key: 'home', label: 'ホーム' },
   { key: 'drill', label: 'ドリル' },
-  { key: 'review', label: '今日の復習' },
+  { key: 'review', label: '間隔反復' },
   { key: 'test', label: '授業用テスト' },
   { key: 'questions', label: '問題一覧' },
   { key: 'plates', label: '図版学習' },
@@ -21,7 +21,7 @@ const items: Array<{ key: ViewKey; label: string }> = [
 const devItems: Array<{ key: ViewKey; label: string }> = [{ key: 'label_editor', label: 'ラベル作成' }];
 
 const englishNames: Partial<Record<ViewKey, string>> = {
-  home: 'Home', drill: 'Drills', review: 'Review', test: 'Class test',
+  home: 'Home', drill: 'Drills', review: 'Spaced Review', test: 'Class test',
   questions: 'Questions', plates: 'Plates', history: 'History',
 };
 

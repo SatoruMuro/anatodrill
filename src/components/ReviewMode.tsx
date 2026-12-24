@@ -47,8 +47,9 @@ export function ReviewMode({ questions, terms, termsById, imagesById, data, onRe
       <main className="page-shell narrow">
         <section className="mode-heading">
           <div>
-            <p className="eyebrow">Today&apos;s review</p>
-            <h2>復習形式を選択</h2>
+            <p className="eyebrow">Spaced Review</p>
+            <h2>間隔反復</h2>
+            <p className="muted">正誤に合わせて、復習する間隔を調整します</p>
           </div>
           <span className="progress-pill">対象 {availableReviewQuestions.length}問</span>
         </section>
@@ -86,7 +87,7 @@ export function ReviewMode({ questions, terms, termsById, imagesById, data, onRe
     return (
       <main className="page-shell">
         <section className="result-hero">
-          <p className="eyebrow">Today&apos;s review</p>
+          <p className="eyebrow">Spaced Review</p>
           <h2>今日の復習は完了です。</h2>
           <p>期限が来た問題が追加されると、ここに表示されます。</p>
           <p>復習形式: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
@@ -106,8 +107,8 @@ export function ReviewMode({ questions, terms, termsById, imagesById, data, onRe
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">Today&apos;s review　{difficulty && levelNames[difficulty]}</p>
-          <h2>今日の復習</h2>
+          <p className="eyebrow">Spaced Review　{difficulty && levelNames[difficulty]}</p>
+          <h2>間隔反復</h2>
           <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
           {progress?.wrongCount ? <p className="muted">この用語の誤答数: {progress.wrongCount}</p> : null}
         </div>

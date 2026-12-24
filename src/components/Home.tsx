@@ -36,7 +36,7 @@ export function Home({level, onLevelChange, terms, questions, data, onNavigate, 
     ['quiz',t('テーマ別に解く', 'Custom drills'),t('レベル・部位・言語を選ぶ', 'Choose a topic'),()=>onNavigate('drill')],
     ['plate',t('図版で学ぶ', 'Study plates'),t('番号から構造を確認', 'Identify labels'),()=>onNavigate('plates')],
     ['weak',t('苦手10問', 'Weak spots'),summary.weak ? t('苦手項目 '+summary.weak+'件', summary.weak+' to practise') : t('間違えた問題を優先', 'Practise missed terms'),()=>onStartDrill('weak10')],
-    ['review',t('今日の復習', 'Daily review'),summary.due ? t('復習の対象 '+summary.due+'件', summary.due+' due') : t('今は復習なし', 'Nothing due'),()=>onNavigate('review')],
+    ['review',t('間隔反復', 'Spaced Review'),t('正誤に合わせて、復習する間隔を調整します', 'Review intervals adjust based on your answers.') + (summary.due ? t('（復習対象 '+summary.due+'件）', ' ('+summary.due+' due)') : ''),()=>onNavigate('review')],
     ['test',t('授業用テスト', 'Class test'),t('30問・合格証PDF', '30 questions and PDF'),()=>onNavigate('test')],
     ['history',t('学習記録', 'History'),t('履歴とバックアップ', 'Records and backup'),()=>onNavigate('history')],
   ] as const;
