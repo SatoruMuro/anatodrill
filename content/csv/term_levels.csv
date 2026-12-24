@@ -7656,3 +7656,13 @@ ad_preganglionic_parasympathetic_fibre,副交感神経節前線維,上級,承認
 ad_postganglionic_parasympathetic_fibre,副交感神経節後線維,上級,承認済
 ad_preganglionic_sympathetic_fibre,交感神経節前線維,上級,承認済
 ad_postganglionic_sympathetic_fibre,交感神経節後線維,上級,承認済
+ad_lateral_condyle_of_tibia,脛骨外側顆,中級,仮分類
+ad_lateral_condyle_of_femur,大腿骨外側顆,中級,仮分類
+ad_head_of_fifth_metatarsal,第五中足骨頭,中級,仮分類
+ad_omental_appendices,結腸垂,上級,仮分類
+ad_left_vagus_nerve,左迷走神経,中級,仮分類
+ad_left_recurrent_laryngeal_nerve,左反回神経,中級,仮分類
+ad_left_phrenic_nerve,左横隔神経,中級,仮分類
+ad_intercostal_vein,肋間静脈,中級,承認済
+ad_cricothyroid_membrane,輪状甲状膜,中級,仮分類
+ad_quadrangular_membrane,方形膜,上級,仮分類
