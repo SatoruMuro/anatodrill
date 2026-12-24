@@ -2419,16 +2419,16 @@ pdf_kaibo5_f921214cef,リンパ小節,,,viscera,general,pdf_reference_terms,kaib
 pdf_kaibo5_cca1cabaf1,舌小胞,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_a8638af70c,舌中隔,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_11fab2fbc6,舌腱膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_75111e6ebd,オトガイ舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_75111e6ebd,オトガイ舌筋,genioglossus,musculus genioglossus,muscle,head and neck,basic_muscle,図の右端にある下顎骨の断面を目印にします。そこから舌に向かって広がるのがオトガイ舌筋で、その下を舌骨へ向かう細長い筋がオトガイ舌骨筋です。
 pdf_kaibo5_afc567f0cc,舌骨舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_3f19906f09,小角舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_4a777fa069,大角舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_1122faebb2,茎突舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_f49d8ce166,上縦舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_5d3f5ff323,下縦舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_ec63d3ce66,横舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_47216cf912,垂直舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_06892e8dde,口蓋舌筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_1122faebb2,茎突舌筋,styloglossus,musculus styloglossus,muscle,head and neck,basic_muscle,左上の切り口から右へ筋束をたどります。下から立ち上がる舌骨舌筋の表面を横切り、舌の側縁に沿って前に進みます。
+pdf_kaibo5_f49d8ce166,上縦舌筋,superior longitudinal muscle of tongue,musculus longitudinalis superior,muscle,head and neck,basic_muscle,舌背の白っぽい層のすぐ深部を、左の舌尖に向かってたどります。下から扇状に広がる筋束と違い、舌背に沿って走る薄い層です。
+pdf_kaibo5_5d3f5ff323,下縦舌筋,inferior longitudinal muscle of tongue,musculus longitudinalis inferior,muscle,head and neck,basic_muscle,太い茎突舌筋と扇状のオトガイ舌筋の間を見ます。すき間に細く見えるのが、舌の下面近くを前後に走る下縦舌筋です。
+pdf_kaibo5_ec63d3ce66,横舌筋,transverse muscle of tongue,musculus transversus linguae,muscle,head and neck,basic_muscle,縦に白く見える舌中隔から左右へ目を動かすと、ほぼ横向きの筋束が続きます。舌背近くの縦に見える線維とも比べてみましょう。
+pdf_kaibo5_47216cf912,垂直舌筋,vertical muscle of tongue,musculus verticalis linguae,muscle,head and neck,basic_muscle,舌背のすぐ下から深部へ下りる短い線を探します。舌中隔から外側へ走る横舌筋と交差するので、印の近くの向きに注目します。
+pdf_kaibo5_06892e8dde,口蓋舌筋,palatoglossus,musculus palatoglossus,muscle,head and neck,basic_muscle,舌の側方から上へたどると、茎突舌筋の奥に淡い筋束が見えます。切断された先は軟口蓋に続き、口蓋舌弓の中を通ります。
 pdf_kaibo5_ce994f415e,口峡,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_57122eb6f4,口峡峡部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_138c7cccf6,口蓋垂,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2448,8 +2448,8 @@ pdf_kaibo5_47f34d7cc0,口蓋筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_c40d07abb0,口蓋腱膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_c7476115ba,挙筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_bd09405fe1,張筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_312f23392f,口蓋垂筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_95d14d502f,口蓋咽頭筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_312f23392f,口蓋垂筋,muscle of uvula,musculus uvulae,muscle,head and neck,basic_muscle,後鼻孔のすぐ下にある軟口蓋を見ます。中央から垂れ下がる口蓋垂の中で、赤い筋束が先端に向かって縦に走ります。
+pdf_kaibo5_95d14d502f,口蓋咽頭筋,palatopharyngeus,musculus palatopharyngeus,muscle,head and neck,basic_muscle,口蓋垂の右隣から舌根の脇へ斜めに下りる筋束を追います。軟口蓋から続く口蓋咽頭筋に、その外側で耳管咽頭筋が合流します。
 pdf_kaibo5_815bcd259f,前束,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_cd3d9baf64,後束,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_276ae817af,口蓋咽頭括約,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -2493,7 +2493,7 @@ pdf_kaibo5_8e3bb89e2a,下咽頭収縮筋,inferior pharyngeal constrictor,musculu
 pdf_kaibo5_7b06062125,甲状咽頭部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_21da0e5b2d,輪状咽頭部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_a3a08e92ae,茎突咽頭筋,stylopharyngeus,musculus stylopharyngeus,muscle,head and neck,basic_muscle,茎状突起から咽頭壁へ下ります。
-pdf_kaibo5_bd063edf0a,耳管咽頭筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_bd063edf0a,耳管咽頭筋,salpingopharyngeus,musculus salpingopharyngeus,muscle,head and neck,basic_muscle,図の右側で、斜めに走る太い口蓋帆挙筋の内側を見ます。上端を耳管までたどれる細い筋束が耳管咽頭筋で、下方では口蓋咽頭筋に合流します。
 pdf_kaibo5_ed6a4aa380,咽頭周囲鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_be1e827e43,咽頭後鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_79387071f9,咽頭側鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3149,7 +3149,7 @@ pdf_kaibo5_134be663f0,精丘,,,viscera,general,pdf_reference_terms,kaibo5.pdf �
 pdf_kaibo5_b3bf9d86db,前立腺小室,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_a435d8cfb1,前立腺洞,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_1ea81af62f,内尿道括約筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_06971ba447,外尿道括約筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_06971ba447,外尿道括約筋,external urethral sphincter,musculus sphincter urethrae externus,muscle,pelvis,basic_muscle,上が恥骨結合側です。中央の小さな尿道腔を見つけ、その周囲を弧状に走る筋束をたどります。図の左下の楕円形の構造は尿道球腺です。
 pdf_kaibo5_571fb7e7a8,隔膜部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_9182f807ad,下直腸尿,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_227c6a4fcd,道筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3296,7 +3296,7 @@ pdf_kaibo5_2172a29d25,尿生殖部,,,viscera,general,pdf_reference_terms,kaibo5.
 pdf_kaibo5_7906374e4f,尿生殖三角,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_df29ce8164,尿生殖隔膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_535b2233b8,深会陰鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_6b729ab93b,深会陰横筋,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_6b729ab93b,深会陰横筋,deep transverse perineal muscle,musculus transversus perinei profundus,muscle,pelvis,basic_muscle,上が恥骨結合側です。図の左にある尿道球腺から後方へ目を移すと、横に走る線維が見えます。Sobottaはこの部分を深会陰横筋と記載しています。
 pdf_kaibo5_fb9ce641ee,尿道圧迫筋♀,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_48080c6984,尿道腟括約筋♀,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_6d10c77196,上尿生殖隔膜筋膜,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -7520,8 +7520,8 @@ extensor_digitorum_longus,長趾伸筋,extensor digitorum longus,musculus extens
 flexor_hallucis_longus,長母趾屈筋,flexor hallucis longus,musculus flexor hallucis longus,muscle,lower limb,pdf_reference_terms,長母趾屈筋は母趾を屈曲する下腿後面深層の筋です。
 flexor_digitorum_brevis,短趾屈筋,flexor digitorum brevis,musculus flexor digitorum brevis,muscle,lower limb,basic_muscle,画面中央にある足底腱膜の白い断端を探します。その先の赤い筋腹は、第2〜5趾の方向へ分かれていきます。
 long_head_of_triceps_brachii,上腕三頭筋の長頭,long head of triceps brachii,caput longum musculi tricipitis brachii,muscle,upper limb,pdf_reference_terms,上腕三頭筋の長頭は肩甲骨から起こる上腕三頭筋の一部です。
-levator_veli_palatini,口蓋帆挙筋,levator veli palatini,musculus levator veli palatini,muscle,head and neck,pdf_reference_terms,口蓋帆挙筋は軟口蓋を挙上する筋です。
-tensor_veli_palatini,口蓋帆張筋,tensor veli palatini,musculus tensor veli palatini,muscle,head and neck,pdf_reference_terms,口蓋帆張筋は軟口蓋を緊張させる筋です。
+levator_veli_palatini,口蓋帆挙筋,levator veli palatini,musculus levator veli palatini,muscle,head and neck,basic_muscle,歯列のある右が前方です。口蓋帆張筋から一つ後ろに目を移すと、頭蓋底から軟口蓋へ下りる口蓋帆挙筋の筋腹が見えます。
+tensor_veli_palatini,口蓋帆張筋,tensor veli palatini,musculus tensor veli palatini,muscle,head and neck,basic_muscle,図の右が前方です。頭蓋底から斜めに下りる二つの筋のうち、歯列に近い方を追います。口蓋帆張筋の腱は翼突鈎で内側へ向きを変えます。
 common_tendinous_ring,外眼筋の総腱輪,common tendinous ring,anulus tendineus communis,muscle,head and neck,pdf_reference_terms,外眼筋の総腱輪は眼窩尖端で複数の外眼筋の起始となる腱性の輪です。
 flexor_digitorum_longus,長趾屈筋,flexor digitorum longus,musculus flexor digitorum longus,muscle,lower limb,pdf_reference_terms,長趾屈筋は第2から第5趾を屈曲する下腿後面深層の筋です。
 superior_branch_of_oculomotor_nerve,動眼神経の上枝,superior branch of oculomotor nerve,ramus superior nervi oculomotorii,nervous system,head and neck,pdf_reference_terms,動眼神経の上枝は上直筋と上眼瞼挙筋へ向かう枝です。
