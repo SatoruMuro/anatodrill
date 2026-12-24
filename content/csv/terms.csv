@@ -812,7 +812,7 @@ pdf_kaibo3_1_8fe75b7215,歯突起尖,,,bone,general,pdf_reference_terms,kaibo3_1
 pdf_kaibo3_1_8721dbbfca,前関節面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_e76dc720f2,後関節面,posterior articular facet of dens,facies articularis posterior dentis axis,bone,spine,basic_trunk,歯突起の後面で環椎横靱帯と接します。
 pdf_kaibo3_1_6566ed2ded,隆椎C7,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_f1d255c5b5,第七頸椎,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_f1d255c5b5,第七頸椎,seventh cervical vertebra,vertebra prominens,bone,spine,pdf_reference_terms,環椎を第1頸椎として数えると、図の最下段が第七頸椎です。長い棘突起をもつことから隆椎とも呼ばれます。
 pdf_kaibo3_1_ab88f0602a,胸椎T1-T12,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_dd72ffce80,上肋骨窩,superior costal facet,fovea costalis superior,bone,spine,basic_trunk,胸椎の椎体側面の上部にあります。
 pdf_kaibo3_1_b050c2f6c3,下肋骨窩,inferior costal facet,fovea costalis inferior,bone,spine,basic_trunk,胸椎の椎体側面の下部にあります。
@@ -7648,6 +7648,9 @@ ad_omental_appendices,結腸垂,omental appendices,appendices omentales,viscera,
 ad_left_vagus_nerve,左迷走神経,left vagus nerve,nervus vagus sinister,nerve,thorax,pdf_reference_terms,左迷走神経（left vagus nerve）
 ad_left_recurrent_laryngeal_nerve,左反回神経,left recurrent laryngeal nerve,nervus laryngeus recurrens sinister,nerve,thorax,pdf_reference_terms,左反回神経（left recurrent laryngeal nerve）
 ad_left_phrenic_nerve,左横隔神経,left phrenic nerve,nervus phrenicus sinister,nerve,thorax,pdf_reference_terms,左横隔神経（left phrenic nerve）
+ad_fifth_cervical_vertebra,第五頸椎,fifth cervical vertebra,vertebra cervicalis quinta,bone,spine,pdf_reference_terms,第五頸椎（fifth cervical vertebra）
+ad_sixth_cervical_vertebra,第六頸椎,sixth cervical vertebra,vertebra cervicalis sexta,bone,spine,pdf_reference_terms,第六頸椎（sixth cervical vertebra）
+ad_first_thoracic_vertebra,第一胸椎,first thoracic vertebra,vertebra thoracica prima,bone,spine,pdf_reference_terms,第一胸椎（first thoracic vertebra）
 ad_intercostal_vein,肋間静脈,intercostal vein,vena intercostalis,vein,thorax,pdf_reference_terms,肋間静脈は肋間から血液を集めます。右側の後肋間静脈の多くは、脊柱の右を上行する奇静脈に注ぎます。
 ad_cricothyroid_membrane,輪状甲状膜,cricothyroid membrane,membrana cricothyroidea,fascia,head and neck,pdf_reference_terms,輪状甲状膜（cricothyroid membrane）
 ad_quadrangular_membrane,方形膜,quadrangular membrane,membrana quadrangularis,fascia,head and neck,pdf_reference_terms,方形膜（quadrangular membrane）
