@@ -233,7 +233,7 @@ middle_genicular_artery,中膝動脈,middle genicular artery,arteria media genus
 sural_artery,腓腹動脈,sural artery,arteria suralis,artery,lower limb,basic_lower,腓腹動脈は、英語の「sural artery」に対応する解剖学用語です。
 sciatic_nerve,坐骨神経,sciatic nerve,nervus ischiadicus,nerve,lower limb,basic_lower,坐骨神経は、英語の「sciatic nerve」に対応する解剖学用語です。
 piriformis_muscle,梨状筋,piriformis muscle,musculus piriformis,muscle,lower limb,basic_muscle,梨状筋は、英語の「piriformis muscle」に対応する解剖学用語です。
-greater_sciatic_foramen,大坐骨孔,greater sciatic foramen,foramen ischiadicum majus,landmark,lower limb,basic_lower,大坐骨孔は、英語の「greater sciatic foramen」に対応する解剖学用語です。
+greater_sciatic_foramen,大坐骨孔,greater sciatic foramen,foramen ischiadicum majus,landmark,lower limb,basic_lower,大坐骨切痕に仙棘靱帯と仙結節靱帯が加わって大坐骨孔ができます。仙棘靱帯を境に、下方の小坐骨孔と見比べてください。
 external_iliac_artery,外腸骨動脈,external iliac artery,arteria iliaca externa,artery,pelvis,basic_lower,外腸骨動脈は、英語の「external iliac artery」に対応する解剖学用語です。
 femoral_artery,大腿動脈,femoral artery,arteria femoralis,artery,lower limb,basic_lower,大腿動脈は、英語の「femoral artery」に対応する解剖学用語です。
 deep_femoral_artery,大腿深動脈,deep femoral artery,arteria profunda femoris,artery,lower limb,basic_lower,大腿深動脈は、英語の「deep femoral artery」に対応する解剖学用語です。
@@ -840,7 +840,7 @@ pdf_kaibo3_1_3c0b6faa3d,仙骨裂孔,sacral hiatus,hiatus sacralis,bone,general,
 pdf_kaibo3_1_d37dfa0ca1,仙骨尖,apex of sacrum,apex ossis sacri,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_e345f950b2,尾椎1-4,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_b95022a24a,尾骨角,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_fae37bf67d,胸郭,thoracic cage,compages thoracis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_fae37bf67d,胸郭,thoracic cage,compages thoracis,bone,thorax,pdf_reference_terms,前方には胸骨、後方には胸椎があり、左右に肋骨が並んでいます。これらと肋軟骨がつくる、胸腔を囲む骨格が胸郭です。
 pdf_kaibo3_1_0f9c0cfd13,肋骨1-12,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_75fe6e601a,真肋1-7,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_7e92cea525,仮肋8-12,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1000,7 +1000,7 @@ pdf_kaibo3_1_9d4b73d11e,内唇,,,bone,general,pdf_reference_terms,kaibo3_1.pdf �
 pdf_kaibo3_1_1481454ab9,上前腸骨棘,anterior superior iliac spine,spina iliaca anterior superior,bone,pelvis,pdf_reference_terms,腸骨稜を前へたどると上前腸骨棘に達します。下前腸骨棘との間には切れ込みがあります。
 pdf_kaibo3_1_355ce8bc22,下前腸骨棘,anterior inferior iliac spine,spina iliaca anterior inferior,bone,pelvis,pdf_reference_terms,上前腸骨棘から前縁を下にたどると、寛骨臼の手前で下前腸骨棘に達します。
 pdf_kaibo3_1_ddb441e133,上後腸骨棘,posterior superior iliac spine,spina iliaca posterior superior,bone,pelvis,pdf_reference_terms,上後腸骨棘は腸骨稜の後端で、その下に小さな切れ込みを隔てて下後腸骨棘があります。
-pdf_kaibo3_1_3c1eefb704,下後腸骨棘,posterior inferior iliac spine,spina iliaca posterior inferior,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_3c1eefb704,下後腸骨棘,posterior inferior iliac spine,spina iliaca posterior inferior,bone,pelvis,pdf_reference_terms,腸骨稜を図の左へたどると、後端に上後腸骨棘があります。そこから小さなくぼみを越え、大坐骨切痕のすぐ上に出る突起が下後腸骨棘です。
 pdf_kaibo3_1_1e13cf7b4f,腸骨窩,iliac fossa,fossa iliaca,bone,pelvis,pdf_reference_terms,腸骨窩は腸骨翼の内面に広がるくぼみで、腸骨筋が起こる場所です。
 pdf_kaibo3_1_9d46dff700,殿筋面,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_6a14afdd42,前殿筋線,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1026,7 +1026,7 @@ pdf_kaibo3_1_d371afa92e,閉鎖溝,,,bone,general,pdf_reference_terms,kaibo3_1.pd
 pdf_kaibo3_1_8e13570dfe,前閉鎖結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_a993320e12,後閉鎖結節,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_5ff38c769f,恥骨下枝,inferior ramus of pubis,ramus inferior ossis pubis,bone,pelvis,pdf_reference_terms,恥骨下枝は恥骨体から外下方に伸び、坐骨枝と連続します。
-pdf_kaibo3_1_40b14cc9af,骨盤腔,pelvic cavity,cavitas pelvis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_40b14cc9af,骨盤腔,pelvic cavity,cavitas pelvis,viscera,pelvis,pdf_reference_terms,図の左下が恥骨結合、右側の弯曲した骨が仙骨と尾骨です。骨盤上口から骨盤下口へ向かう弯曲した軸の周囲が骨盤腔です。
 pdf_kaibo3_1_ac42e3e1b4,恥骨弓,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_538a68a828,恥骨下角,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_506953a737,大骨盤,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
@@ -1252,7 +1252,7 @@ pdf_kaibo3_2_b7054a14ed,椎間円板,,,joint,general,pdf_reference_terms,kaibo3_
 pdf_kaibo3_2_12e6cfb2e8,線維輪,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_1e109531c7,髄核,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_b22f580e16,前縦靱帯,anterior longitudinal ligament,ligamentum longitudinale anterius,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_f0af6d9e17,後縦靱帯,posterior longitudinal ligament,ligamentum longitudinale posterius,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_f0af6d9e17,後縦靱帯,posterior longitudinal ligament,ligamentum longitudinale posterius,ligament,spine,pdf_reference_terms,印から上下に線維をたどると、椎体の後面に沿って縦に続き、椎間円板の高さで左右に広がります。これが後縦靱帯です。
 pdf_kaibo3_2_a455cbcb49,上恥骨靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_541c821189,下恥骨靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_d1d11ad7c8,恥骨弓靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1371,7 +1371,7 @@ pdf_kaibo3_2_fba59cd760,鎖骨間靱帯,,,joint,general,pdf_reference_terms,kaib
 pdf_kaibo3_2_5d976f847a,上肢帯の関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_aeed2adbbe,肩鎖関節,acromioclavicular joint,articulatio acromioclavicularis,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_7b7bfed676,肩鎖靱帯,acromioclavicular ligament,ligamentum acromioclaviculare,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_79c27f6c67,胸鎖関節,sternoclavicular joint,articulatio sternoclavicularis,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_79c27f6c67,胸鎖関節,sternoclavicular joint,articulatio sternoclavicularis,joint,upper limb,pdf_reference_terms,図の右上から鎖骨を内側にたどると、その胸骨端と胸骨柄の間に関節円板が見えます。円板は胸鎖関節の関節腔を二つに分けます。
 pdf_kaibo3_2_03b74afbf7,前胸鎖靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_62065d05aa,後胸鎖靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_7c8f7c460f,自由上肢の連結,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -1407,7 +1407,7 @@ pdf_kaibo3_2_a8a778ff7f,豆状骨関節,,,joint,general,pdf_reference_terms,kaib
 pdf_kaibo3_2_23a907c6e0,豆鈎靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_176c418ba7,豆中手靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_8c19e428ed,手根管,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_bf3b7f8162,手根中手関節,carpometacarpal joints,articulationes carpometacarpales,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_bf3b7f8162,手根中手関節,carpometacarpal joints,articulationes carpometacarpales,joint,upper limb,pdf_reference_terms,図の下から第3中手骨を近位へたどると、その底と有頭骨の間に関節裂隙が見えます。ここは手根中手関節の一部です。
 pdf_kaibo3_2_aac9c8d9dd,背側手根中手靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_ee93038c53,掌側手根中手靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_b623df91ff,母指の手根中手関節,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -6874,7 +6874,7 @@ pdf_kaibo8_4606c16894,網膜虹彩部,,,sensory organ,general,pdf_reference_term
 pdf_kaibo8_8882392cfb,網膜毛様体部,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_5e45c865a8,鋸状縁,ora serrata,ora serrata,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_e6affc6931,網膜視部,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_ca6dd44327,視神経円板,optic disc,discus nervi optici,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_ca6dd44327,視神経円板,optic disc,discus nervi optici,sensory organ,head and neck,pdf_reference_terms,上下の網膜血管をたどると、視神経が眼球を出る視神経円板に集まります。図の右寄りで太い血管が避けている領域が黄斑です。
 pdf_kaibo8_a2171dad30,円板陥凹,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_7a69b076d4,乳頭陥凹,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_305230abac,黄斑,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
@@ -7633,7 +7633,7 @@ ad_retropubic_space,恥骨後隙,retropubic space,spatium retropubicum,landmark,
 ad_deep_dorsal_vein_of_penis,陰茎深背静脈,deep dorsal vein of penis,vena dorsalis profunda penis,vein,pelvis,pdf_reference_terms,陰茎深背静脈（deep dorsal vein of penis）
 ad_pelvic_splanchnic_nerves,骨盤内臓神経,pelvic splanchnic nerves,nervi splanchnici pelvici,nerve,pelvis,pdf_reference_terms,骨盤内臓神経は第2～4仙骨神経の前枝から起こり、骨盤内の臓器へ向かう副交感神経線維を運ぶ。
 ad_first_dorsal_interosseous_muscle_of_hand,第一背側骨間筋,first dorsal interosseous muscle of hand,musculus interosseus dorsalis primus manus,muscle,upper limb,pdf_reference_terms,母指と示指の間にある筋です。筋線維が示指の橈側へ集まる様子から、示指を中指から離す働きを読み取れます。
-ad_second_dorsal_interosseous_muscle_of_hand,第二背側骨間筋,second dorsal interosseous muscle of hand,musculus interosseus dorsalis secundus manus,muscle,upper limb,pdf_reference_terms,第二背側骨間筋（second dorsal interosseous muscle of hand）
+ad_second_dorsal_interosseous_muscle_of_hand,第二背側骨間筋,second dorsal interosseous muscle of hand,musculus interosseus dorsalis secundus manus,muscle,upper limb,pdf_reference_terms,母指側から順に中手骨を数えます。第2中手骨と第3中手骨の間にある第二背側骨間筋は、中指の橈側に向かいます。
 ad_third_dorsal_interosseous_muscle_of_hand,第三背側骨間筋,third dorsal interosseous muscle of hand,musculus interosseus dorsalis tertius manus,muscle,upper limb,pdf_reference_terms,第三背側骨間筋（third dorsal interosseous muscle of hand）
 ad_fourth_dorsal_interosseous_muscle_of_hand,第四背側骨間筋,fourth dorsal interosseous muscle of hand,musculus interosseus dorsalis quartus manus,muscle,upper limb,pdf_reference_terms,第四背側骨間筋（fourth dorsal interosseous muscle of hand）
 ad_intercostal_artery,肋間動脈,intercostal artery,arteria intercostalis,artery,thorax,pdf_reference_terms,肋間動脈には前肋間動脈と後肋間動脈があります。図では後肋間動脈が肋間神経のすぐ上を走っています。
