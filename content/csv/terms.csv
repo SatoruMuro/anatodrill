@@ -1443,14 +1443,14 @@ pdf_kaibo3_2_626477adaa,恥骨大腿靱帯,,,joint,general,pdf_reference_terms,k
 pdf_kaibo3_2_028464eab9,寛骨臼横靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_e3e8336659,大腿骨頭靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_dfd0966ced,膝関節,knee joint,articulatio genus,joint,lower limb,basic_lower,大腿骨と脛骨の間にある関節裂隙です。膝関節には、大腿骨と膝蓋骨の間の関節も含まれます。
-pdf_kaibo3_2_9db0635068,外側半月,lateral meniscus,meniscus lateralis,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_9db0635068,外側半月,lateral meniscus,meniscus lateralis,joint,lower limb,pdf_reference_terms,この図では右が外側です。外側半月は、反対側の内側半月より前角と後角が近く、輪に近い形をしています。
 pdf_kaibo3_2_b5bf5d4179,前半月大腿靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_fd3a399dbd,後半月大腿靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_941a21ff44,内側半月,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_ef03aca615,膝横靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_11e9be4089,膝十字靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_5851ab28f8,前十字靱帯,anterior cruciate ligament,ligamentum cruciatum anterius,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
-pdf_kaibo3_2_d90106356e,後十字靱帯,posterior cruciate ligament,ligamentum cruciatum posterius,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
+pdf_kaibo3_2_5851ab28f8,前十字靱帯,anterior cruciate ligament,ligamentum cruciatum anterius,joint,lower limb,pdf_reference_terms,脛骨の前顆間区に付くのが前十字靱帯です。図では中央の楕円形の切断面から、線維が前方へ広がる様子をたどれます。
+pdf_kaibo3_2_d90106356e,後十字靱帯,posterior cruciate ligament,ligamentum cruciatum posterius,joint,lower limb,pdf_reference_terms,後十字靱帯は脛骨の後顆間区に付きます。後方に並ぶ二つの切断面のうち、横長の方が後十字靱帯で、右隣の小さな方は後半月大腿靱帯です。
 pdf_kaibo3_2_87d3ddbf3b,膝蓋下滑膜ヒダ,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_6ccf816283,翼状ヒダ,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
 pdf_kaibo3_2_49f85ac2ac,斜膝窩靱帯,,,joint,general,pdf_reference_terms,kaibo3_2.pdf から追加した解剖学用語です。
@@ -2557,8 +2557,8 @@ pdf_kaibo5_107776d080,十二指腸縦,,,viscera,general,pdf_reference_terms,kaib
 pdf_kaibo5_f3f4a3b992,大十二指腸乳頭,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_08d24c3f5d,小十二指腸乳頭,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_4942f9648b,十二指腸腺,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_f18a3df65e,空腸,jejunum,jejunum,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_d9eccfb0ae,回腸,ileum,ileum,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_f18a3df65e,空腸,jejunum,jejunum,viscera,abdomen,pdf_reference_terms,小腸は、胃に近い方から十二指腸、空腸、回腸の順に続きます。十二指腸の上行部から空腸に移る曲がり角を十二指腸空腸曲といいます。
+pdf_kaibo5_d9eccfb0ae,回腸,ileum,ileum,viscera,abdomen,pdf_reference_terms,回腸は小腸の最後の部分で、盲腸の内側に開きます。図で盲腸から下に伸びる細い管は虫垂です。
 pdf_kaibo5_8c81dc570b,回腸終末部,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_41b3955cb1,回腸憩室,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7f27e782f8,大腸,large intestine,intestinum crassum,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -6930,7 +6930,7 @@ pdf_kaibo8_20fadbbe60,硝子体窩,,,sensory organ,general,pdf_reference_terms,k
 pdf_kaibo8_b1b2081b75,硝子体膜,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_d0dee4fbdb,硝子体支質,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_b28b73f37a,硝子体液,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_ae3724c9ea,水晶体,lens,lens,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_ae3724c9ea,水晶体,lens,lens,sensory organ,head and neck,pdf_reference_terms,瞳孔のすぐ後ろにある両凸の構造が水晶体です。その後ろの大きな空間は硝子体で満たされています。
 pdf_kaibo8_9cabfa9ef9,水晶体質,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_8d47e58de4,水晶体皮質,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_8a48245930,水晶体核,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
