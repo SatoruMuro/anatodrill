@@ -1,3 +1,4 @@
+import { useChallengeLanguage } from '../lib/challengeLanguage';
 import type { AnatomyImage, ImagePlateLabel } from '../types/anatodrill';
 import { assetUrl } from '../lib/questions';
 
@@ -13,11 +14,12 @@ interface ImagePlateProps {
 }
 
 export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
+  const { t } = useChallengeLanguage();
   const labels = targetOnly ? image.labels.filter(label => label.label === activeLabel) : image.labels;
   return (
     <div className="plate-viewer">
       <img src={assetUrl(image.file)} alt={altText ?? image.title} loading={lazy ? 'lazy' : 'eager'} />
-      <div className="plate-marker-layer" aria-label={targetOnly ? '出題位置' : '番号付き解剖図ラベル'}>
+      <div className="plate-marker-layer" aria-label={targetOnly ? t('出題位置', 'Target') : '番号付き解剖図ラベル'}>
         {labels.map((label) => {
           const isActive = label.label === activeLabel;
           const isSelected = label.label === selectedLabel;
@@ -51,7 +53,7 @@ export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel
               data-normalized-x={label.x}
               data-normalized-y={label.y}
               role={targetOnly ? 'img' : undefined}
-              aria-label={targetOnly ? '出題位置を示す丸' : `ラベル ${label.label}`}
+              aria-label={targetOnly ? t('出題位置を示す丸', 'Target circle') : `ラベル ${label.label}`}
             >
               <span className={targetOnly ? 'plate-marker-visual target-ring' : 'plate-marker-visual'}>
                 {targetOnly ? null : label.label}

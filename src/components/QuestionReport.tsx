@@ -1,3 +1,4 @@
+import { useChallengeLanguage } from '../lib/challengeLanguage';
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { reportReasons, sendReport, type ReportContext } from '../lib/report';
 
@@ -8,6 +9,11 @@ const errors = {
 };
 
 export function QuestionReport({ context }: { context: ReportContext }) {
+  const { en, t } = useChallengeLanguage();
+  const reasonLabels = {
+    answer: 'Incorrect answer key', position: 'Misplaced circle', image: 'Unclear illustration',
+    multiple: 'More than one correct answer', term: 'Terminology or spelling error', other: 'Other',
+  };
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   const [reason, setReason] = useState('');
@@ -32,7 +38,7 @@ export function QuestionReport({ context }: { context: ReportContext }) {
   }
 
   if (status === 'sent') {
-    return <p className="report-thanks" role="status">ご報告ありがとうございます。教材の改善に役立てます。</p>;
+    return <p className="report-thanks" role="status">{t('ご報告ありがとうございます。教材の改善に役立てます。', 'Thank you for helping us improve this question.')}</p>;
   }
 
   return (
@@ -41,15 +47,15 @@ export function QuestionReport({ context }: { context: ReportContext }) {
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M4 18V3c4-4 8 4 13 0v9c-5 4-9-4-13 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
-        この問題について報告する
+        {t('この問題について報告する', 'Report this question')}
       </button>
       <dialog className="report-dialog" aria-labelledby={heading} ref={dialog}
         onCancel={(event) => { if (pending) event.preventDefault(); }}>
         <form onSubmit={submit} aria-busy={pending}>
-          <h2 id={heading}>この問題について報告する</h2>
-          <p className="report-answer">表示された正答　<strong>{context.choices.find(c => c.id === context.answerId)?.text}</strong></p>
+          <h2 id={heading}>{t('この問題について報告する', 'Report this question')}</h2>
+          <p className="report-answer">{t('表示された正答　', 'Answer shown ')}<strong>{context.choices.find(c => c.id === context.answerId)?.text}</strong></p>
           <fieldset disabled={pending || uncertain}>
-            <legend>報告の種類を選んでください</legend>
+            <legend>{t('報告の種類を選んでください', 'What is the issue?')}</legend>
             {reportReasons.map(([value, label]) => {
               if (value === 'position' && !context.target) return null;
               if (value === 'image' && !context.imageId) return null;
@@ -57,26 +63,30 @@ export function QuestionReport({ context }: { context: ReportContext }) {
                 <label className="report-option" key={value}>
                   <input type="radio" name="reason" value={value} checked={reason === value}
                     onChange={() => setReason(value)} required />
-                  {label}
+                  {en ? reasonLabels[value] : label}
                 </label>
               );
             })}
           </fieldset>
           <label className="report-comment">
-            <span>詳細（任意）<small>{comment.length} / 500</small></span>
+            <span>{t('詳細（任意）', 'Details (optional)')}<small>{comment.length} / 500</small></span>
             <textarea rows={3} value={comment} maxLength={500} disabled={pending || uncertain}
-              placeholder="気になった点をお書きください" onChange={e => setComment(e.target.value)} />
+              placeholder={t('気になった点をお書きください', 'What did you notice?')} onChange={e => setComment(e.target.value)} />
           </label>
           <p className="report-notice">
-            個人情報は書かないでください。問題情報、選択肢、選んだ回答、表示言語と報告内容を教材管理者の非公開のGoogleスプレッドシートに送ります。
+            {t('個人情報は書かないでください。問題情報、選択肢、選んだ回答、表示言語と報告内容を教材管理者の非公開のGoogleスプレッドシートに送ります。', 'Please omit personal information. The question, choices, selected answer, answer language and report will be sent to a private Google Sheet managed by the author.')}
           </p>
-          {status !== 'idle' && status !== 'sending' && <p role="alert" className="report-error">{errors[status]}</p>}
+          {status !== 'idle' && status !== 'sending' && <p role="alert" className="report-error">{en ? ({
+            busy: 'Too many reports. Please try again shortly.',
+            invalid: 'Please check your report and try again.',
+            unknown: 'Could not confirm receipt. Check your connection and try again.',
+          })[status] : errors[status]}</p>}
           <div className="report-actions">
             <button type="button" className="secondary-button" disabled={pending} onClick={() => dialog.current?.close()}>
-              {uncertain ? '閉じる' : 'キャンセル'}
+              {uncertain ? t('閉じる', 'Close') : t('キャンセル', 'Cancel')}
             </button>
             <button type="submit" className="primary-button" disabled={!reason || pending}>
-              {pending ? '送信中…' : uncertain || status === 'busy' ? '再送する' : '報告を送信'}
+              {pending ? t('送信中…', 'Sending…') : uncertain || status === 'busy' ? t('再送する', 'Try again') : t('報告を送信', 'Send report')}
             </button>
           </div>
         </form>

@@ -1,5 +1,7 @@
+import { useChallengeLanguage } from '../lib/challengeLanguage';
 import { useId, useMemo, useState, type MouseEvent } from 'react';
 import type { AnatomyImage, AnswerRecord, ChoiceLanguageMode, Question, Term } from '../types/anatodrill';
+import { englishPrompt, englishExplanation } from '../lib/challengeContent';
 import { shuffle } from '../lib/random';
 import { assetUrl, detailLabel } from '../lib/questions';
 import { termChoiceLabel } from '../lib/choiceLanguage';
@@ -80,6 +82,7 @@ export function QuestionCard({
   onAnswer,
   onContinue,
 }: QuestionCardProps) {
+  const { en, t } = useChallengeLanguage();
   const answerPromptId = useId();
   const answerTerm = termsById.get(question.answerTermId);
   const imageCredit = question.imageId ? imagesById.get(question.imageId) : undefined;
@@ -88,7 +91,7 @@ export function QuestionCard({
   // The quiz hides label numbers. Keep authored prompts, including questions about
   // what passes through a marked opening, distinct from identifying the opening.
   const prompt = question.prompt.trim();
-  const displayPrompt = isPlate && (!prompt || /^図中の「[0-9]+」で示す構造はどれか。$/.test(prompt))
+  const displayPrompt = en ? englishPrompt(question) : isPlate && (!prompt || /^図中の「[0-9]+」で示す構造はどれか。$/.test(prompt))
     ? '丸で示した構造はどれか。'
     : prompt || 'この構造物はどれか。';
   const targetPlateLabel =
@@ -97,7 +100,7 @@ export function QuestionCard({
   const showAnswerPrompt = Boolean(imagePath) && ANSWER_PROMPT_QUESTION_TYPES.has(question.type);
   const answerPrompt = displayPrompt.replace(/か。$/, 'か？');
   // Keep the numbered reference in the question browser, outside the quiz.
-  const explanation = isPlate
+  const explanation = en ? englishExplanation(question, answerTerm) : isPlate
     ? question.explanation?.replace(/^番号\d+は.+?を示しています。/, '').replace(/^図の番号は/, '丸は')
     : question.explanation;
   const [answerState, setAnswerState] = useState<AnswerState | null>(null);
@@ -111,7 +114,7 @@ export function QuestionCard({
   if (!answerTerm) {
     return (
       <article className="question-card">
-        <p className="error-text">解答用語が見つかりません: {question.answerTermId}</p>
+        <p className="error-text">{t('解答用語が見つかりません', 'Answer not found')}: {question.answerTermId}</p>
       </article>
     );
   }
@@ -164,7 +167,7 @@ export function QuestionCard({
     <article className="question-card">
       <div className="question-meta">
         <span>{sequenceLabel}</span>
-        <span>{questionTypeLabel(question.type)}</span>
+        <span>{en ? (isPlate ? 'Illustration' : 'Identification') : questionTypeLabel(question.type)}</span>
       </div>
 
       <h3>{displayPrompt}</h3>
@@ -180,7 +183,7 @@ export function QuestionCard({
               targetOnly
               activeLabel={targetPlateLabel?.label}
               feedbackLabel={answerState ? targetPlateLabel?.label : undefined}
-              altText="問題画像"
+              altText={t('問題画像', 'Anatomy illustration')}
             />
           ) : question.type === 'image_hotspot' ? (
             <button
@@ -188,15 +191,15 @@ export function QuestionCard({
               className="hotspot-target"
               onClick={handleHotspotClick}
               disabled={Boolean(answerState)}
-              aria-label="画像内の構造をクリックして解答"
+              aria-label={t('画像内の構造をクリックして解答', 'Select the structure in the image')}
             >
-              <img src={assetUrl(imagePath)} alt="問題画像" />
+              <img src={assetUrl(imagePath)} alt={t('問題画像', 'Anatomy illustration')} />
               {answerState
                 ? (question.hotspots ?? [])
                     .filter((hotspot) => !hotspot.termId || hotspot.termId === question.answerTermId)
                     .map((hotspot, hotspotIndex) => (
                       <span
-                        aria-label="正解領域"
+                        aria-label={t('正解領域', 'Correct area')}
                         className="hotspot-correct-region"
                         key={`${hotspot.x}-${hotspot.y}-${hotspotIndex}`}
                         style={{
@@ -217,11 +220,11 @@ export function QuestionCard({
             </button>
           ) : (
             <div className="answer-location-image">
-              <img src={assetUrl(imagePath)} alt="問題画像" />
+              <img src={assetUrl(imagePath)} alt={t('問題画像', 'Anatomy illustration')} />
               {answerState && targetPlateLabel ? (
                 <span
                   className="answer-location-marker"
-                  aria-label="正解位置"
+                  aria-label={t('正解位置', 'Correct location')}
                   style={{ left: `${targetPlateLabel.x * 100}%`, top: `${targetPlateLabel.y * 100}%` }}
                 />
               ) : null}
@@ -264,7 +267,7 @@ export function QuestionCard({
         <div
           className="choice-grid"
           role="list"
-          aria-label={showAnswerPrompt ? undefined : '解答選択肢'}
+          aria-label={showAnswerPrompt ? undefined : t('解答選択肢', 'Answer choices')}
           aria-labelledby={showAnswerPrompt ? answerPromptId : undefined}
         >
           {choices.map((term) => {
@@ -295,11 +298,13 @@ export function QuestionCard({
 
       {answerState ? (
         <div className={answerState.correct ? 'answer-panel correct' : 'answer-panel wrong'}>
-          <p className="answer-result">{answerState.correct ? '正解' : '不正解'}</p>
+          <p className="answer-result">{answerState.correct ? t('正解', 'Correct') : t('不正解', 'Incorrect')}</p>
           <p>
-            正答: <strong>{detailLabel(answerTerm)}</strong>
+            {t('正答', 'Correct answer')}: <strong>{en ? answerTerm.english : detailLabel(answerTerm)}</strong>
+            {en && ['japanese', 'trilingual'].includes(choiceLanguageMode) && <span lang="ja"> · {answerTerm.japanese}</span>}
+            {en && answerTerm.latin && <span lang="la"> · <i>{answerTerm.latin}</i></span>}
           </p>
-          <p>{explanation || answerTerm.explanation}</p>
+          {en ? (explanation && <p>{explanation}</p>) : <p>{explanation || answerTerm.explanation}</p>}
           <button type="button" className="primary-button" onClick={onContinue}>
             {continueLabel}
           </button>

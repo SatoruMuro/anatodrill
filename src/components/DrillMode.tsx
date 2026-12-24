@@ -1,3 +1,4 @@
+import { useChallengeLanguage } from '../lib/challengeLanguage';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type {
   AnatomyImage,
@@ -23,7 +24,7 @@ import {
   type DrillRegion,
 } from '../lib/drill';
 import { ChallengeShare } from './ChallengeShare';
-import { levelLabel, levelNames, type ChallengeLevel, type Difficulty } from '../lib/levels';
+import { levelLabel, type ChallengeLevel, type Difficulty } from '../lib/levels';
 import { LevelPicker } from './LevelPicker';
 import { weeklyStore, type Run } from '../lib/weekly';
 import { Weekly } from './Weekly';
@@ -40,7 +41,17 @@ interface DrillModeProps {
   onRecordAnswer: (record: AnswerRecord) => void;
 }
 
-function challengeMessage(correct: number): string {
+const englishChoices = {
+  japanese: 'Japanese', english: 'English', latin: 'Latin', trilingual: 'Japanese / English / Latin',
+};
+
+function challengeMessage(correct: number, en: boolean): string {
+  if (en) {
+    if (correct === 10) return 'Perfect score!';
+    if (correct >= 8) return 'Great work!';
+    if (correct >= 6) return 'Nearly there!';
+    return 'Review your answers and try again.';
+  }
   if (correct === 10) return '全問正解';
   if (correct >= 8) return 'かなり良い成績';
   if (correct >= 6) return 'もう一歩';
@@ -57,6 +68,7 @@ export function DrillMode({
   challengeLevel,
   onRecordAnswer,
 }: DrillModeProps) {
+  const { en, t, levels: names } = useChallengeLanguage();
   const [levels, setLevels] = useState<Difficulty[]>(challengeMode && challengeLevel !== 'all' ? [challengeLevel] : []);
   const [sessionId, setSessionId] = useState(1);
   const [index, setIndex] = useState(0);
@@ -66,7 +78,9 @@ export function DrillMode({
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectQuestionIds, setIncorrectQuestionIds] = useState<string[]>([]);
   const [reviewingIncorrect, setReviewingIncorrect] = useState(false);
-  const [choiceLanguageMode, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>('trilingual');
+  // A manual choice overrides the interface default for the rest of this session.
+  const [preferredChoices, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>();
+  const choiceLanguageMode = preferredChoices ?? (en ? 'english' : 'trilingual');
   const [preset, setPreset] = useState<DrillPreset>(initialPreset);
   const [region, setRegion] = useState<DrillRegion>('all');
   const [category, setCategory] = useState<DrillCategory>('all');
@@ -142,7 +156,7 @@ export function DrillMode({
 
   if (questions.length === 0) {
     return (
-      <main className="page-shell"><section className="empty-state"><h2>ドリル問題がありません</h2></section></main>
+      <main className="page-shell"><section className="empty-state"><h2>{t('ドリル問題がありません', 'No questions available.')}</h2></section></main>
     );
   }
 
@@ -208,21 +222,21 @@ export function DrillMode({
       return (
         <main className="page-shell narrow">
           <section className="result-hero challenge-result">
-            <p className="eyebrow">10問Challenge complete　{levelNames[challengeLevel]}</p>
-            <h2>解剖学用語10問Challenge</h2>
-            <p className="challenge-score" aria-label={`${correctCount} / 10 正解`}>
+            <p className="eyebrow">{t('10問Challenge complete', 'Challenge complete')} · {names[challengeLevel]}</p>
+            <h2>{t('解剖学用語10問Challenge', '10-Question Anatomy Challenge')}</h2>
+            <p className="challenge-score" aria-label={`${correctCount} / 10 ${t('正解','correct')}`}>
               <strong>{correctCount}</strong><span>/ 10</span>
             </p>
-            <p className="challenge-result-message">{challengeMessage(correctCount)}</p>
+            <p className="challenge-result-message">{challengeMessage(correctCount, en)}</p>
             {finished.current && <Weekly level={challengeLevel} current={finished.current} />}
             <div className="button-row challenge-actions">
               {incorrectQuestionIds.length ? (
                 <button type="button" className="primary-button" onClick={reviewIncorrect}>
-                  今回の間違いを復習
+                  {t('今回の間違いを復習', 'Review missed questions')}
                 </button>
               ) : null}
               <button type="button" className={incorrectQuestionIds.length ? 'secondary-button' : 'primary-button'} onClick={restart}>
-                もう一度10問Challenge
+                {t('もう一度10問Challenge', 'Try another 10')}
               </button>
             </div>
           </section>
@@ -236,11 +250,11 @@ export function DrillMode({
         <main className="page-shell narrow">
           <section className="result-hero challenge-result">
             <p className="eyebrow">Review complete</p>
-            <h2>今回の間違いを復習しました</h2>
-            <p>{queue.length}問中 {correctCount}問正解</p>
+            <h2>{t('今回の間違いを復習しました', 'You reviewed all missed questions.')}</h2>
+            <p>{en ? `${correctCount} of ${queue.length} correct` : `${queue.length}問中 ${correctCount}問正解`}</p>
             <div className="button-row challenge-actions">
               <button type="button" className="primary-button" onClick={restart}>
-                10問Challengeに再挑戦
+                {t('10問Challengeに再挑戦', 'Start a new challenge')}
               </button>
             </div>
           </section>
@@ -267,11 +281,25 @@ export function DrillMode({
   const current = queue[index];
   return (
     <main className="page-shell narrow">
-      <section className="mode-heading">
+      <section className={challengeMode ? "mode-heading challenge-heading" : "mode-heading"}>
         <div>
-          <p className="eyebrow">{levelLabel(levels)}{levels.length !== 1 && ' ／ この問題は' + levelNames[termsById.get(current.answerTermId)!.difficulty!]}</p>
-          <h2>{challengeMode ? '解剖学用語10問Challenge' : selectedPreset?.label}</h2>
-          <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
+          <p className="eyebrow">
+            {en ? names[challengeLevel] : levelLabel(levels)}
+            {levels.length !== 1 && t(' ／ この問題は', ' · ') + names[termsById.get(current.answerTermId)!.difficulty!]}
+          </p>
+          <h2>{challengeMode ? t('解剖学用語10問Challenge', '10-Question Challenge') : selectedPreset?.label}</h2>
+          {challengeMode ? (
+            <label className="choice-language">
+              {t('選択肢', 'Answer choices')}
+              <select value={preferredChoices ?? 'auto'} onChange={event =>
+                setChoiceLanguageMode(event.target.value === 'auto' ? undefined : event.target.value as SelectableChoiceLanguageMode)}>
+                <option value="auto">{t('自動（3言語併記）', 'Auto (English)')}</option>
+                {CHOICE_LANGUAGE_OPTIONS.map(option => (
+                  <option key={option.value} value={option.value}>{en ? englishChoices[option.value] : option.label}</option>
+                ))}
+              </select>
+            </label>
+          ) : <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>}
         </div>
         <span className="progress-pill">{index + 1} / {queue.length}</span>
       </section>
@@ -280,9 +308,9 @@ export function DrillMode({
         question={current}
         termsById={termsById}
         imagesById={imagesById}
-        sequenceLabel={`問題 ${index + 1}`}
+        sequenceLabel={`${t('問題', 'Question')} ${index + 1}`}
         choiceLanguageMode={choiceLanguageMode}
-        continueLabel={index + 1 === queue.length ? '完了' : '次へ'}
+        continueLabel={index + 1 === queue.length ? t('完了', 'Finish') : t('次へ', 'Next')}
         onAnswer={recordSessionAnswer}
         onContinue={() => {
           window.scrollTo(0, 0);

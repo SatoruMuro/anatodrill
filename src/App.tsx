@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ChallengeLanguage, initialLanguage, rememberLanguage, type Language } from './lib/challengeLanguage';
 import imagesJson from './data/images.json';
 import questionsJson from './data/questions.json';
 import testSetsJson from './data/testSets.json';
@@ -26,6 +27,7 @@ const testSets = testSetsJson as TestSet[];
 const terms = termsJson as Term[];
 const questions = questionsJson as Question[];
 const knownTermIds = new Set(terms.map((term) => term.id));
+const originalTitle = document.title;
 const initialSearchParams = new URLSearchParams(window.location.search);
 const isDevMode = initialSearchParams.get('dev') === '1';
 const assigned = initialSearchParams.getAll('test');
@@ -40,6 +42,19 @@ export function App() {
   const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
   const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
   const [challengeMode, setChallengeMode] = useState(isDirectChallenge);
+  const [language, setLanguage] = useState(() => initialLanguage(initialSearchParams.get('lang')));
+  const canSwitch = view === 'home' || (view === 'drill' && challengeMode);
+  const activeLanguage = canSwitch ? language : 'ja';
+  const switchLanguage = (next: Language) => {
+    setLanguage(next);
+    rememberLanguage(next);
+  };
+  useEffect(() => {
+    document.documentElement.lang = activeLanguage;
+    document.title = activeLanguage === 'en'
+      ? 'AnatoDrill | 10-Question Anatomy Challenge'
+      : originalTitle;
+  }, [activeLanguage]);
   const termsById = useMemo(() => buildTermMap(terms), []);
   const imagesById = useMemo(() => buildImageMap(images), []);
   const isEditorMode = isDevMode;
@@ -106,11 +121,13 @@ export function App() {
   };
 
   return (
-    <>
-      <Navigation current={view} onNavigate={navigate} isDevMode={isEditorMode} />
+    <ChallengeLanguage.Provider value={activeLanguage}>
+      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view} onNavigate={navigate} isDevMode={isEditorMode} />
       {storageError && (
         <div className="warning-band" role="alert">
-          このブラウザに学習履歴を保存できません。ページを閉じる前に、必要な合格証PDFやバックアップを保存してください。
+          {activeLanguage === 'en'
+            ? 'This browser cannot save your progress. Save a backup before closing the page.'
+            : 'このブラウザに学習履歴を保存できません。ページを閉じる前に、必要な合格証PDFやバックアップを保存してください。'}
         </div>
       )}
       {isEditorMode ? (
@@ -180,6 +197,6 @@ export function App() {
       ) : null}
       {view === 'credits' ? <ImageCredits images={images} /> : null}
       {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}
-    </>
+    </ChallengeLanguage.Provider>
   );
 }

@@ -1,3 +1,4 @@
+import { useChallengeLanguage } from '../lib/challengeLanguage';
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 type Point = { x: number; y: number };
@@ -12,6 +13,7 @@ function clamp(value: number, limit: number) {
 
 // Image and labels share one transform. The label circles themselves stay readable at any zoom.
 export function ZoomableImage({ children, target }: { children: ReactNode; target?: Point }) {
+  const { t } = useChallengeLanguage();
   const frame = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const previous = useRef<Gesture | null>(null);
@@ -105,7 +107,7 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
         ref={frame}
         tabIndex={scale > 1 ? 0 : -1}
         role="group"
-        aria-label="問題画像。拡大中はドラッグまたは矢印キーで移動"
+        aria-label={t('問題画像。拡大中はドラッグまたは矢印キーで移動', 'Illustration. When zoomed in, drag or use the arrow keys to pan.')}
         onKeyDown={(event) => {
           const dx = event.key === 'ArrowLeft' ? 56 : event.key === 'ArrowRight' ? -56 : 0;
           const dy = event.key === 'ArrowUp' ? 56 : event.key === 'ArrowDown' ? -56 : 0;
@@ -143,13 +145,13 @@ export function ZoomableImage({ children, target }: { children: ReactNode; targe
           {children}
         </div>
       </div>
-      <div className="zoom-tools" role="group" aria-label="画像の拡大縮小">
-        <button type="button" aria-label="縮小" disabled={scale <= 1}
+      <div className="zoom-tools" role="group" aria-label={t('画像の拡大縮小', 'Image zoom')}>
+        <button type="button" aria-label={t('縮小', 'Zoom out')} disabled={scale <= 1}
           onClick={() => zoomTo([...steps].reverse().find(n => n < scale) ?? 1)}>−</button>
-        <output>{Number(scale.toFixed(1))}倍</output>
-        <button type="button" aria-label="拡大" disabled={scale >= 12}
+        <output>{Number(scale.toFixed(1))}{t('倍', '×')}</output>
+        <button type="button" aria-label={t('拡大', 'Zoom in')} disabled={scale >= 12}
           onClick={() => zoomTo(steps.find(n => n > scale) ?? 12)}>＋</button>
-        <button type="button" disabled={scale === 1} onClick={() => zoomTo(1)}>全体</button>
+        <button type="button" disabled={scale === 1} onClick={() => zoomTo(1)}>{t('全体', 'Fit')}</button>
       </div>
     </div>
   );

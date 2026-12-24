@@ -1,7 +1,8 @@
+import { englishLevels, type Language } from './challengeLanguage';
 import { levelNames, type ChallengeLevel } from './levels';
 
 const ANATODRILL_HOME_URL = 'https://satorumuro.github.io/anatodrill/';
-const challengeUrl = (level: ChallengeLevel) => `${ANATODRILL_HOME_URL}?challenge=10&level=${level}`;
+const challengeUrl = (level: ChallengeLevel, lang: Language = 'ja') => `${ANATODRILL_HOME_URL}?challenge=10&level=${level}${lang === 'en' ? '&lang=en' : ''}`;
 export const ANATODRILL_SHARE_HASHTAG = '#AnatoDrill';
 
 const SHARE_CARD_SIZE = 1080;
@@ -10,27 +11,28 @@ const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto San
 const brandMark = new Image();
 brandMark.src = `${import.meta.env.BASE_URL}anatodrill.svg`;
 
-export function buildChallengeResultShareText(correct: number, level: ChallengeLevel): string {
+export function buildChallengeResultShareText(correct: number, level: ChallengeLevel, lang: Language = 'ja'): string {
   return [
-    `解剖学用語10問Challenge（${levelNames[level]}）、${correct}/10でした。`,
+    lang === 'en' ? `I scored ${correct}/10 in the AnatoDrill 10-Question Challenge (${englishLevels[level]}).` :
+      `解剖学用語10問Challenge（${levelNames[level]}）、${correct}/10でした。`,
     '',
-    challengeUrl(level),
+    challengeUrl(level, lang),
     ANATODRILL_SHARE_HASHTAG,
   ].join('\n');
 }
 
-export function buildChallengeXShareUrl(correct: number, level: ChallengeLevel): string {
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeResultShareText(correct, level))}`;
+export function buildChallengeXShareUrl(correct: number, level: ChallengeLevel, lang: Language = 'ja'): string {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeResultShareText(correct, level, lang))}`;
 }
 
-export function buildThreadsShareUrl(correct: number, level: ChallengeLevel): string {
+export function buildThreadsShareUrl(correct: number, level: ChallengeLevel, lang: Language = 'ja'): string {
   return `https://www.threads.com/intent/post?text=${encodeURIComponent(
-    buildChallengeResultShareText(correct, level),
+    buildChallengeResultShareText(correct, level, lang),
   )}`;
 }
 
-export function buildFacebookShareUrl(level: ChallengeLevel): string {
-  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(challengeUrl(level))}`;
+export function buildFacebookShareUrl(level: ChallengeLevel, lang: Language = 'ja'): string {
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(challengeUrl(level, lang))}`;
 }
 
 function roundedRect(
@@ -67,7 +69,8 @@ function dataUrlToFile(dataUrl: string, fileName: string): File {
   return new File([bytes], fileName, { type: 'image/png' });
 }
 
-export function createChallengeShareCard(correct: number, level: ChallengeLevel): File {
+export function createChallengeShareCard(correct: number, level: ChallengeLevel, lang: Language = 'ja'): File {
+  const en = lang === 'en';
   const canvas = document.createElement('canvas');
   canvas.width = SHARE_CARD_SIZE;
   canvas.height = SHARE_CARD_SIZE;
@@ -100,7 +103,7 @@ export function createChallengeShareCard(correct: number, level: ChallengeLevel)
   context.textAlign = 'left';
   context.fillStyle = '#0d6b5f';
   context.font = `800 28px ${SHARE_CARD_FONT}`;
-  context.fillText('ANATOMY TERMINOLOGY  /  ' + levelNames[level], titleX, 153);
+  context.fillText('ANATOMY TERMINOLOGY  /  ' + (en ? englishLevels[level] : levelNames[level]), titleX, 153, 675);
   context.fillStyle = '#17211e';
   context.font = `900 58px ${SHARE_CARD_FONT}`;
   context.fillText('AnatoDrill', titleX, 207);
@@ -108,7 +111,7 @@ export function createChallengeShareCard(correct: number, level: ChallengeLevel)
   context.textAlign = 'center';
   context.fillStyle = '#17211e';
   context.font = `800 56px ${SHARE_CARD_FONT}`;
-  context.fillText('解剖学用語10問Challenge', 540, 343);
+  context.fillText(en ? '10-Question Anatomy Challenge' : '解剖学用語10問Challenge', 540, 343, 850);
 
   context.fillStyle = '#0d6b5f';
   context.font = `900 178px ${SHARE_CARD_FONT}`;
@@ -120,7 +123,7 @@ export function createChallengeShareCard(correct: number, level: ChallengeLevel)
   }
   context.fillStyle = '#17211e';
   context.font = `800 37px ${SHARE_CARD_FONT}`;
-  context.fillText(correct === 10 ? '全問正解！' : `10問中${correct}問正解`, 540, 747);
+  context.fillText(en ? (correct === 10 ? 'Perfect score!' : `${correct} of 10 correct`) : correct === 10 ? '全問正解！' : `10問中${correct}問正解`, 540, 747);
 
   context.strokeStyle = '#dce5e1';
   context.lineWidth = 3;
@@ -131,11 +134,11 @@ export function createChallengeShareCard(correct: number, level: ChallengeLevel)
 
   context.fillStyle = '#17211e';
   context.font = `900 39px ${SHARE_CARD_FONT}`;
-  context.fillText('あなたと通る、アナトドリル', 540, 873);
+  context.fillText(en ? 'Try the challenge' : 'あなたと通る、アナトドリル', 540, 873);
 
   context.fillStyle = '#0d6b5f';
   context.font = `800 27px ${SHARE_CARD_FONT}`;
-  context.fillText(challengeUrl(level), 540, 927, 830);
+  context.fillText(challengeUrl(level, lang), 540, 927, 830);
   context.fillText(ANATODRILL_SHARE_HASHTAG, 540, 967);
 
   return dataUrlToFile(

@@ -1,6 +1,8 @@
+import { useChallengeLanguage, type Language } from '../lib/challengeLanguage';
 import type { ViewKey } from '../types/anatodrill';
 
 interface NavigationProps {
+  onLanguage?: (value: Language) => void;
   current: ViewKey;
   onNavigate: (view: ViewKey) => void;
   isDevMode?: boolean;
@@ -18,11 +20,17 @@ const items: Array<{ key: ViewKey; label: string }> = [
 
 const devItems: Array<{ key: ViewKey; label: string }> = [{ key: 'label_editor', label: 'ラベル作成' }];
 
-export function Navigation({ current, onNavigate, isDevMode = false }: NavigationProps) {
+const englishNames: Partial<Record<ViewKey, string>> = {
+  home: 'Home', drill: 'Drills', review: 'Review', test: 'Class test',
+  questions: 'Questions', plates: 'Plates', history: 'History',
+};
+
+export function Navigation({ onLanguage, current, onNavigate, isDevMode = false }: NavigationProps) {
+  const { language, en, t } = useChallengeLanguage();
   const visibleItems = isDevMode ? [...items, ...devItems] : items;
 
   return (
-    <header className="app-header">
+    <header className={onLanguage ? "app-header with-language" : "app-header"}>
       <div className="brand-block">
         <img className="brand-mark" src={`${import.meta.env.BASE_URL}anatodrill.svg`} alt="" />
         <div>
@@ -31,18 +39,27 @@ export function Navigation({ current, onNavigate, isDevMode = false }: Navigatio
         </div>
       </div>
 
-      <nav className="main-nav" aria-label="メインナビゲーション">
+      <nav className="main-nav" aria-label={t('メインナビゲーション', 'Main navigation')}>
         {visibleItems.map((item) => (
           <button
             className={item.key === current ? 'nav-button active' : 'nav-button'}
             key={item.key}
+            title={en && item.key !== 'home' ? 'Available in Japanese' : undefined}
             type="button"
             onClick={() => onNavigate(item.key)}
           >
-            {item.label}
+            {en ? englishNames[item.key] ?? item.label : item.label}
           </button>
         ))}
       </nav>
+      {onLanguage && (
+        <div className="language-switch" role="group" aria-label={t('画面の言語', 'Interface language')}>
+          {(['ja','en'] as const).map(code => (
+            <button key={code} type="button" lang={code} aria-pressed={language === code}
+              onClick={() => onLanguage(code)}>{code === 'ja' ? '日本語' : 'English'}</button>
+          ))}
+        </div>
+      )}
     </header>
   );
 }
