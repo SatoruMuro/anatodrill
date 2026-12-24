@@ -282,6 +282,7 @@ function addCorePractice(terms, questions) {
 function addCorePlateQuestions(terms, images, questions, plateRows) {
   const termsById = new Map(terms.map(term => [term.id, term]));
   const imagesById = new Map(images.map(image => [image.id, image]));
+  const regions = new Set(images.map(image => image.region));
   for (const row of plateRows) {
     const { imageId, label, termId, note, testSet, explanation } = row;
     const image = imagesById.get(imageId);
@@ -300,11 +301,14 @@ function addCorePlateQuestions(terms, images, questions, plateRows) {
     const x = parseNumber(row.x, 'x', key);
     const y = parseNumber(row.y, 'y', key);
     if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) throw new Error(`${key}: invalid position`);
+    // One plate can span several regions, e.g. the chest and abdomen in Sobotta 245.
+    const plateRegion = emptyToUndefined(row.plateRegion) ?? image.region;
+    if (!regions.has(plateRegion)) throw new Error(`${key}: unknown plate region ${plateRegion}`);
     image.labels.push({ label, termId, x, y, note });
     questions.push({
       id: generatedQuestionId(imageId, label, termId),
       type: 'image_number_mcq', testSet, prompt: row.prompt?.trim() || `図中の「${label}」で示す構造はどれか。`,
-      answerTermId: termId, choices, imageId, targetLabel: label, explanation, plateRegion: image.region,
+      answerTermId: termId, choices, imageId, targetLabel: label, explanation, plateRegion,
     });
   }
 }
