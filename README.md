@@ -22,6 +22,14 @@ Studying and saving progress work in the browser. No learner account is required
 
 The learner question bank contains only illustrated items. Challenge, practice, review, browsing and classroom tests use the same generated bank. The build still reads the original text-only CSV records and retains their vocabulary. Existing text progress and previous tests remain in History and in backup files. The home screen and active review queue use image progress.
 
+### 用語レベルの運用
+
+- 用語IDごとの分類を `content/csv/term_levels.csv` で管理します。2026年12月24日の監修表で承認された6,844語を「承認済」、OCR断片等の798件を「対象外」としました。第12回の新規15語は「仮分類」です。
+- 新しいIDには `termId,japanese,level,review` を1行追加します。level は 初級・中級・上級 のいずれか、review は 仮分類 または 承認済 です。仮分類も出題されます。既存の用語を別図に追加するときは同じIDを使います。語名を修正するときは分類表の日本語も合わせて更新します。
+- 対象外の辞書断片は level と review の両方を「対象外」とします。分類漏れ、重複、用語ID・日本語の不一致、対象外の語を正答または選択肢に使った場合は `npm run build:data` が失敗します。開発・本番ビルドでもCSVから再生成します。
+- 各問題は正答の用語レベルに属します。誤答選択肢には他のレベルの語が含まれる場合があります。10問Challenge は初回は初級で、どのレベルも最初から選べます。全レベルは3区分を合わせた母集団です。ドリルとテストは複数選択できます。習熟度と復習履歴は従来どおり用語・言語・出題形式単位です。
+- 新しい課題コードでは L0 が全レベル、L1・L2・L4 がそれぞれ初級・中級・上級を表し、複数選択時は数値を合計します。旧コード C（基本編）と F（発展編）は従来の条件・表題を維持します。
+
 ### Teacher tools
 
 1. Open [課題を作成](https://satorumuro.github.io/anatodrill/?teacher=1). Choose the level, regions, categories, answer language, question count and pass percentage. Check the candidate pool, then create a URL and QR code. Keep the distributed URL so you can compare submissions against it.
@@ -36,6 +44,8 @@ Only a completed 10-question Challenge offers social sharing. X and Threads open
 ### Weekly Challenge leaderboard
 
 The existing 10-question Challenge draws ten different terms at random on each run. The tenth answer records a completion once. Partial runs, the review of missed answers, regular drills and tests have no effect on the leaderboard. A correct answer is worth one point. Equal totals share a rank and the next rank skips tied entries. The week starts Monday at 00:00 in Japan.
+
+Weekly totals, participation and rankings are separate for each Challenge level. The current receiver uses one ledger. The client adds an explicit prefix (初級・, 中級・, 上級・ or 混合・) to a nickname of up to nine characters, uses a different opt-in credential per board, filters public entries and recalculates tied ranks. No receiver redeployment is needed. Unprefixed entries belong to the previous board. Users with earlier records can view them or withdraw through 旧基本編の成績・参加設定. Old enrollment never opts someone into a new board.
 
 The home page and result screen show local weekly totals even without participation. The public top three are read without an account or submission. Participants choose a nickname, review what will be published, and opt in. Joining from a result includes that run. Joining from Home starts with the next completion. Past private runs stay private. Participation continues across weeks until withdrawn. Use the same browser to withdraw before clearing site data. The separate weekly keys, including the random participant credential and pending submissions, are excluded from study backups.
 
@@ -91,6 +101,7 @@ The validator checks term references, three-language completeness for quiz terms
 Source content can be edited as UTF-8 CSV files under `content/csv/`:
 
 - `content/csv/terms.csv`
+- `content/csv/term_levels.csv`
 - `content/csv/questions.csv`
 - `content/csv/images.csv`
 - `content/csv/image_labels.csv`

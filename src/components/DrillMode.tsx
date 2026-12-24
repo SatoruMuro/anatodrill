@@ -13,7 +13,6 @@ import { CHOICE_LANGUAGE_OPTIONS, choiceLanguageModeLabel } from '../lib/choiceL
 import {
   buildChallengeQueue,
   buildDrillQueue,
-  type DrillScope,
   CATEGORY_OPTIONS,
   countDrillCandidates,
   DRILL_PRESET_OPTIONS,
@@ -24,7 +23,9 @@ import {
   type DrillRegion,
 } from '../lib/drill';
 import { ChallengeShare } from './ChallengeShare';
-import { finishChallenge, type Run } from '../lib/weekly';
+import { levelLabel, levelNames, type ChallengeLevel, type Difficulty } from '../lib/levels';
+import { LevelPicker } from './LevelPicker';
+import { weeklyStore, type Run } from '../lib/weekly';
 import { Weekly } from './Weekly';
 import { QuestionCard } from './QuestionCard';
 
@@ -35,6 +36,7 @@ interface DrillModeProps {
   data: LearningData;
   initialPreset?: DrillPreset;
   challengeMode?: boolean;
+  challengeLevel: ChallengeLevel;
   onRecordAnswer: (record: AnswerRecord) => void;
 }
 
@@ -52,9 +54,10 @@ export function DrillMode({
   data,
   initialPreset = 'today10',
   challengeMode = false,
+  challengeLevel,
   onRecordAnswer,
 }: DrillModeProps) {
-  const [scope, setScope] = useState<DrillScope>(!challengeMode && initialPreset === 'weak10' ? 'all' : 'core');
+  const [levels, setLevels] = useState<Difficulty[]>(challengeMode && challengeLevel !== 'all' ? [challengeLevel] : []);
   const [sessionId, setSessionId] = useState(1);
   const [index, setIndex] = useState(0);
   const [started, setStarted] = useState(challengeMode);
@@ -70,8 +73,8 @@ export function DrillMode({
   const [questionFormat, setQuestionFormat] = useState<DrillQuestionFormat>('all');
 
   const eligibleQuestions = useMemo(
-    () => filterDrillQuestions(questions, termsById, { scope, choiceLanguageMode, region, category, questionFormat }),
-    [category, choiceLanguageMode, questionFormat, questions, region, scope, termsById],
+    () => filterDrillQuestions(questions, termsById, { levels, choiceLanguageMode, region, category, questionFormat }),
+    [category, choiceLanguageMode, questionFormat, questions, region, levels, termsById],
   );
   const candidateCount = useMemo(
     () => countDrillCandidates(eligibleQuestions, preset, data, choiceLanguageMode),
@@ -132,7 +135,7 @@ export function DrillMode({
     }
     // The last answer completes the run even if the result page is never opened.
     if (challengeMode && !reviewingIncorrect && queue.length === 10 && index === 9 && !finished.current) {
-      finished.current = finishChallenge(correctCount + Number(record.correct));
+      finished.current = weeklyStore(challengeLevel).finishChallenge(correctCount + Number(record.correct));
     }
     onRecordAnswer(record);
   };
@@ -152,16 +155,7 @@ export function DrillMode({
         </section>
 
         <form className="setup-form" onSubmit={start}>
-          <div className="drill-scope" role="radiogroup" aria-label="出題範囲">
-            <label>
-              <input type="radio" name="scope" checked={scope === 'core'} onChange={() => setScope('core')} />
-              <span>基本編<small>基本用語に絞る</small></span>
-            </label>
-            <label>
-              <input type="radio" name="scope" checked={scope === 'all'} onChange={() => setScope('all')} />
-              <span>発展編<small>基本編を含む全問題</small></span>
-            </label>
-          </div>
+          <LevelPicker value={levels} onChange={setLevels} />
           <div className="drill-setup-grid">
             <label>
               問題数・出題方式
@@ -214,13 +208,13 @@ export function DrillMode({
       return (
         <main className="page-shell narrow">
           <section className="result-hero challenge-result">
-            <p className="eyebrow">10問Challenge complete</p>
+            <p className="eyebrow">10問Challenge complete　{levelNames[challengeLevel]}</p>
             <h2>解剖学用語10問Challenge</h2>
             <p className="challenge-score" aria-label={`${correctCount} / 10 正解`}>
               <strong>{correctCount}</strong><span>/ 10</span>
             </p>
             <p className="challenge-result-message">{challengeMessage(correctCount)}</p>
-            {finished.current && <Weekly current={finished.current} />}
+            {finished.current && <Weekly level={challengeLevel} current={finished.current} />}
             <div className="button-row challenge-actions">
               {incorrectQuestionIds.length ? (
                 <button type="button" className="primary-button" onClick={reviewIncorrect}>
@@ -232,7 +226,7 @@ export function DrillMode({
               </button>
             </div>
           </section>
-          {finished.current && <ChallengeShare correct={finished.current.correct} />}
+          {finished.current && <ChallengeShare level={challengeLevel} correct={finished.current.correct} />}
         </main>
       );
     }
@@ -257,7 +251,7 @@ export function DrillMode({
     return (
       <main className="page-shell">
         <section className="result-hero">
-          <p className="eyebrow">Drill complete</p>
+          <p className="eyebrow">Drill complete　{levelLabel(levels)}</p>
           <h2>{queue.length ? 'このセットのドリルが終わりました。' : '出題できる問題がありません。'}</h2>
           <p>{queue.length}問を解答しました。</p>
           <p>選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
@@ -275,7 +269,7 @@ export function DrillMode({
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">{scope === 'core' ? '基本編' : '発展編'}</p>
+          <p className="eyebrow">{levelLabel(levels)}{levels.length !== 1 && ' ／ この問題は' + levelNames[termsById.get(current.answerTermId)!.difficulty!]}</p>
           <h2>{challengeMode ? '解剖学用語10問Challenge' : selectedPreset?.label}</h2>
           <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
         </div>

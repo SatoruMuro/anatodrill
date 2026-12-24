@@ -69,6 +69,8 @@ test('distribute, sit, collect and export an illustrated classroom test', async 
   await page.setViewportSize({width:390,height:844});
   await tools(page);
   const btn = (name:string) => page.getByRole('button',{name,exact:true});
+  await btn('初級').click();
+  await btn('中級').click();
   await btn('上肢').click();
   await btn('筋').click();
   await page.getByLabel('選択肢の言語').selectOption('english');
@@ -77,7 +79,7 @@ test('distribute, sit, collect and export an illustrated classroom test', async 
   await btn('配布用URLとQRコードを作成').click();
   const url = await page.getByLabel('配布用URL').inputValue();
   const code = new URL(url).searchParams.get('test')!;
-  expect(parseAssignment(code)).toMatchObject({count:10, pass:90, mode:'english', categories:['muscle'],regions:['upper_limb']});
+  expect(parseAssignment(code)).toMatchObject({levels:['beginner','intermediate'],count:10, pass:90, mode:'english', categories:['muscle'],regions:['upper_limb']});
   const qr = page.getByRole('img',{name:'課題URLのQRコード'});
   await expect(qr).toBeVisible();
   if (process.env.TEACHER_QA) {
@@ -91,6 +93,8 @@ test('distribute, sit, collect and export an illustrated classroom test', async 
     }
   }
   await page.goto(url);
+  await expect(page.locator('.level-picker')).toHaveCount(0);
+  await expect(page.locator('main')).toContainText('初級・中級');
   await expect(page.getByText('9問正解で合格',{exact:false})).toBeVisible();
   await expect(page.locator('main select')).toHaveCount(0);
   await page.getByLabel('氏名').fill('テスト 花子');

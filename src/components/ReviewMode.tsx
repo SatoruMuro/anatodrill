@@ -1,3 +1,4 @@
+import { levelNames } from '../lib/levels';
 import { useMemo, useState, type FormEvent } from 'react';
 import type {
   AnatomyImage,
@@ -98,13 +99,14 @@ export function ReviewMode({ questions, terms, termsById, imagesById, data, onRe
   }
 
   const current = queue[index];
+  const difficulty = termsById.get(current.answerTermId)?.difficulty;
   const progress = data.progress[progressKey(current.answerTermId, choiceLanguageMode, questionModality(current))];
 
   return (
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">Today&apos;s review</p>
+          <p className="eyebrow">Today&apos;s review　{difficulty && levelNames[difficulty]}</p>
           <h2>今日の復習</h2>
           <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
           {progress?.wrongCount ? <p className="muted">この用語の誤答数: {progress.wrongCount}</p> : null}

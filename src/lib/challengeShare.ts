@@ -1,5 +1,7 @@
+import { levelNames, type ChallengeLevel } from './levels';
+
 const ANATODRILL_HOME_URL = 'https://satorumuro.github.io/anatodrill/';
-export const ANATODRILL_CHALLENGE_URL = `${ANATODRILL_HOME_URL}?challenge=10`;
+const challengeUrl = (level: ChallengeLevel) => `${ANATODRILL_HOME_URL}?challenge=10&level=${level}`;
 export const ANATODRILL_SHARE_HASHTAG = '#AnatoDrill';
 
 const SHARE_CARD_SIZE = 1080;
@@ -8,27 +10,27 @@ const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto San
 const brandMark = new Image();
 brandMark.src = `${import.meta.env.BASE_URL}anatodrill.svg`;
 
-export function buildChallengeResultShareText(correct: number): string {
+export function buildChallengeResultShareText(correct: number, level: ChallengeLevel): string {
   return [
-    `解剖学用語10問Challenge、${correct}/10でした。`,
+    `解剖学用語10問Challenge（${levelNames[level]}）、${correct}/10でした。`,
     '',
-    ANATODRILL_CHALLENGE_URL,
+    challengeUrl(level),
     ANATODRILL_SHARE_HASHTAG,
   ].join('\n');
 }
 
-export function buildChallengeXShareUrl(correct: number): string {
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeResultShareText(correct))}`;
+export function buildChallengeXShareUrl(correct: number, level: ChallengeLevel): string {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeResultShareText(correct, level))}`;
 }
 
-export function buildThreadsShareUrl(correct: number): string {
+export function buildThreadsShareUrl(correct: number, level: ChallengeLevel): string {
   return `https://www.threads.com/intent/post?text=${encodeURIComponent(
-    buildChallengeResultShareText(correct),
+    buildChallengeResultShareText(correct, level),
   )}`;
 }
 
-export function buildFacebookShareUrl(): string {
-  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(ANATODRILL_CHALLENGE_URL)}`;
+export function buildFacebookShareUrl(level: ChallengeLevel): string {
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(challengeUrl(level))}`;
 }
 
 function roundedRect(
@@ -65,7 +67,7 @@ function dataUrlToFile(dataUrl: string, fileName: string): File {
   return new File([bytes], fileName, { type: 'image/png' });
 }
 
-export function createChallengeShareCard(correct: number): File {
+export function createChallengeShareCard(correct: number, level: ChallengeLevel): File {
   const canvas = document.createElement('canvas');
   canvas.width = SHARE_CARD_SIZE;
   canvas.height = SHARE_CARD_SIZE;
@@ -98,7 +100,7 @@ export function createChallengeShareCard(correct: number): File {
   context.textAlign = 'left';
   context.fillStyle = '#0d6b5f';
   context.font = `800 28px ${SHARE_CARD_FONT}`;
-  context.fillText('ANATOMY TERMINOLOGY', titleX, 153);
+  context.fillText('ANATOMY TERMINOLOGY  /  ' + levelNames[level], titleX, 153);
   context.fillStyle = '#17211e';
   context.font = `900 58px ${SHARE_CARD_FONT}`;
   context.fillText('AnatoDrill', titleX, 207);
@@ -133,7 +135,7 @@ export function createChallengeShareCard(correct: number): File {
 
   context.fillStyle = '#0d6b5f';
   context.font = `800 27px ${SHARE_CARD_FONT}`;
-  context.fillText(ANATODRILL_CHALLENGE_URL, 540, 927, 830);
+  context.fillText(challengeUrl(level), 540, 927, 830);
   context.fillText(ANATODRILL_SHARE_HASHTAG, 540, 967);
 
   return dataUrlToFile(

@@ -8,6 +8,7 @@ import type {
 } from '../types/anatodrill';
 import { questionSupportsChoiceLanguage } from './choiceLanguage';
 import { progressKey } from './progress';
+import { includesLevel, type Difficulty } from './levels';
 import { shuffle } from './random';
 import { questionModality } from './modality';
 
@@ -91,7 +92,7 @@ function matchesQuestionFormat(question: Question, format: DrillQuestionFormat):
 export type DrillScope = 'core' | 'all';
 
 export interface DrillFilters {
-  scope?: DrillScope;
+  levels?: Difficulty[];
   choiceLanguageMode: SelectableChoiceLanguageMode;
   region: DrillRegion;
   category: DrillCategory;
@@ -114,7 +115,7 @@ export function filterDrillQuestions(
     const term = termsById.get(question.answerTermId);
     return Boolean(
       term &&
-        (filters.scope !== 'core' || term.core) &&
+        includesLevel(filters.levels ?? [], term.difficulty) &&
         questionSupportsChoiceLanguage(question, filters.choiceLanguageMode, termsById) &&
         matchesRegion(term, filters.region, question.plateRegion) &&
         (filters.category === 'all' || categoryGroup(term) === filters.category) &&

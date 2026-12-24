@@ -18,6 +18,8 @@ export type DrillQuestionFormat = 'all' | 'image' | 'numbered_plate' | 'hotspot'
 export type ImageSourceType = 'placeholder' | 'gray_anatomy' | 'openstax' | 'wikimedia_commons' | 'other';
 
 export interface Term {
+  /** Approved vocabulary level. Independent of the student's progress.level. */
+  difficulty?: import('../lib/levels').Difficulty;
   core?: boolean;
   id: string;
   japanese: string;

@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 const url='https://script.google.com/macros/s/**/exec?board=weekly';
 const week=()=>{const d=new Date(Date.now()+32400000);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);};
-const top=[{name:'こつこつ',correct:89,runs:12,rank:1},{name:'心臓',correct:81,runs:10,rank:2},{name:'らせん',correct:81,runs:13,rank:2}];
+const top=[{name:'初級・こつこつ',correct:89,runs:12,rank:1},{name:'初級・心臓',correct:81,runs:10,rank:2},{name:'初級・らせん',correct:81,runs:13,rank:2}];
 async function mock(page:Page,drop=false){
   const posts:any[]=[];
   const seen=new Set<string>();
@@ -140,7 +140,7 @@ test('normal drill, partial run and corrections never post a score',async({page}
 test('a new week in Japan discards stale local runs and does not submit private runs',async({page})=>{
   const posts=await mock(page);
   await page.addInitScript(w=>{
-    const saved = {week:w,id:'1'.repeat(32),correct:9};
+    const saved = {level:'beginner',week:w,id:'1'.repeat(32),correct:9};
     localStorage.setItem('anatodrill.weekly.v1.run.'+saved.id, JSON.stringify(saved));
     const old = {week:'2000-01-03',id:'2'.repeat(32),correct:10,participant:'stale'};
     localStorage.setItem('anatodrill.weekly.v1.run.'+old.id,JSON.stringify(old));
@@ -156,7 +156,7 @@ test('a new week in Japan discards stale local runs and does not submit private 
 test('a nickname collision does not merge two people',async({page})=>{
   await page.route(url, async route=>{
     const body=route.request().postData();
-    const collision=body && JSON.parse(body).name==='こつこつ';
+    const collision=body && JSON.parse(body).name==='初級・こつこつ';
     await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:collision?{error:'name'}:{ok:true,week:week(),mine:null,entries:top}});
   });
   await page.goto('./');
@@ -197,4 +197,37 @@ test('withdrawal stops further score uploads even while removal is offline',asyn
   await finish(page);
   expect(posts.includes('score')).toBe(false);
   await expect(page.locator('.week-stats')).toContainText('1回');
+});
+
+test('separate standings, opt-ins and totals, including existing records',async({page})=>{
+  const posted:any[]=[];
+  await page.route(url,async route=>{
+    const data = route.request().postData();
+    if(data) posted.push(JSON.parse(data));
+    const entries = [
+      {name:'元の参加者',correct:100,runs:13,rank:1},
+      {name:'上級・海馬',correct:92,runs:11,rank:2}, ...top,
+      {name:'混合・海馬',correct:61,runs:8,rank:6},
+    ];
+    await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{ok:true,week:week(),entries,mine:null}});
+  });
+  await page.addInitScript(week=>{
+    const old = {week,id:'1'.repeat(32),correct:8};
+    localStorage.setItem('anatodrill.weekly.v1.run.'+old.id, JSON.stringify(old));
+  },week());
+  await page.goto('./');
+  await expect(page.locator('.podium .place')).toHaveText(['1位','2位','2位']);
+  await join(page);
+  expect(posted[0].name).toBe('初級・海馬');
+  await page.getByRole('button',{name:'上級',exact:true}).click();
+  await expect(page.locator('.podium li')).toHaveCount(1);
+  await expect(page.locator('.podium li')).toContainText('92');
+  await expect(page.locator('.week-stats')).toContainText('0回');
+  await expect(page.getByRole('button',{name:'ランキングに参加する'})).toBeVisible();
+  await page.getByRole('button',{name:'全レベル',exact:true}).click();
+  await expect(page.locator('.podium li')).toContainText('61');
+  await page.getByRole('button',{name:'旧基本編の成績・参加設定'}).click();
+  await expect(page.locator('.podium li')).toContainText('元の参加者');
+  await expect(page.locator('.week-stats')).toContainText('8問');
+  expect(posted.length).toBe(1);
 });

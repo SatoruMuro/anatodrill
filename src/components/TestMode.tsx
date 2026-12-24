@@ -1,3 +1,4 @@
+import { LevelPicker } from './LevelPicker';
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import type {
   AnatomyImage,
@@ -9,6 +10,7 @@ import type {
   TestAttempt,
   TestParticipant,
 } from '../types/anatodrill';
+import { includesLevel, levelLabel, type Difficulty } from '../lib/levels';
 import { assignmentPool, assignmentTitle, parseAssignment, requiredCorrect } from '../lib/assignment';
 import { APP_VERSION } from '../lib/constants';
 import {
@@ -51,7 +53,8 @@ function makeCertificateId(): string {
 export function TestMode({ code, questions, termsById, imagesById, onRecordAnswer, onSaveAttempt }: TestModeProps) {
   const config = useMemo(() => code ? parseAssignment(code) : null, [code]);
   const pass = config?.pass ?? PASSING_SCORE;
-  const title = config ? assignmentTitle(config) : ALL_RANGE_TEST_TITLE;
+  const [levels, setLevels] = useState<Difficulty[]>([]);
+  const title = config ? assignmentTitle(config) : levels.length ? levelLabel(levels) + 'テスト' : ALL_RANGE_TEST_TITLE;
   const [phase, setPhase] = useState<Phase>('setup');
   const [participant, setParticipant] = useState<TestParticipant>({ name: '', studentId: '' });
   const [hasNoStudentId, setHasNoStudentId] = useState(false);
@@ -64,8 +67,10 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
   const [result, setResult] = useState<TestAttempt | null>(null);
   const [isGeneratingCertificate, setIsGeneratingCertificate] = useState(false);
   const languageEligibleQuestions = useMemo(
-    () => config ? assignmentPool(questions, termsById, config) : questions.filter((question) => questionSupportsChoiceLanguage(question, choiceLanguageMode, termsById)),
-    [choiceLanguageMode, questions, termsById, config],
+    () => config ? assignmentPool(questions, termsById, config) : questions.filter((question) =>
+      includesLevel(levels, termsById.get(question.answerTermId)?.difficulty) &&
+      questionSupportsChoiceLanguage(question, choiceLanguageMode, termsById)),
+    [choiceLanguageMode, questions, termsById, config, levels],
   );
   const availableQuestionCount = languageEligibleQuestions.length;
   const effectiveQuestionCount = config?.count ?? Math.min(DEFAULT_QUESTION_COUNT, availableQuestionCount);
@@ -128,7 +133,7 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
       name: participant.name.trim(),
       studentId: hasNoStudentId ? '' : participant.studentId.trim(),
       answers,
-      testSetId: code ?? ALL_RANGE_TEST_ID,
+      testSetId: code ?? (levels.length ? 'levels-' + levels.join('-') : ALL_RANGE_TEST_ID),
       testSetTitleJa: title,
       testSetVersion: ALL_RANGE_TEST_VERSION,
       choiceLanguageMode,
@@ -215,6 +220,7 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
               <span>学籍番号なし</span>
             </label>
           </div>
+          {!config && <LevelPicker value={levels} onChange={setLevels} />}
           {config ? (
             <p className="status-line">教員指定の課題　{code}</p>
           ) : (
@@ -236,11 +242,11 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
 
           <section className="test-set-detail" aria-label="テスト内容">
             <h3>{title}</h3>
-            <p>{config ? '指定範囲の図からランダムに出題します。' : '全分野の図からランダムに出題します。'}合格すると、氏名・学籍番号と全問の解答記録を含む提出用の合格証PDFを保存できます。</p>
+            <p>指定範囲の図からランダムに出題します。合格すると、氏名・学籍番号と全問の解答記録を含む提出用の合格証PDFを保存できます。</p>
             <dl className="compact-list">
               <div>
                 <dt>出題範囲</dt>
-                <dd>{config ? '教員指定' : '全範囲'}</dd>
+                <dd>{config ? '教員指定' : levels.length ? levelLabel(levels) : '全範囲'}</dd>
               </div>
               <div>
                 <dt>出題候補</dt>

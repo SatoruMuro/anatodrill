@@ -1,11 +1,13 @@
 {
   "name": "anatodrill",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run build:data",
     "dev": "vite",
     "build:data": "node scripts/build-data-from-csv.mjs",
+    "prebuild": "npm run build:data",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "validate:data": "node scripts/validate-data.mjs",

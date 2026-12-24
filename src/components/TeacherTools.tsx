@@ -1,3 +1,4 @@
+import { LevelPicker } from './LevelPicker';
 import { useMemo, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import type { Question, Term } from '../types/anatodrill';
@@ -87,7 +88,7 @@ export default function TeacherTools({questions, terms, collect}: Props) {
     setCode('');
     setConfig(prev => ({...prev, ...patch}));
   };
-  const {count, pass, mode, scope} = config;
+  const {count, pass, mode} = config;
   const issue = !pool.length ? 'この条件に合う図の問題がありません。範囲を広げてください。'
     : !Number.isInteger(count) || count < 1 || count > pool.length ? '問題数を1〜' + pool.length + '問の整数にしてください。'
     : !Number.isInteger(pass) || pass < 1 || pass > 100 ? '合格基準を1〜100%の整数にしてください。' : '';
@@ -110,12 +111,7 @@ export default function TeacherTools({questions, terms, collect}: Props) {
       <div className="teacher-layout">
         <section className="teacher-card">
           <h3>出題条件</h3>
-          <div className="teacher-levels">
-            {(['core', 'all'] as const).map(level => <button type="button" key={level} aria-pressed={scope === level}
-              onClick={() => update({scope: level})}>
-              {level === 'core' ? '基本編' : '発展編'}<small>{level === 'core' ? '基本用語の図版' : '基本編を含む全図版'}</small>
-            </button>)}
-          </div>
+          <LevelPicker value={config.levels ?? []} onChange={levels => update({levels})} />
           <ChoiceGroup title="解剖学的部位" items={regionChoices} values={config.regions} onChange={regions => update({regions})} />
           <ChoiceGroup title="構造カテゴリ" items={categoryChoices} values={config.categories} onChange={categories => update({categories})} />
           <label>選択肢の言語

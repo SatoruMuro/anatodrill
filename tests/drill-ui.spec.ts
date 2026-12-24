@@ -56,7 +56,7 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
   const score = await page.locator('.challenge-score strong').innerText();
   const preview = page.locator('.share-text-preview pre');
   const text = await preview.innerText();
-  expect(text).toBe(`解剖学用語10問Challenge、${score}/10でした。\n\nhttps://satorumuro.github.io/anatodrill/?challenge=10\n#AnatoDrill`);
+  expect(text).toBe(`解剖学用語10問Challenge（初級）、${score}/10でした。\n\nhttps://satorumuro.github.io/anatodrill/?challenge=10&level=beginner\n#AnatoDrill`);
   await expect(page.locator('.sns-share-button')).toHaveCount(4);
   await expect(page.locator('.challenge-share-panel input')).toHaveCount(0);
   for (const width of [320, 390, 820, 1280]) {
@@ -139,17 +139,21 @@ test('new answers are stored in the question modality', async ({ page }) => {
   expect(modalities).not.toContain('text');
 });
 
-test('basic scope is the default and advanced includes the entire drill bank', async ({ page }) => {
+test('multi-level drill filters combine disjoint sets and reset', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('./');
   await page.getByRole('button', { name: 'ドリル' }).click();
   const count = async () => Number((await page.getByText(/フィルタ対象/).innerText()).match(/\d+/)?.[0]);
-  const core = page.getByRole('radio', { name: /^基本編/ });
-  await expect(core).toBeChecked();
-  const basicCount = await count();
-  expect(basicCount).toBeGreaterThan(10);
-  await page.getByRole('radio', { name: /^発展編/ }).check();
-  expect(await count()).toBeGreaterThan(basicCount);
-  await core.check();
-  expect(await count()).toBe(basicCount);
+  const select = (name: string) => page.getByRole('button', {name, exact: true}).click();
+  const all = await count();
+  await select('初級');
+  const basic = await count();
+  await select('中級');
+  const both = await count();
+  await select('初級');
+  expect(await count()).toBe(both - basic);
+  expect(basic).toBeGreaterThan(10);
+  expect(both).toBeLessThan(all);
+  await select('全レベル');
+  expect(await count()).toBe(all);
 });

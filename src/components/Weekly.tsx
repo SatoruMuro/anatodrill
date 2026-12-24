@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { join, leave, pending, rankingUrl, refresh, useWeekly, validName, weekLabel, type Entry, type Run } from '../lib/weekly';
+import { levelNames, type ChallengeLevel } from '../lib/levels';
+import { boardPrefix, hasPreviousBoard, pending, rankingUrl, weeklyStore, validName, weekLabel, type Entry, type Run } from '../lib/weekly';
 import './weekly.css';
 
 const percent = (correct: number, runs: number) =>
@@ -14,8 +15,21 @@ function Podium({entries, mine}: {entries: Entry[]; mine?: Entry | null}) {
   </ol>;
 }
 
-export function Weekly({current}: {current?: Run}) {
+export function Weekly({level, current}: {level: ChallengeLevel; current?: Run}) {
+  const [previous, setPrevious] = useState(false);
+  const showPrevious = !current && (previous || hasPreviousBoard());
+  return <section className={'weekly' + (current ? ' weekly-result' : '')} aria-label="週間成績">
+    <Board key={previous ? 'legacy' : level} level={previous ? 'legacy' : level} current={current} />
+    {showPrevious && <button type="button" className="rank-link" onClick={() => setPrevious(!previous)}>
+      {previous ? levelNames[level] + 'の成績に戻る' : '旧基本編の成績・参加設定'}
+    </button>}
+  </section>;
+}
+
+function Board({level, current}: {level: ChallengeLevel | 'legacy'; current?: Run}) {
+  const {useWeekly, join, leave, refresh} = weeklyStore(level);
   const state = useWeekly();
+  const label = level === 'legacy' ? '旧基本編' : levelNames[level];
   const {board, week, runs, busy, member, error, storage} = state;
   const mine = board?.mine;
   const correct = runs.reduce((sum, r) => sum + r.correct, 0);
@@ -49,13 +63,13 @@ export function Weekly({current}: {current?: Run}) {
       member?.phase === 'joining' ? '参加手続き中…' :
       waiting ? '成績を送信中…' : null}
   </div>;
-  const joinButton = <button type="button" className="rank-link" disabled={!storage} onClick={showJoin}>
+  const joinButton = level !== 'legacy' && <button type="button" className="rank-link" disabled={!storage} onClick={showJoin}>
     {member?.phase === 'name' ? '名前を変更する' : 'ランキングに参加する'}
   </button>;
   const empty = !board ? (busy ? 'ランキングを読み込み中…' : '') :
     !board.entries.length ? '今週の完走者はまだいません。' : null;
-  return <section className={'weekly' + (current ? ' weekly-result' : '')} aria-label="週間成績">
-    <div className="week-heading"><h3>今週のチャレンジ</h3><span>{weekLabel(week)}</span></div>
+  return <>
+    <div className="week-heading"><h3>今週の成績 <span className="level-tag">{label}</span></h3><span>{weekLabel(week)}</span></div>
     <div className="week-stats">
       <div><span>累計正解数</span><strong>{correct.toLocaleString('ja-JP')}<small>問</small></strong></div>
       <div><span>完走回数</span><strong>{runs.length}<small>回</small></strong></div>
@@ -74,7 +88,7 @@ export function Weekly({current}: {current?: Run}) {
       {!current && board && <Podium entries={board.entries.filter(e=>e.rank <= 3).slice(0,3)} mine={mine}/>}
       {!current && empty && <p className="rank-note">{empty}</p>}
       {feedback}
-      {!active ? <div className="rank-invite"><small>参加は任意です</small>{joinButton}</div> :
+      {!active ? <div className="rank-invite"><small>{level === 'legacy' ? '旧基本編の新規受付は終了しました' : '参加はレベルごとに任意です'}</small>{joinButton}</div> :
         <div className="rank-invite"><small>参加中の完走分のみ公開</small>
           <button className="rank-link" type="button" onClick={showBoard}>参加設定</button></div>}
       <dialog ref={dialog} className="rank-dialog" aria-labelledby="rank-title">
@@ -87,23 +101,23 @@ export function Weekly({current}: {current?: Run}) {
             setMode('board');
           }
         }}>
-          <p>{currentRun && !currentRun.participant ? '今回の' + currentRun.correct + '問正解から' : '次の完走から'}、このブラウザでの10問Challengeの成績を毎週自動で集計します。解き直しや通常のドリルは対象外です。</p>
+          <p>{currentRun && !currentRun.participant ? '今回の' + currentRun.correct + '問正解から' : '次の完走から'}、このブラウザの「{label}」の10問Challengeの成績を毎週自動で集計します。解き直しや通常のドリルは対象外です。</p>
           <label className="rank-name">ニックネーム
-            <input type="text" value={name} autoComplete="off" maxLength={12}
+            <input type="text" value={name} autoComplete="off" maxLength={9}
               placeholder="例　こつこつ" onChange={e=>setName(e.target.value)} />
           </label>
-          <p className="rank-note">日本語・英数字で1〜12文字。実名や学籍番号は使わないでください。</p>
+          <p className="rank-note">日本語・英数字で1〜9文字。集計用に「{boardPrefix[level]}」を付けて送信し、一覧では名前のみを表示します。実名や学籍番号は使わないでください。</p>
           <p>ニックネーム、週間正解数、完走回数、正答率、順位が一般公開されます。完走ごとの正解数と識別用のランダムなIDをランキング専用のGoogle Apps Scriptに送ります。氏名欄や個別の解答は送りません。</p>
           <p className="rank-note">月曜0時（日本時間）に集計を更新します。参加は次週も続きます。参加設定で今週の公開記録を削除できます。ブラウザのデータを消す前に参加を解除してください。</p>
           <label className="rank-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>上記の送信と公開に同意します</label>
           <button type="submit" className="primary-button" disabled={!validName.test(name) || !consent}>同意して参加する</button>
         </form> : mode==='leave' ? <>
-          <p>今後の成績の送信を停止し、今週の「{member?.name}」の表示名と成績をランキングから削除します。端末内の学習記録は残ります。</p>
+          <p>「{label}」の成績の送信を停止し、今週の「{member?.name}」の表示名と成績をランキングから削除します。端末内の学習記録は残ります。</p>
           <button className="secondary-button danger" type="button" onClick={()=>{leave();setMode('board');}}>参加をやめて記録を削除</button>
           <button type="button" className="rank-link" onClick={()=>setMode('board')}>キャンセル</button>
         </> : <>
           <p className="rank-note">{weekLabel(week)}　毎週月曜 0時リセット（日本時間）</p>
-          <p>10問Challengeを完走するたびに正解数を加算します。同じ正解数なら同順位です。</p>
+          <p>「{label}」の10問Challengeの累計正解数で順位を決めます。同じ正解数なら同順位です。</p>
           {active && !leaving && <p className="my-rank">{member.name}　{mine ? mine.rank+'位 ・ '+mine.correct+'問正解' : '参加中'}</p>}
           {feedback}
           <div className="rank-invite">
@@ -121,5 +135,5 @@ export function Weekly({current}: {current?: Run}) {
         </>}
       </dialog>
     </>}
-  </section>;
+  </>;
 }

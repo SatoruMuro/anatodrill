@@ -849,41 +849,6 @@ button.plate-marker {
   color: #17211e;
 }
 
-.drill-scope {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.drill-scope label {
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  padding: 12px clamp(6px, 2vw, 16px);
-  border: 1px solid #c7d6cf;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.drill-scope input {
-  width: 16px;
-  min-height: 16px;
-  margin: 0;
-  accent-color: #07695b;
-}
-
-.drill-scope label:has(:checked) {
-  border-color: #07695b;
-  background: #e5f4ef;
-  color: #07594e;
-}
-
-.drill-scope small {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
 .setup-form input:disabled {
   background: #eef2f0;
   color: #7a8984;
@@ -1296,7 +1261,7 @@ button.plate-marker {
 }
 
 .question-browser-filters {
-  grid-template-columns: minmax(170px, 0.9fr) minmax(160px, 0.8fr) minmax(210px, 1fr) minmax(260px, 1.4fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
   padding: 18px;
   border: 1px solid #dce5e1;
   border-radius: 8px;

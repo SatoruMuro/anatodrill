@@ -643,6 +643,33 @@ function buildTestSets() {
     .sort(sortByOrderThenId);
 }
 
+// Attach the approved level after core_practice has filled in or created terms.
+// A new term requires an explicit choice, even if it does not have a question yet.
+function applyTermLevels(terms, illustrated) {
+  const levels = new Map([['初級', 'beginner'], ['中級', 'intermediate'], ['上級', 'advanced']]);
+  const byId = new Map(terms.map(term => [term.id, term]));
+  const seen = new Set();
+  for (const { termId, japanese, level, review } of readCsv('term_levels.csv')) {
+    const term = byId.get(termId);
+    if (!term || seen.has(termId) || term.japanese !== japanese) {
+      throw new Error('term_levels.csv: unknown, duplicate or renamed term ' + termId + ' (' + japanese + ')');
+    }
+    seen.add(termId);
+    if (level === '対象外' && review === '対象外') continue;
+    if (!['承認済', '仮分類'].includes(review)) throw new Error('term_levels.csv: invalid review for ' + termId);
+    if (!levels.has(level)) throw new Error('term_levels.csv: invalid level for ' + termId);
+    term.difficulty = levels.get(level);
+  }
+  for (const term of terms) {
+    if (!seen.has(term.id)) throw new Error('term_levels.csv: add a level for ' + term.id + ' (' + term.japanese + ')');
+  }
+  for (const q of illustrated) {
+    for (const id of [q.answerTermId, ...(q.choices ?? [])]) {
+      if (!byId.get(id)?.difficulty) throw new Error('term_levels.csv: ' + q.id + ' uses an unclassified term ' + id);
+    }
+  }
+}
+
 function writeJson(fileName, value) {
   mkdirSync(dataRoot, { recursive: true });
   writeFileSync(join(dataRoot, fileName), `${JSON.stringify(value, null, 2)}\n`, 'utf8');
@@ -658,10 +685,11 @@ try {
   addCorePlateQuestions(terms, images, questions, plateRows);
   const testSets = buildTestSets();
 
-  writeJson('terms.json', terms);
   // Preserve the source bank and vocabulary needed by older progress and backups.
   // Every learner-facing mode consumes this single illustrated question bank.
   const illustrated = questions.filter(q => q.type !== 'text_mcq');
+  applyTermLevels(terms, illustrated);
+  writeJson('terms.json', terms);
   writeJson('questions.json', illustrated);
   writeJson('images.json', images);
   writeJson('testSets.json', testSets);

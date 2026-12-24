@@ -9,14 +9,12 @@
 .teacher-layout{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(324px,1fr);gap:22px;align-items:start}
 .teacher-card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;border:1px solid var(--edge);background:#fff;border-radius:17px;padding:clamp(18px,2.4vw,30px);box-shadow:0 8px 30px #10322906}
 .teacher h3{font-size:1.23rem;letter-spacing:.02em}
-.teacher-levels,.teacher-numbers,.teacher-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.teacher-levels button,.teacher-pills button{background:white;border:1px solid #c9d9d2;border-radius:10px;color:#36574f;min-height:41px;padding:7px 14px;font-weight:650}
+.teacher-numbers,.teacher-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.teacher-pills button{background:white;border:1px solid #c9d9d2;border-radius:10px;color:#36574f;min-height:41px;padding:7px 14px;font-weight:650}
 .teacher-pills button{border-radius:24px;font-size:.92rem}
 .teacher button[aria-pressed]:hover{border-color:#439e8a}
-.teacher-levels button[aria-pressed=true],.teacher-pills button[aria-pressed=true]{background:#e4f4ee;color:#075d51;border-color:#0d7967;box-shadow:inset 0 0 0 .5px #0d7967}
-.teacher-levels button{font-size:1.03rem;text-align:left;padding:14px}
-.teacher-levels small,.teacher-group small,.teacher-drop small,.teacher-card p,.teacher-share small{font-weight:450;font-size:.9rem;color:var(--muted);line-height:1.65}
-.teacher-levels small{display:block;margin-top:5px;font-size:.82rem}
+.teacher-pills button[aria-pressed=true]{background:#e4f4ee;color:#075d51;border-color:#0d7967;box-shadow:inset 0 0 0 .5px #0d7967}
+.teacher-group small,.teacher-drop small,.teacher-card p,.teacher-share small{font-weight:450;font-size:.9rem;color:var(--muted);line-height:1.65}
 .teacher-group{border:none;min-width:0;margin:0;padding:0}
 .teacher-group legend,.teacher-card label{font-size:.96rem;font-weight:720;padding:0}
 .teacher-group small{font-size:.79rem;margin-left:6px}
@@ -53,6 +51,5 @@
   .teacher :is(.teacher-tabs,.teacher-actions button){width:100%}
   .teacher-tabs button{flex:1;padding:9px 3px}
   .teacher-pills button{padding-inline:11px}
-  .teacher-levels button{padding:10px}
   .teacher-group legend,.teacher-card label{font-size:.89rem}
 }

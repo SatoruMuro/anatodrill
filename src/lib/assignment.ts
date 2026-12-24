@@ -1,4 +1,5 @@
 import type { Question, SelectableChoiceLanguageMode, Term } from '../types/anatodrill';
+import { difficulties, includesLevel, levelLabel, type Difficulty } from './levels';
 import { questionSupportsChoiceLanguage } from './choiceLanguage';
 import { CATEGORY_OPTIONS, REGION_OPTIONS, categoryGroup, matchesRegion, type DrillScope } from './drill';
 
@@ -14,6 +15,7 @@ export const categoryChoices = [
 
 export interface Assignment {
   scope: DrillScope;
+  levels?: Difficulty[]; // absent only on pre-level C/F links
   regions: string[];
   categories: string[];
   mode: SelectableChoiceLanguageMode;
@@ -22,7 +24,7 @@ export interface Assignment {
 }
 
 export const defaultSettings: Assignment = {
-  scope: 'all', regions: [], categories: [], mode: 'trilingual', count: 30, pass: 80,
+  scope: 'all', levels: [], regions: [], categories: [], mode: 'trilingual', count: 30, pass: 80,
 };
 
 export function assignmentPool(questions: Question[], terms: Map<string, Term>, config: Assignment) {
@@ -30,6 +32,7 @@ export function assignmentPool(questions: Question[], terms: Map<string, Term>, 
   return questions.filter(q => {
     const term = terms.get(q.answerTermId);
     if (!term || (scope === 'core' && !term.core) || !q.imageId) return false;
+    if (!includesLevel(config.levels ?? [], term.difficulty)) return false;
     if (areas.length && !regions.some(r => areas.includes(r) && matchesRegion(term, r, q.plateRegion))) return false;
     if (groups.length && !groups.includes(categoryGroup(term)) && !groups.includes(term.category)) return false;
     return questionSupportsChoiceLanguage(q, mode, terms);
@@ -43,7 +46,8 @@ function label(list: {value: string; label: string}[], selected: string[], fallb
 export function assignmentTitle(config: Assignment) {
   const area = label(regionChoices, config.regions, '全部位');
   const group = label(categoryChoices, config.categories, '全カテゴリ');
-  return [config.scope === 'core' ? '基本編' : '発展編', area, group].join(' ／ ');
+  const level = config.levels ? levelLabel(config.levels) : config.scope === 'core' ? '基本編' : '発展編';
+  return [level, area, group].join(' ／ ');
 }
 
 function mask(options: readonly string[], selected: string[]) {
@@ -51,16 +55,18 @@ function mask(options: readonly string[], selected: string[]) {
 }
 
 export function assignmentCode(config: Assignment, id: string) {
-  return ['A1', id, config.scope === 'core' ? 'C' : 'F', mask(regions, config.regions),
+  const scope = config.levels ? 'L' + mask(difficulties, config.levels) : config.scope === 'core' ? 'C' : 'F';
+  return ['A1', id, scope, mask(regions, config.regions),
     mask(categories, config.categories), languages.indexOf(config.mode), config.count, config.pass].join('-').toUpperCase();
 }
 
 export function parseAssignment(code: string): Assignment | null {
-  const match = /^A1-([A-F0-9]{8})-([CF])-([A-Z0-9]{1,2})-([A-Z0-9]{1,2})-([0-3])-([1-9]\d{0,5})-([1-9]\d?|100)$/.exec(code);
+  const match = /^A1-([A-F0-9]{8})-([CF]|L[0-6])-([A-Z0-9]{1,2})-([A-Z0-9]{1,2})-([0-3])-([1-9]\d{0,5})-([1-9]\d?|100)$/.exec(code);
   if (!match) return null;
   const [, id, scope, area, group, mode, count, pass] = match;
   const config: Assignment = {
     scope: scope === 'C' ? 'core' : 'all',
+    ...(scope.startsWith('L') ? {levels: difficulties.filter((_, i) => Number(scope[1]) & (1 << i))} : {}),
     regions: regions.filter((_, i) => parseInt(area, 36) & (1 << i)),
     categories: categories.filter((_, i) => parseInt(group, 36) & (1 << i)),
     mode: languages[Number(mode)], count: Number(count), pass: Number(pass),

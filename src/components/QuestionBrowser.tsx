@@ -1,3 +1,4 @@
+import { difficulties, levelNames, type ChallengeLevel } from '../lib/levels';
 import { useMemo, useState } from 'react';
 import type { AnatomyImage, Question, QuestionType, Term, TestSet } from '../types/anatodrill';
 import { assetUrl, answerLabel, detailLabel } from '../lib/questions';
@@ -222,6 +223,7 @@ function QuestionTryModal({
 const pageSize = 30;
 
 export function QuestionBrowser({ questions, termsById, imagesById, testSets }: QuestionBrowserProps) {
+  const [level, setLevel] = useState<ChallengeLevel>('all');
   const [limit, setLimit] = useState(pageSize);
   const testSetsById = useMemo(() => buildTestSetMap(testSets), [testSets]);
   const testSetIds = useMemo(() => new Set(testSets.map((testSet) => testSet.id)), [testSets]);
@@ -245,13 +247,14 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
     return questions.filter((question) => {
       const answerTerm = termsById.get(question.answerTermId);
       return (
+        (level === 'all' || answerTerm?.difficulty === level) &&
         (testSetFilter === 'all' || question.testSet === testSetFilter) &&
         (typeFilter === 'all' || question.type === typeFilter) &&
         (imageFilter === 'all' || question.imageId === imageFilter) &&
         questionMatchesSearch(question, answerTerm, normalizedSearchText, imagesById.get(question.imageId ?? '')?.title ?? '')
       );
     });
-  }, [questions, termsById, imagesById, testSetFilter, typeFilter, imageFilter, searchText]);
+  }, [questions, termsById, imagesById, testSetFilter, typeFilter, imageFilter, searchText, level]);
 
   const typeCounts = useMemo(() => countBy(filteredQuestions, (question) => question.type), [filteredQuestions]);
   const testSetCounts = useMemo(() => countBy(filteredQuestions, (question) => question.testSet), [filteredQuestions]);
@@ -308,6 +311,13 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
                 {imagesById.get(imageId)?.title ?? imageId}
               </option>
             ))}
+          </select>
+        </label>
+        <label>
+          出題レベル
+          <select value={level} onChange={event => setLevel(event.target.value as ChallengeLevel)}>
+            <option value="all">全レベル</option>
+            {difficulties.map(d => <option key={d} value={d}>{levelNames[d]}</option>)}
           </select>
         </label>
 
@@ -376,7 +386,7 @@ export function QuestionBrowser({ questions, termsById, imagesById, testSets }: 
               <div className="question-review-main">
                 <div className="question-review-header">
                   <div>
-                    <p className="eyebrow">{question.type}</p>
+                    <p className="eyebrow">{answerTerm?.difficulty && levelNames[answerTerm.difficulty]}　{question.type}</p>
                     <h3>{question.id}</h3>
                   </div>
                   <span className={diagnostics.ok ? 'status-chip ok' : 'status-chip warning'}>

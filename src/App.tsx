@@ -18,6 +18,8 @@ import { progressKey, updateProgressRecord } from './lib/progress';
 import { buildImageMap, buildTermMap } from './lib/questions';
 import { loadLearningData, saveLearningData } from './lib/storage';
 
+import { initialLevel, rememberLevel } from './lib/levels';
+
 const TeacherTools = lazy(() => import('./components/TeacherTools'));
 const images = imagesJson as AnatomyImage[];
 const testSets = testSetsJson as TestSet[];
@@ -36,6 +38,7 @@ export function App() {
   const [learningData, setLearningData] = useState<LearningData>(() => loadLearningData(knownTermIds));
   const [storageError, setStorageError] = useState(false);
   const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
+  const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
   const [challengeMode, setChallengeMode] = useState(isDirectChallenge);
   const termsById = useMemo(() => buildTermMap(terms), []);
   const imagesById = useMemo(() => buildImageMap(images), []);
@@ -120,6 +123,8 @@ export function App() {
       ) : null}
       {view === 'home' ? (
         <Home
+          level={level}
+          onLevelChange={value => { rememberLevel(value); setLevel(value); }}
           terms={terms}
           questions={questions}
           data={learningData}
@@ -137,6 +142,7 @@ export function App() {
           data={learningData}
           initialPreset={drillPreset}
           challengeMode={challengeMode}
+          challengeLevel={level}
           onRecordAnswer={recordAnswer}
         />
       ) : null}

@@ -9,19 +9,21 @@ import {
   downloadChallengeShareCard,
 } from '../lib/challengeShare';
 
-const targets = {
+import type { ChallengeLevel } from '../lib/levels';
+
+const targets = (level: ChallengeLevel) => ({
   Instagram: 'https://www.instagram.com/',
-  Facebook: buildFacebookShareUrl(),
-};
+  Facebook: buildFacebookShareUrl(level),
+});
 
 function openShareWindow(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-export function ChallengeShare({ correct }: { correct: number }) {
+export function ChallengeShare({ correct, level }: { correct: number; level: ChallengeLevel }) {
   const [isSharing, setSharing] = useState(false);
   const [status, setStatus] = useState('');
-  const text = buildChallengeResultShareText(correct);
+  const text = buildChallengeResultShareText(correct, level);
 
   async function copyText() {
     try {
@@ -32,11 +34,11 @@ export function ChallengeShare({ correct }: { correct: number }) {
     }
   }
 
-  async function shareImage(target?: keyof typeof targets) {
+  async function shareImage(target?: keyof ReturnType<typeof targets>) {
     setSharing(true);
     setStatus('');
     try {
-      const image = createChallengeShareCard(correct);
+      const image = createChallengeShareCard(correct, level);
       const files = [image];
       if (target && navigator.share && (!navigator.canShare || navigator.canShare({ files }))) {
         try {
@@ -57,7 +59,7 @@ export function ChallengeShare({ correct }: { correct: number }) {
         return;
       }
       const copy = copyChallengeShareText(text);
-      openShareWindow(targets[target]);
+      openShareWindow(targets(level)[target]);
       const message = await copy.then(() => '共有文をコピーしました。', () => '共有文はプレビューからコピーできます。');
       setStatus(`保存した画像を${target}の投稿に添付してください。${message}`);
     } catch {
@@ -79,13 +81,13 @@ export function ChallengeShare({ correct }: { correct: number }) {
       </div>
       <div className="sns-share-grid" aria-label="SNSを選択">
         <button type="button" className="sns-share-button x" aria-label="Xで結果をシェア"
-          onClick={() => openShareWindow(buildChallengeXShareUrl(correct))}>X</button>
+          onClick={() => openShareWindow(buildChallengeXShareUrl(correct, level))}>X</button>
         <button type="button" className="sns-share-button instagram" disabled={isSharing}
           onClick={() => void shareImage('Instagram')}>Instagram</button>
         <button type="button" className="sns-share-button facebook" disabled={isSharing}
           onClick={() => void shareImage('Facebook')}>Facebook</button>
         <button type="button" className="sns-share-button threads"
-          onClick={() => openShareWindow(buildThreadsShareUrl(correct))}>Threads</button>
+          onClick={() => openShareWindow(buildThreadsShareUrl(correct, level))}>Threads</button>
       </div>
       <div className="share-utility-row">
         <button type="button" className="secondary-button" onClick={() => void copyText()}>本文をコピー</button>
