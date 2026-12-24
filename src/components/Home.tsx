@@ -5,6 +5,7 @@ import { progressSummary } from '../lib/progress';
 import { formatDateTime } from '../lib/dates';
 import { assetUrl } from '../lib/questions';
 import { Weekly } from './Weekly';
+import './featured-review.css';
 
 import type { ChallengeLevel } from '../lib/levels';
 import { LevelPicker } from './LevelPicker';
@@ -36,7 +37,6 @@ export function Home({level, onLevelChange, terms, questions, data, onNavigate, 
     ['quiz',t('テーマ別に解く', 'Custom drills'),t('レベル・部位・言語を選ぶ', 'Choose a topic'),()=>onNavigate('drill')],
     ['plate',t('図版で学ぶ', 'Study plates'),t('番号から構造を確認', 'Identify labels'),()=>onNavigate('plates')],
     ['weak',t('苦手10問', 'Weak spots'),summary.weak ? t('苦手項目 '+summary.weak+'件', summary.weak+' to practise') : t('間違えた問題を優先', 'Practise missed terms'),()=>onStartDrill('weak10')],
-    ['review',t('間隔反復', 'Spaced Review'),t('正誤に合わせて、復習する間隔を調整します', 'Review intervals adjust based on your answers.') + (summary.due ? t('（復習対象 '+summary.due+'件）', ' ('+summary.due+' due)') : ''),()=>onNavigate('review')],
     ['test',t('授業用テスト', 'Class test'),t('30問・合格証PDF', '30 questions and PDF'),()=>onNavigate('test')],
     ['history',t('学習記録', 'History'),t('履歴とバックアップ', 'Records and backup'),()=>onNavigate('history')],
   ] as const;
@@ -61,7 +61,17 @@ export function Home({level, onLevelChange, terms, questions, data, onNavigate, 
         <Weekly key={level} level={level} />
         <section className="learn-menu">
           <h2>{t('自分のペースで学ぶ', 'More practice (in Japanese)')}</h2>
-          <div className="learn-buttons">{actions.map(([icon,title,note,click])=>(
+          <div className="learn-buttons">
+            <button className="featured-review" type="button" onClick={() => onNavigate('review')}>
+              <svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true"><path d={icons.review}/></svg>
+              <span className="featured-review-copy">
+                <strong>{t('間隔反復', 'Spaced Review')}</strong>
+                <small>{t('正誤に合わせて、復習する間隔を調整します', 'Review intervals adjust based on your answers.')}</small>
+                {summary.due > 0 && <span className="featured-review-count">{t('復習対象 ' + summary.due + '件', summary.due + ' due')}</span>}
+              </span>
+              <svg className="featured-review-arrow" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            {actions.map(([icon,title,note,click])=>(
             <button key={icon} type="button" onClick={click}>
               <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true"><path d={icons[icon]}/></svg>
               <span>{title}<small>{note}</small></span>
