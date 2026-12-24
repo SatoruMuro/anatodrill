@@ -199,7 +199,8 @@ test('withdrawal stops further score uploads even while removal is offline',asyn
   await expect(page.locator('.week-stats')).toContainText('1回');
 });
 
-test('separate standings, opt-ins and totals, including existing records',async({page})=>{
+test('keep level rankings separate and hide the previous board even for returning participants',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
   const posted:any[]=[];
   await page.route(url,async route=>{
     const data = route.request().postData();
@@ -212,13 +213,20 @@ test('separate standings, opt-ins and totals, including existing records',async(
     await route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{ok:true,week:week(),entries,mine:null}});
   });
   await page.addInitScript(week=>{
-    const old = {week,id:'1'.repeat(32),correct:8};
+    const member = {name:'元の参加者',tag:'a'.repeat(32),token:'b'.repeat(64),phase:'active'};
+    localStorage.setItem('anatodrill.weekly.v1.member',JSON.stringify(member));
+    const old = {week,id:'1'.repeat(32),correct:8,participant:member.tag};
     localStorage.setItem('anatodrill.weekly.v1.run.'+old.id, JSON.stringify(old));
   },week());
   await page.goto('./');
   await expect(page.locator('.podium .place')).toHaveText(['1位','2位','2位']);
+  await expect(page.locator('.weekly')).not.toContainText(/旧基本編|成績に戻る|元の参加者/);
+  await expect(page.locator('.week-stats')).toContainText('0回');
   await join(page);
   expect(posted[0].name).toBe('初級・海馬');
+  await page.getByRole('button',{name:'中級',exact:true}).click();
+  await expect(page.locator('.weekly > .rank-note')).toHaveText('今週の完走者はまだいません。');
+  await expect(page.locator('.weekly')).not.toContainText(/旧基本編|元の参加者/);
   await page.getByRole('button',{name:'上級',exact:true}).click();
   await expect(page.locator('.podium li')).toHaveCount(1);
   await expect(page.locator('.podium li')).toContainText('92');
@@ -226,8 +234,11 @@ test('separate standings, opt-ins and totals, including existing records',async(
   await expect(page.getByRole('button',{name:'ランキングに参加する'})).toBeVisible();
   await page.getByRole('button',{name:'全レベル',exact:true}).click();
   await expect(page.locator('.podium li')).toContainText('61');
-  await page.getByRole('button',{name:'旧基本編の成績・参加設定'}).click();
-  await expect(page.locator('.podium li')).toContainText('元の参加者');
-  await expect(page.locator('.week-stats')).toContainText('8問');
+  await expect(page.locator('.weekly')).not.toContainText(/旧基本編|成績に戻る|元の参加者/);
+  await expect(page.locator('.week-stats')).toContainText('0回');
+  await page.getByRole('button',{name:'ランキングを見る'}).click();
+  await expect(page.getByRole('dialog').locator('tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('dialog')).not.toContainText(/旧基本編|元の参加者/);
+  expect(await page.evaluate(()=>localStorage.getItem('anatodrill.weekly.v1.run.'+'1'.repeat(32)))).not.toBeNull();
   expect(posted.length).toBe(1);
 });

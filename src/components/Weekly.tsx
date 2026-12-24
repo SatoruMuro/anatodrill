@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { levelNames, type ChallengeLevel } from '../lib/levels';
-import { boardPrefix, hasPreviousBoard, pending, rankingUrl, weeklyStore, validName, weekLabel, type Entry, type Run } from '../lib/weekly';
+import { boardPrefix, pending, rankingUrl, weeklyStore, validName, weekLabel, type Entry, type Run } from '../lib/weekly';
 import './weekly.css';
 
 const percent = (correct: number, runs: number) =>
@@ -16,20 +16,9 @@ function Podium({entries, mine}: {entries: Entry[]; mine?: Entry | null}) {
 }
 
 export function Weekly({level, current}: {level: ChallengeLevel; current?: Run}) {
-  const [previous, setPrevious] = useState(false);
-  const showPrevious = !current && (previous || hasPreviousBoard());
-  return <section className={'weekly' + (current ? ' weekly-result' : '')} aria-label="週間成績">
-    <Board key={previous ? 'legacy' : level} level={previous ? 'legacy' : level} current={current} />
-    {showPrevious && <button type="button" className="rank-link" onClick={() => setPrevious(!previous)}>
-      {previous ? levelNames[level] + 'の成績に戻る' : '旧基本編の成績・参加設定'}
-    </button>}
-  </section>;
-}
-
-function Board({level, current}: {level: ChallengeLevel | 'legacy'; current?: Run}) {
   const {useWeekly, join, leave, refresh} = weeklyStore(level);
   const state = useWeekly();
-  const label = level === 'legacy' ? '旧基本編' : levelNames[level];
+  const label = levelNames[level];
   const {board, week, runs, busy, member, error, storage} = state;
   const mine = board?.mine;
   const correct = runs.reduce((sum, r) => sum + r.correct, 0);
@@ -63,12 +52,12 @@ function Board({level, current}: {level: ChallengeLevel | 'legacy'; current?: Ru
       member?.phase === 'joining' ? '参加手続き中…' :
       waiting ? '成績を送信中…' : null}
   </div>;
-  const joinButton = level !== 'legacy' && <button type="button" className="rank-link" disabled={!storage} onClick={showJoin}>
+  const joinButton = <button type="button" className="rank-link" disabled={!storage} onClick={showJoin}>
     {member?.phase === 'name' ? '名前を変更する' : 'ランキングに参加する'}
   </button>;
   const empty = !board ? (busy ? 'ランキングを読み込み中…' : '') :
     !board.entries.length ? '今週の完走者はまだいません。' : null;
-  return <>
+  return <section className={'weekly' + (current ? ' weekly-result' : '')} aria-label="週間成績">
     <div className="week-heading"><h3>今週の成績 <span className="level-tag">{label}</span></h3><span>{weekLabel(week)}</span></div>
     <div className="week-stats">
       <div><span>累計正解数</span><strong>{correct.toLocaleString('ja-JP')}<small>問</small></strong></div>
@@ -88,7 +77,7 @@ function Board({level, current}: {level: ChallengeLevel | 'legacy'; current?: Ru
       {!current && board && <Podium entries={board.entries.filter(e=>e.rank <= 3).slice(0,3)} mine={mine}/>}
       {!current && empty && <p className="rank-note">{empty}</p>}
       {feedback}
-      {!active ? <div className="rank-invite"><small>{level === 'legacy' ? '旧基本編の新規受付は終了しました' : '参加はレベルごとに任意です'}</small>{joinButton}</div> :
+      {!active ? <div className="rank-invite"><small>参加はレベルごとに任意です</small>{joinButton}</div> :
         <div className="rank-invite"><small>参加中の完走分のみ公開</small>
           <button className="rank-link" type="button" onClick={showBoard}>参加設定</button></div>}
       <dialog ref={dialog} className="rank-dialog" aria-labelledby="rank-title">
@@ -135,5 +124,5 @@ function Board({level, current}: {level: ChallengeLevel | 'legacy'; current?: Ru
         </>}
       </dialog>
     </>}
-  </>;
+  </section>;
 }

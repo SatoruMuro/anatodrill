@@ -36,11 +36,10 @@ export function pending({member, runs}: Local) {
 // Keep the existing Apps Script contract. Its public names are unique per week.
 // A visible three-character prefix and independent opt-in per board ensure that
 // a score, retry or withdrawal can only affect one competition.
-type BoardLevel = ChallengeLevel | 'legacy';
-export const boardPrefix = {beginner:'初級・', intermediate:'中級・', advanced:'上級・', all:'混合・', legacy:''};
-const stores = new Map<BoardLevel, ReturnType<typeof createStore>>();
+export const boardPrefix = {beginner:'初級・', intermediate:'中級・', advanced:'上級・', all:'混合・'};
+const stores = new Map<ChallengeLevel, ReturnType<typeof createStore>>();
 
-export function weeklyStore(level: BoardLevel) {
+export function weeklyStore(level: ChallengeLevel) {
   let store = stores.get(level);
   if (!store) {
     store = createStore(level);
@@ -49,11 +48,10 @@ export function weeklyStore(level: BoardLevel) {
   return store;
 }
 
-export function levelBoard(board: Board, level: BoardLevel): Board {
+export function levelBoard(board: Board, level: ChallengeLevel): Board {
   const tag = boardPrefix[level];
-  const entries = board.entries.filter(e => level === 'legacy'
-    ? !Object.values(boardPrefix).some(prefix => prefix && e.name.startsWith(prefix))
-    : e.name.startsWith(tag)).map(e => ({...e, name: e.name.slice(tag.length)}));
+  const entries = board.entries.filter(e => e.name.startsWith(tag))
+    .map(e => ({...e, name: e.name.slice(tag.length)}));
   // Server order is descending by total, with competition ranking for ties.
   entries.forEach((e, i) => {
     e.rank = i && entries[i-1].correct === e.correct ? entries[i-1].rank : i + 1;
@@ -62,14 +60,8 @@ export function levelBoard(board: Board, level: BoardLevel): Board {
   return {week: board.week, entries, mine};
 }
 
-export function hasPreviousBoard() {
-  try {
-    return !!localStorage.getItem(prefix + 'member') || weeklyStore('legacy').hasRuns();
-  } catch { return false; }
-}
-
-function createStore(level: BoardLevel) {
-  const memberKey = prefix + 'member' + (level === 'legacy' ? '' : '.' + level);
+function createStore(level: ChallengeLevel) {
+  const memberKey = prefix + 'member.' + level;
   function load(): Local {
     const week = weekKey();
     const runs: Run[] = [];
@@ -78,7 +70,7 @@ function createStore(level: BoardLevel) {
       for (const key of Object.keys(localStorage)) {
         if (!key.startsWith(runKey)) continue;
         const run: Run | null = JSON.parse(localStorage.getItem(key) || 'null');
-        if (run && run.week === week && (run.level ?? 'legacy') === level) runs.push(run);
+        if (run && run.week === week && run.level === level) runs.push(run);
         else if (run && run.week < week) localStorage.removeItem(key);
       }
       return {week, member, runs, storage: true};
@@ -117,7 +109,6 @@ function createStore(level: BoardLevel) {
 
   function finishChallenge(correct: number): Run {
     const {member, week} = reload();
-    if (level === 'legacy') throw Error('Previous board is read-only');
     const run: Run = {week, level, id: randomId(16), correct};
     if (member && member.phase !== 'leaving') run.participant = member.tag;
     if (save(runKey + run.id, run)) {
@@ -129,7 +120,7 @@ function createStore(level: BoardLevel) {
 
   function join(name: string, current?: Run) {
     const {member, runs, week} = reload();
-    if (level === 'legacy' || !rankingUrl || !validName.test(name) || (member && member.phase !== 'name')) return;
+    if (!rankingUrl || !validName.test(name) || (member && member.phase !== 'name')) return;
     const next: Member = {name, tag: member?.tag ?? randomId(16), token: member?.token ?? randomId(32), phase: 'joining'};
     if (!save(memberKey, next)) return;
     const run = runs.find(r => r.id === current?.id && r.week === week && !r.participant);
@@ -261,5 +252,5 @@ function createStore(level: BoardLevel) {
     return state;
   }
 
-  return {useWeekly, finishChallenge, refresh, join, leave, hasRuns: () => !!load().runs.length};
+  return {useWeekly, finishChallenge, refresh, join, leave};
 }
