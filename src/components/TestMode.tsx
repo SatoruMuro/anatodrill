@@ -1,3 +1,4 @@
+import { questionCount, useLanguage } from '../lib/language';
 import { LevelPicker } from './LevelPicker';
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import type {
@@ -51,14 +52,16 @@ function makeCertificateId(): string {
 }
 
 export function TestMode({ code, questions, termsById, imagesById, onRecordAnswer, onSaveAttempt }: TestModeProps) {
+  const { language, en, t, levels: levelNames } = useLanguage();
   const config = useMemo(() => code ? parseAssignment(code) : null, [code]);
   const pass = config?.pass ?? PASSING_SCORE;
   const [levels, setLevels] = useState<Difficulty[]>([]);
   const title = config ? assignmentTitle(config) : levels.length ? levelLabel(levels) + 'テスト' : ALL_RANGE_TEST_TITLE;
+  const displayTitle = !en ? title : config ? assignmentTitle(config, language) : levelLabel(levels, levelNames, ', ');
   const [phase, setPhase] = useState<Phase>('setup');
   const [participant, setParticipant] = useState<TestParticipant>({ name: '', studentId: '' });
   const [hasNoStudentId, setHasNoStudentId] = useState(false);
-  const [choiceLanguageMode, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>(config?.mode ?? 'trilingual');
+  const [choiceLanguageMode, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>(config?.mode ?? (en ? 'english' : 'trilingual'));
   const [queue, setQueue] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<TestAnswer[]>([]);
@@ -81,8 +84,10 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
     return (
       <main className="page-shell narrow">
         <section className="empty-state" role="alert">
-          <h2>課題を開けません</h2>
-          <p>{!config ? '課題URLが正しくありません。' : '指定条件の問題数が不足しています。'}担当教員に配布用URLを確認してください。</p>
+          <h2>{t('課題を開けません', 'Cannot open assignment')}</h2>
+          <p>{!config ? t('課題URLが正しくありません。', 'This assignment link is invalid. ')
+            : t('指定条件の問題数が不足しています。', 'Too few questions match the assignment settings. ')}
+            {t('担当教員に配布用URLを確認してください。', 'Ask your instructor to check the link.')}</p>
         </section>
       </main>
     );
@@ -161,7 +166,7 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
     setPdfError(false);
     setIsGeneratingCertificate(true);
     try {
-      await generateCertificatePdf(buildCertificatePayload(result));
+      await generateCertificatePdf(buildCertificatePayload(result, language));
     } catch (error) {
       setPdfError(true);
       console.warn('AnatoDrill PDF: certificate generation failed.', error);
@@ -175,16 +180,16 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
       <main className="page-shell narrow">
         <section className="mode-heading">
           <div>
-            <p className="eyebrow">Class test</p>
-            <h2>授業用テスト</h2>
-            {config && <p className="muted">{title}　全{effectiveQuestionCount}問</p>}
+            {!en && <p className="eyebrow">Class test</p>}
+            <h2>{t('授業用テスト', 'Class test')}</h2>
+            {config && <p className="muted">{displayTitle}{en ? ' · ' + questionCount(effectiveQuestionCount) : `　全${effectiveQuestionCount}問`}</p>}
           </div>
-          <span className="progress-pill">合格 {pass}%</span>
+          <span className="progress-pill">{t('合格', 'Pass mark')} {pass}%</span>
         </section>
 
-        <form className="setup-form" onSubmit={startTest}>
+        <form className="setup-form test-setup" onSubmit={startTest}>
           <label>
-            氏名
+            {t('氏名', 'Name')}
             <input
               name="name"
               value={participant.name}
@@ -195,7 +200,7 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
           </label>
           <div className="student-id-field">
             <label>
-              学籍番号
+              {t('学籍番号', 'Student ID')}
               <input
                 name="studentId"
                 value={participant.studentId}
@@ -217,15 +222,15 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
                   }
                 }}
               />
-              <span>学籍番号なし</span>
+              <span>{t('学籍番号なし', 'I don’t have a student ID')}</span>
             </label>
           </div>
           {!config && <LevelPicker value={levels} onChange={setLevels} />}
           {config ? (
-            <p className="status-line">教員指定の課題　{code}</p>
+            <p className="status-line">{t('教員指定の課題　', 'Assignment code ')}<bdi>{code}</bdi></p>
           ) : (
             <label>
-              テスト形式
+              {t('テスト形式', 'Answer language')}
               <select
                 value={choiceLanguageMode}
                 onChange={(event) => setChoiceLanguageMode(event.target.value as SelectableChoiceLanguageMode)}
@@ -233,47 +238,49 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
               >
                 {CHOICE_LANGUAGE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
-                    {option.testLabel}
+                    {en ? option.englishLabel : option.testLabel}
                   </option>
                 ))}
               </select>
             </label>
           )}
 
-          <section className="test-set-detail" aria-label="テスト内容">
-            <h3>{title}</h3>
-            <p>指定範囲の図からランダムに出題します。合格すると、氏名・学籍番号と全問の解答記録を含む提出用の合格証PDFを保存できます。</p>
+          <section className="test-set-detail" aria-label={t('テスト内容', 'Test details')}>
+            <h3>{displayTitle}</h3>
+            <p>{t('指定範囲の図からランダムに出題します。合格すると、氏名・学籍番号と全問の解答記録を含む提出用の合格証PDFを保存できます。',
+              'Questions are drawn at random from the selected plates. If you pass, you can download a PDF certificate with your name, student ID and answers to submit to your instructor.')}</p>
             <dl className="compact-list">
               <div>
-                <dt>出題範囲</dt>
-                <dd>{config ? '教員指定' : levels.length ? levelLabel(levels) : '全範囲'}</dd>
+                <dt>{t('出題範囲', 'Test scope')}</dt>
+                <dd>{config ? t('教員指定', 'Set by your instructor') : levels.length ? levelLabel(levels, levelNames, en ? ', ' : '・') : t('全範囲', 'All levels')}</dd>
               </div>
               <div>
-                <dt>出題候補</dt>
-                <dd>{availableQuestionCount}問</dd>
+                <dt>{t('出題候補', 'Available')}</dt>
+                <dd>{en ? questionCount(availableQuestionCount) : `${availableQuestionCount}問`}</dd>
               </div>
               <div>
-                <dt>今回の出題数</dt>
-                <dd>{effectiveQuestionCount}問</dd>
+                <dt>{t('今回の出題数', 'This test')}</dt>
+                <dd>{en ? questionCount(effectiveQuestionCount) : `${effectiveQuestionCount}問`}</dd>
               </div>
               <div>
-                <dt>合格基準</dt>
-                <dd>{pass}%（{requiredCorrect(effectiveQuestionCount, pass)}問正解で合格）</dd>
+                <dt>{t('合格基準', 'Pass mark')}</dt>
+                <dd>{pass}%{en ? ` (${requiredCorrect(effectiveQuestionCount, pass)} correct to pass)`
+                  : `（${requiredCorrect(effectiveQuestionCount, pass)}問正解で合格）`}</dd>
               </div>
               <div>
-                <dt>選択肢</dt>
-                <dd>{choiceLanguageModeLabel(choiceLanguageMode)}</dd>
+                <dt>{t('選択肢', 'Answer language')}</dt>
+                <dd>{choiceLanguageModeLabel(choiceLanguageMode, language)}</dd>
               </div>
             </dl>
             {usesAllAvailableQuestions ? (
-              <p className="status-line">登録問題が30問未満のため、利用可能な問題をすべて出題します。</p>
+              <p className="status-line">{t('登録問題が30問未満のため、利用可能な問題をすべて出題します。', 'Fewer than 30 questions are available, so this test includes them all.')}</p>
             ) : null}
           </section>
 
-          {languageEligibleQuestions.length === 0 ? <p className="error-text">選択できる問題がありません。</p> : null}
+          {languageEligibleQuestions.length === 0 ? <p className="error-text">{t('選択できる問題がありません。', 'No questions match these settings.')}</p> : null}
 
           <button type="submit" className="primary-button" disabled={languageEligibleQuestions.length === 0}>
-            テスト開始
+            {t('テスト開始', 'Start test')}
           </button>
         </form>
       </main>
@@ -285,34 +292,34 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
       <main className="page-shell narrow">
         <section className={result.passed ? 'result-hero passed' : 'result-hero failed'}>
           <p className="eyebrow">Test result</p>
-          <h2>{result.passed ? '合格' : '未合格'}</h2>
+          <h2>{result.passed ? t('合格', 'Passed') : t('未合格', 'Not passed')}</h2>
           <div className="score-display">{result.score}%</div>
           <dl className="result-grid">
             <div>
-              <dt>正答数</dt>
+              <dt>{t('正答数', 'Correct answers')}</dt>
               <dd>
                 {result.correct} / {result.total}
               </dd>
             </div>
             <div>
-              <dt>完了日時</dt>
-              <dd>{formatDateTime(result.completedAt)}</dd>
+              <dt>{t('完了日時', 'Completed')}</dt>
+              <dd>{formatDateTime(result.completedAt, language)}</dd>
             </div>
             <div>
-              <dt>所要時間</dt>
-              <dd>{formatDuration(result.durationSeconds)}</dd>
+              <dt>{t('所要時間', 'Duration')}</dt>
+              <dd>{formatDuration(result.durationSeconds, language)}</dd>
             </div>
             <div>
-              <dt>出題範囲</dt>
-              <dd>{result.testSetTitleJa}</dd>
+              <dt>{t('出題範囲', 'Test scope')}</dt>
+              <dd>{displayTitle}</dd>
             </div>
             <div>
-              <dt>合格基準</dt>
+              <dt>{t('合格基準', 'Pass mark')}</dt>
               <dd>{result.passingScore}%</dd>
             </div>
             <div>
-              <dt>選択肢</dt>
-              <dd>{choiceLanguageModeLabel(result.choiceLanguageMode)}</dd>
+              <dt>{t('選択肢', 'Answer language')}</dt>
+              <dd>{choiceLanguageModeLabel(result.choiceLanguageMode, language)}</dd>
             </div>
           </dl>
           <div className="button-row">
@@ -323,21 +330,22 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
                 disabled={isGeneratingCertificate}
                 onClick={createCertificate}
               >
-                {isGeneratingCertificate ? 'PDF生成中' : '合格証PDFを保存'}
+                {isGeneratingCertificate ? t('PDF生成中', 'Creating PDF…') : t('合格証PDFを保存', 'Download certificate PDF')}
               </button>
             ) : null}
             <button type="button" className="secondary-button" onClick={() => { setPhase('setup'); window.scrollTo(0, 0); }}>
-              再受験
+              {t('再受験', 'Retake test')}
             </button>
             <button type="button" className="secondary-button" onClick={() => downloadTestResultJson(result)}>
-              JSON結果
+              {t('JSON結果', 'Results (JSON)')}
             </button>
             <button type="button" className="secondary-button" onClick={() => downloadTestResultCsv(result)}>
-              CSV結果
+              {t('CSV結果', 'Results (CSV)')}
             </button>
           </div>
-          {result.passed && <p className="muted">合格証PDFには{result.total}問の解答記録が付きます。保存した履歴から再発行できます。</p>}
-          {pdfError && <p role="alert" className="error-text">合格証を作成できませんでした。通信状況を確認し、もう一度お試しください。</p>}
+          {result.passed && <p className="muted">{en ? 'Your PDF includes your answers. You can reissue it in either language from History.'
+            : `合格証PDFには${result.total}問の解答記録が付きます。学習記録から日本語・英語で再発行できます。`}</p>}
+          {pdfError && <p role="alert" className="error-text">{t('合格証を作成できませんでした。通信状況を確認し、もう一度お試しください。', 'Could not create your certificate. Check your connection and try again.')}</p>}
         </section>
       </main>
     );
@@ -350,8 +358,8 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
       <section className="mode-heading">
         <div>
           <p className="eyebrow">Class test</p>
-          <h2>{title}</h2>
-          <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
+          <h2>{displayTitle}</h2>
+          <p className="muted">{t('選択肢: ', 'Answer language: ')}{choiceLanguageModeLabel(choiceLanguageMode, language)}</p>
         </div>
         <span className="progress-pill">
           {index + 1} / {queue.length}
@@ -364,9 +372,9 @@ export function TestMode({ code, questions, termsById, imagesById, onRecordAnswe
         question={current}
         termsById={termsById}
         imagesById={imagesById}
-        sequenceLabel={`テスト ${index + 1}`}
+        sequenceLabel={`${t('テスト', 'Question')} ${index + 1}`}
         choiceLanguageMode={choiceLanguageMode}
-        continueLabel={index + 1 === queue.length ? '結果を見る' : '次へ'}
+        continueLabel={index + 1 === queue.length ? t('結果を見る', 'View results') : t('次へ', 'Next')}
         onAnswer={recordAnswer}
         onContinue={() => {
           window.scrollTo(0, 0);

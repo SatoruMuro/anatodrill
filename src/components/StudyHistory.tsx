@@ -1,13 +1,11 @@
 import { useMemo, useState } from 'react';
-import type { LearningData, Term, TestAttempt, TestSet } from '../types/anatodrill';
-import { assignmentTitle, parseAssignment } from '../lib/assignment';
-import { englishLevels, questionCount, useLanguage } from '../lib/language';
-import { difficulties } from '../lib/levels';
+import type { LearningData, Term, TestSet } from '../types/anatodrill';
+import { questionCount, useLanguage } from '../lib/language';
 import { formatDateTime } from '../lib/dates';
 import { progressSummary } from '../lib/progress';
 import { buildTestSetMap } from '../lib/testSets';
 import { generateCertificatePdf } from '../lib/pdf';
-import { buildCertificatePayload, downloadTestResultCsv, downloadTestResultJson } from '../lib/testResults';
+import { buildCertificatePayload, englishTestTitle, downloadTestResultCsv, downloadTestResultJson } from '../lib/testResults';
 import { CHOICE_LANGUAGE_OPTIONS, choiceLanguageModeLabel } from '../lib/choiceLanguage';
 import { StudyCharts } from './StudyCharts';
 
@@ -18,20 +16,6 @@ interface StudyHistoryProps {
   terms: Term[];
   testSets: TestSet[];
   onBackup: () => void;
-}
-
-// Translate the display only. Keep the submitted title intact for reissues and exports.
-function englishTestTitle(attempt: TestAttempt, set?: TestSet) {
-  const id = attempt.testSetId;
-  if (id === 'all_range') return 'All levels';
-  if (id.startsWith('levels-')) {
-    const selected = id.split('-').slice(1);
-    const names = difficulties.filter(d => selected.includes(d)).map(d => englishLevels[d]);
-    if (names.length && names.length === selected.length) return names.join(', ');
-  }
-  const assignment = parseAssignment(id);
-  if (assignment) return assignmentTitle(assignment, 'en');
-  return set?.titleEn || attempt.testSetTitleJa;
 }
 
 export function StudyHistory({ data, terms, testSets, bank, today, onBackup }: StudyHistoryProps) {
@@ -56,7 +40,7 @@ export function StudyHistory({ data, terms, testSets, bank, today, onBackup }: S
     setPdfErrorId(null);
     setGeneratingPdfAttemptId(attempt.id);
     try {
-      await generateCertificatePdf(buildCertificatePayload(attempt));
+      await generateCertificatePdf(buildCertificatePayload(attempt, language, testSetsById.get(attempt.testSetId)));
     } catch (error) {
       setPdfErrorId(attempt.id);
       console.warn('AnatoDrill PDF: certificate generation failed from history.', error);
@@ -140,7 +124,8 @@ export function StudyHistory({ data, terms, testSets, bank, today, onBackup }: S
           <p className="muted">{t('テスト履歴はまだありません。', 'No class tests recorded yet.')}</p>
         ) : (
           <div className="attempt-list">
-            {en && <p className="study-note">Certificates are issued in Japanese. Downloads keep the original test details.</p>}
+            <p className="study-note">{t('合格証PDFは画面の表示言語で発行します。氏名と解答は受験時の記録を使います。',
+              'PDFs use the current display language. Names and answers stay as recorded.')}</p>
             {data.attempts.slice(0, 8).map((attempt) => {
               const currentTestSet = testSetsById.get(attempt.testSetId);
               const outcome = attempt.passed ? t('合格', 'Passed') : t('未合格', 'Not passed');

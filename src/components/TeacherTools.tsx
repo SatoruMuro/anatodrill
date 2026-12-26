@@ -1,3 +1,4 @@
+import { useLanguage } from '../lib/language';
 import { LevelPicker } from './LevelPicker';
 import { useMemo, useState } from 'react';
 import qrcode from 'qrcode-generator';
@@ -13,8 +14,9 @@ import './teacher.css';
 type Props = { questions: Question[]; terms: Map<string, Term>; collect: boolean };
 
 function ChoiceGroup({ title, items, values, onChange }: {
-  title: string; items: { value: string; label: string }[]; values: string[]; onChange: (values: string[]) => void;
+  title: string; items: { value: string; label: string; englishLabel: string }[]; values: string[]; onChange: (values: string[]) => void;
 }) {
+  const { en, t } = useLanguage();
   function toggle(value: string) {
     if (values.includes(value)) return onChange(values.filter(v => v !== value));
     const next = values.filter(v => {
@@ -25,11 +27,11 @@ function ChoiceGroup({ title, items, values, onChange }: {
     onChange([...next, value]);
   }
   return <fieldset className="teacher-group">
-    <legend>{title} <small>複数選択可</small></legend>
+    <legend>{title} <small>{t('複数選択可', 'Select one or more')}</small></legend>
     <div className="teacher-pills">
-      <button type="button" aria-pressed={!values.length} onClick={() => onChange([])}>すべて</button>
+      <button type="button" aria-pressed={!values.length} onClick={() => onChange([])}>{t('すべて', 'All')}</button>
       {items.map(o => <button type="button" key={o.value} aria-pressed={values.includes(o.value)}
-        onClick={() => toggle(o.value)}>{o.label}</button>)}
+        onClick={() => toggle(o.value)}>{en ? o.englishLabel : o.label}</button>)}
     </div>
   </fieldset>;
 }
@@ -55,95 +57,101 @@ function qrImage(url: string) {
 }
 
 function Distribution({code}: {code: string}) {
-  const url = assignmentUrl(code);
+  const { language, t } = useLanguage();
+  const url = assignmentUrl(code, language);
   const qr = useMemo(() => qrImage(url), [url]);
   const [message, setMessage] = useState('');
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      setMessage('配布用URLをコピーしました。');
+      setMessage(t('配布用URLをコピーしました。', 'Assignment link copied.'));
     } catch {
-      setMessage('URL欄を選択し、コピーしてください。');
+      setMessage(t('URL欄を選択し、コピーしてください。', 'Select the link and copy it manually.'));
     }
   };
   return <section className="teacher-share">
-    <h3>学生に配布</h3>
-    <img src={qr} alt="課題URLのQRコード" />
-    <a className="teacher-link" download={'AnatoDrill-' + code + '.png'} href={qr}>QRコードを保存（PNG）</a>
-    <label>配布用URL<input readOnly value={url} onFocus={e => e.target.select()} /></label>
-    <button type="button" className="primary-button" onClick={copy}>URLをコピー</button>
+    <h3>{t('学生に配布', 'Share with students')}</h3>
+    <img src={qr} alt={t('課題URLのQRコード', 'Assignment QR code')} />
+    <a className="teacher-link" download={'AnatoDrill-' + code + '.png'} href={qr}>{t('QRコードを保存（PNG）', 'Download QR code (PNG)')}</a>
+    <label>{t('配布用URL', 'Assignment link')}<input readOnly value={url} onFocus={e => e.target.select()} /></label>
+    <button type="button" className="primary-button" onClick={copy}>{t('URLをコピー', 'Copy link')}</button>
     {message && <small role="status">{message}</small>}
-    <a href={url} className="teacher-link" target="_blank" rel="noopener noreferrer">学生用画面を確認 ↗</a>
-    <p>配布したURLを控えてください。集計時に同じ課題かを照合できます。</p>
+    <a href={url} className="teacher-link" target="_blank" rel="noopener noreferrer">{t('学生用画面を確認 ↗', 'Preview student view ↗')}</a>
+    <p>{t('配布したURLを控えてください。集計時に同じ課題かを照合できます。', 'This link opens the test in English. Keep it to check submissions against your assignment.')}</p>
   </section>;
 }
 
 export default function TeacherTools({questions, terms, collect}: Props) {
+  const { language, en, t } = useLanguage();
   const [panel, setPanel] = useState(collect ? 'collect' : 'make');
-  const [config, setConfig] = useState<Assignment>(defaultSettings);
+  const [config, setConfig] = useState<Assignment>(() => en ? {...defaultSettings, mode: 'english'} : defaultSettings);
   const [code, setCode] = useState('');
-  const [expected, setExpected] = useState('');
+  const [expected, setExpected] = useState<string | null>(null);
   const pool = useMemo(() => assignmentPool(questions, terms, config), [questions, terms, config]);
   const update = (patch: Partial<Assignment>) => {
+    if (code && expected === null) setExpected(assignmentUrl(code, language));
     setCode('');
     setConfig(prev => ({...prev, ...patch}));
   };
   const {count, pass, mode} = config;
-  const issue = !pool.length ? 'この条件に合う図の問題がありません。範囲を広げてください。'
-    : !Number.isInteger(count) || count < 1 || count > pool.length ? '問題数を1〜' + pool.length + '問の整数にしてください。'
-    : !Number.isInteger(pass) || pass < 1 || pass > 100 ? '合格基準を1〜100%の整数にしてください。' : '';
+  const issue = !pool.length ? t('この条件に合う図の問題がありません。範囲を広げてください。', 'No questions match these settings. Try a broader selection.')
+    : !Number.isInteger(count) || count < 1 || count > pool.length ?
+      t(`問題数を1〜${pool.length}問の整数にしてください。`, `Enter a whole number from 1 to ${pool.length} for the question count.`)
+    : !Number.isInteger(pass) || pass < 1 || pass > 100 ?
+      t('合格基準を1〜100%の整数にしてください。', 'Enter a whole number from 1 to 100 for the pass mark.') : '';
   const generate = () => {
     if (issue) return;
     const id = crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, '0');
     const next = assignmentCode(config, id);
     setCode(next);
-    setExpected(assignmentUrl(next));
+    setExpected(null);
   };
   return <main className="page-shell teacher">
     <header className="teacher-top">
-      <div><p className="eyebrow">AnatoDrill for teachers</p><h2>教員用ツール</h2></div>
+      <div><p className="eyebrow">AnatoDrill for teachers</p><h2>{t('教員用ツール', 'Teacher tools')}</h2></div>
       <div className="teacher-tabs">
-        <button type="button" aria-pressed={panel === 'make'} onClick={() => setPanel('make')}>課題を作成</button>
-        <button type="button" aria-pressed={panel === 'collect'} onClick={() => setPanel('collect')}>合格証を集計</button>
+        <button type="button" aria-pressed={panel === 'make'} onClick={() => setPanel('make')}>{t('課題を作成', 'Create assignment')}</button>
+        <button type="button" aria-pressed={panel === 'collect'} onClick={() => setPanel('collect')}>{t('合格証を集計', 'Review certificates')}</button>
       </div>
     </header>
     <div hidden={panel !== 'make'}>
       <div className="teacher-layout">
         <section className="teacher-card">
-          <h3>出題条件</h3>
+          <h3>{t('出題条件', 'Test settings')}</h3>
           <LevelPicker value={config.levels ?? []} onChange={levels => update({levels})} />
-          <ChoiceGroup title="解剖学的部位" items={regionChoices} values={config.regions} onChange={regions => update({regions})} />
-          <ChoiceGroup title="構造カテゴリ" items={categoryChoices} values={config.categories} onChange={categories => update({categories})} />
-          <label>選択肢の言語
+          <ChoiceGroup title={t('解剖学的部位', 'Body region')} items={regionChoices} values={config.regions} onChange={regions => update({regions})} />
+          <ChoiceGroup title={t('構造カテゴリ', 'Structure type')} items={categoryChoices} values={config.categories} onChange={categories => update({categories})} />
+          <label>{t('選択肢の言語', 'Answer language')}
             <select value={mode} onChange={event => update({mode: event.target.value as Assignment['mode']})}>
-              {CHOICE_LANGUAGE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+              {CHOICE_LANGUAGE_OPTIONS.map(o => <option key={o.value} value={o.value}>{en ? o.englishLabel : o.label}</option>)}
             </select>
           </label>
           <div className="teacher-numbers">
-            <label>問題数（問）<input type="number" min={1} max={pool.length} inputMode="numeric"
+            <label>{t('問題数（問）', 'Questions')}<input type="number" min={1} max={pool.length} inputMode="numeric"
               value={count || ''} onChange={e => update({count: Number(e.target.value)})} /></label>
-            <label>合格基準（%）<input type="number" min={1} max={100} inputMode="numeric"
+            <label>{t('合格基準（%）', 'Pass mark (%)')}<input type="number" min={1} max={100} inputMode="numeric"
               value={pass || ''} onChange={e => update({pass: Number(e.target.value)})} /></label>
           </div>
         </section>
         <aside className="teacher-card teacher-preview">
-          <h3>配布する課題</h3>
-          <p>{assignmentTitle(config)}<br/>{choiceLanguageModeLabel(mode)}</p>
+          <h3>{t('配布する課題', 'Assignment preview')}</h3>
+          <p>{assignmentTitle(config, language)}<br/>{choiceLanguageModeLabel(mode, language)}</p>
           <div className="teacher-count" aria-live="polite">
-            <span>出題候補 <b>{pool.length.toLocaleString('ja-JP')}問</b></span>
-            <span>図版 <b>{new Set(pool.map(q => q.imageId)).size}枚</b></span>
+            <span>{t('出題候補', 'Questions')} <b>{pool.length.toLocaleString(language)}{!en && '問'}</b></span>
+            <span>{t('図版', 'Plates')} <b>{new Set(pool.map(q => q.imageId)).size}{!en && '枚'}</b></span>
           </div>
           {issue ? <p role="alert" className="error-text">{issue}</p> : <>
-            <strong>全{count}問中 {requiredCorrect(count, pass)}問正解で合格（{pass}%）</strong>
-            <p>受験ごとにランダムに出題します。学生は合格証PDFを保存し、授業で指定された方法で提出します。</p>
+            <strong>{en ? `Pass with ${requiredCorrect(count, pass)} out of ${count} correct (${pass}%)`
+              : `全${count}問中 ${requiredCorrect(count, pass)}問正解で合格（${pass}%）`}</strong>
+            <p>{t('受験ごとにランダムに出題します。学生は合格証PDFを保存し、授業で指定された方法で提出します。', 'Each attempt draws questions at random. Students who pass download a PDF certificate and submit it as you instruct.')}</p>
           </>}
-          {code ? <Distribution code={code} /> :
-            <button type="button" className="primary-button" disabled={!!issue} onClick={generate}>配布用URLとQRコードを作成</button>}
+          {code ? <Distribution key={language} code={code} /> :
+            <button type="button" className="primary-button" disabled={!!issue} onClick={generate}>{t('配布用URLとQRコードを作成', 'Create link and QR code')}</button>}
         </aside>
       </div>
     </div>
     <div hidden={panel !== 'collect'}>
-      <SubmissionPanel expected={expected} onExpected={setExpected} />
+      <SubmissionPanel expected={expected ?? (code ? assignmentUrl(code, language) : '')} onExpected={setExpected} />
     </div>
   </main>;
 }

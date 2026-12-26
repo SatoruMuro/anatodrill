@@ -9,12 +9,13 @@ AnatoDrill is a browser-based self-study app for memorizing anatomy terminology 
 ### 画面と選択肢の言語
 
 - 全ページの上部で「日本語」「English」を選べます。手動で選んだ言語はブラウザに保存します。リンクに `lang=en` または `lang=ja` がある場合は、その指定を優先して開きます。
-- [Home](https://satorumuro.github.io/anatodrill/?lang=en)、[10-Question Challenge](https://satorumuro.github.io/anatodrill/?challenge=10&lang=en)、[Custom drills](https://satorumuro.github.io/anatodrill/?view=drill&lang=en)、[Today’s review](https://satorumuro.github.io/anatodrill/?view=review&lang=en)、[Study plates](https://satorumuro.github.io/anatodrill/?view=plates&lang=en)、[Question list](https://satorumuro.github.io/anatodrill/?view=questions&lang=en)、[History](https://satorumuro.github.io/anatodrill/?view=history&lang=en)、[Backup](https://satorumuro.github.io/anatodrill/?view=backup&lang=en) は日英両対応です。他のページは英語設定のまま日本語の本文を表示し、英語で案内を出します。
+- [Home](https://satorumuro.github.io/anatodrill/?lang=en)、[10-Question Challenge](https://satorumuro.github.io/anatodrill/?challenge=10&lang=en)、[Custom drills](https://satorumuro.github.io/anatodrill/?view=drill&lang=en)、[Today’s review](https://satorumuro.github.io/anatodrill/?view=review&lang=en)、[Study plates](https://satorumuro.github.io/anatodrill/?view=plates&lang=en)、[Question list](https://satorumuro.github.io/anatodrill/?view=questions&lang=en)、[History](https://satorumuro.github.io/anatodrill/?view=history&lang=en)、[Backup](https://satorumuro.github.io/anatodrill/?view=backup&lang=en)、[Class test](https://satorumuro.github.io/anatodrill/?view=test&lang=en)、[Teacher tools](https://satorumuro.github.io/anatodrill/?teacher=1&lang=en) は日英両対応です。他のページは英語設定のまま日本語の本文を表示し、英語で案内を出します。
 - 10問Challengeの「自動」とカスタムドリルの初期値は、日本語画面では3言語併記、英語画面では英語のみです。カスタムドリルでは画面を切り替えても選択肢の言語は変わりません。苦手・未学習は選択肢の言語ごとに判定し、今日の復習は学習時の言語で出題します。Challengeのランキングは日英共通です。
 - 図版名の英訳は `src/lib/plateTitles.en.ts` に日本語の図版名をキーとして登録します。図版学習の英語表示では、番号を選ぶと英名・ラテン名と該当する設問の英語解説が表示されます。問題一覧では表示言語にかかわらず、日英の図版名、設問、解説のほか、日本語・英語・ラテン語の正答用語で検索できます。
-- 学習記録では、画面の言語を切り替えてもグラフで選択した日付を維持します。授業用テストの出題範囲は画面上で英訳し、合格証PDFや結果ファイルには受験時の記録を使います。バックアップのJSONは日英共通です。復元するとブラウザ内の学習データが置き換わり、画面の言語設定はそのまま残ります。
+- 学習記録では、画面の言語を切り替えてもグラフで選択した日付を維持します。合格証PDFと解答記録は発行時の表示言語で作成します。氏名・学籍番号・選択した解答と正答は受験時の記録を使い、JSON・CSVの形式も維持します。バックアップのJSONは日英共通です。復元するとブラウザ内の学習データが置き換わり、画面の言語設定はそのまま残ります。
+- 授業用テストと教員用ツールを英語で開くと、選択肢の初期値は英語です。英語画面で作成した配布用URLとQRコードには `lang=en` が付きます。表示言語を変えても課題コード、教員指定の選択肢の言語、合格基準、出題順は変わりません。教員は日本語・英語の合格証を一括で照合でき、Excelの見出しと判定は出力時の表示言語に従います。
 - 個別の設問は `src/lib/challengePrompts.en.ts`、解説は `src/lib/challengeNotes.en.ts` に日本語原文をキーとして英訳を登録します。同じ文は共用できます。番号のみの定型設問は自動変換し、語名対応だけの解説は英名・ラテン名で示します。英語の解説は図の読み方や位置関係を中心に簡潔にまとめています。
-- 新しい問題や文言の変更は `npm run build:data` の後、`npx playwright test tests/challenge-language.spec.ts tests/language.spec.ts tests/plates-language.spec.ts tests/history-language.spec.ts` で確認できます。訳の抜けや英語の選択肢の重複があると問題IDが表示されます。
+- 新しい問題や文言の変更は `npm run build:data` の後、`npx playwright test tests/challenge-language.spec.ts tests/language.spec.ts tests/plates-language.spec.ts tests/history-language.spec.ts tests/school-language.spec.ts` で確認できます。訳の抜けや英語の選択肢の重複があると問題IDが表示されます。
 
 ## Tech Stack
 
@@ -46,9 +47,9 @@ The learner question bank contains only illustrated items. Challenge, practice, 
 
 ### Teacher tools
 
-1. Open [課題を作成](https://satorumuro.github.io/anatodrill/?teacher=1). Choose the level, regions, categories, answer language, question count and pass percentage. Check the candidate pool, then create a URL and QR code. Keep the distributed URL so you can compare submissions against it.
+1. Open [Create assignment](https://satorumuro.github.io/anatodrill/?teacher=1&lang=en). Choose the level, regions, categories, answer language, question count and pass percentage. Check the candidate pool, then create a URL and QR code. Keep the distributed URL so you can compare submissions against it.
 2. The student link encodes the settings and an assignment identifier. Every attempt draws a fresh sample of eligible questions. The minimum number correct is the requested percentage rounded up to a whole question. An invalid code or an insufficient pool stops the attempt. Students submit the PDF through the class's usual channel.
-3. Open [合格証を集計](https://satorumuro.github.io/anatodrill/?teacher=collect). Optionally paste the original assignment URL, then select or drop the PDFs. Export the full list and available response details to an Excel workbook before leaving. The collector processes files locally, without uploading or retaining them.
+3. Open [Review certificates](https://satorumuro.github.io/anatodrill/?teacher=collect&lang=en). Optionally paste the original assignment URL, then select or drop the PDFs. Export the full list and available response details to an Excel workbook before leaving. The collector processes files locally, without uploading or retaining them.
 4. Check flagged rows against the submitted files. Shared certificate IDs, identical question sequences and identical responses can all result from legitimate resubmissions or chance. Neither the links nor the PDFs authenticate the participant. The reader expects the original AnatoDrill PDF layout and a consistent ID on every page. Scanned images and older layouts may be unreadable. Summaries with no response sheet are flagged.
 
 ### Sharing a Challenge
@@ -320,6 +321,8 @@ Completed test attempts store the scope ID or assignment code, Japanese title, v
 - PDF certificate, only when passing
 - JSON result record
 - CSV result record
+
+Certificates and answer sheets use the interface language at download time. Reissuing a PDF in a different language preserves the certificate ID, student details and actual answers. The collector accepts both languages together. It retains the printed data and uses the teacher’s interface language for the workbook headings and review notes.
 
 The certificate shows the participant, score, scope, language, date, duration and pass threshold. Every page carries the same certificate ID. New attempts include a response sheet in question order, with the prompt or plate and label, the selected response, the correct answer and the grading decision. The browser saves a snapshot with the attempt so PDFs can be regenerated from history or a restored backup even if the question bank changes. Older attempts without individual answers produce only a summary. The PDF is a browser-generated study record. Its ID is a reference for matching pages and does not authenticate the document.
 

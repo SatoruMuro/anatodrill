@@ -2392,3 +2392,11 @@ html:lang(en) .drill-settings .drill-setup-grid label { min-width: 0; }
   .plate-study-layout .panel, .question-browser-shell .panel, .question-review-card,
   .question-browser-filters, .image-preview-modal, .question-preview-modal { padding: 14px; }
 }
+
+.test-setup .status-line bdi { overflow-wrap: anywhere; }
+html:lang(en) :is(.test-setup, .teacher-card) .level-options {
+  grid-template-columns: 1fr 1.35fr 1.08fr 1fr;
+}
+@media (max-width: 560px), (min-width: 831px) and (max-width: 940px) {
+  html:lang(en) :is(.test-setup, .teacher-card) .level-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

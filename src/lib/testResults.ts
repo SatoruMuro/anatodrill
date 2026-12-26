@@ -1,7 +1,12 @@
 import type {
-  AnatomyImage, AnswerRecord, CertificatePayload, Question, Term, TestAnswer, TestAttempt, TestResultRecord,
+  AnatomyImage, AnswerRecord, CertificatePayload, Question, Term, TestAnswer, TestAttempt, TestResultRecord, TestSet,
 } from '../types/anatodrill';
 import { choiceLanguageModeLabel, termChoiceLabel } from './choiceLanguage';
+import { assignmentTitle, parseAssignment } from './assignment';
+import { englishLevels, type Language } from './language';
+import { difficulties } from './levels';
+import { prompts } from './challengePrompts.en';
+import { plateTitles } from './plateTitles.en';
 
 const RESULT_FIELDS: Array<keyof TestResultRecord> = [
   'appVersion',
@@ -89,19 +94,41 @@ export function snapshotTestAnswer(
   };
 }
 
-export function buildCertificatePayload(attempt: TestAttempt): CertificatePayload {
+export function englishTestTitle(attempt: TestAttempt, set?: TestSet) {
+  const id = attempt.testSetId;
+  if (id === 'all_range') return 'All levels';
+  if (id.startsWith('levels-')) {
+    const selected = id.split('-').slice(1);
+    const names = difficulties.filter(d => selected.includes(d)).map(d => englishLevels[d]);
+    if (names.length && names.length === selected.length) return names.join(', ');
+  }
+  const assignment = parseAssignment(id);
+  if (assignment) return assignmentTitle(assignment, 'en');
+  return set?.titleEn || attempt.testSetTitleJa;
+}
+
+// Use the saved caption and prompt, even if the live question has since changed.
+export function englishCertificateQuestion(question: string) {
+  return question.split('\n').map(line => plateTitles[line] ?? prompts[line] ??
+    line.replace(/^図中の番号 (\d+)$/, 'Label $1')).join('\n');
+}
+
+export function buildCertificatePayload(attempt: TestAttempt, language: Language = 'ja', set?: TestSet): CertificatePayload {
   return {
     certificateId: attempt.certificateId,
-    answers: attempt.answers,
+    language,
+    answers: language === 'en' ? attempt.answers?.map(a => ({
+      ...a, question: englishCertificateQuestion(a.question),
+    })) : attempt.answers,
     durationSeconds: attempt.durationSeconds,
     participant: {
       name: attempt.name,
       studentId: attempt.studentId,
     },
     testSetId: attempt.testSetId,
-    testSetTitleJa: attempt.testSetTitleJa,
+    testSetTitle: language === 'en' ? englishTestTitle(attempt, set) : attempt.testSetTitleJa,
     testSetVersion: attempt.testSetVersion,
-    choiceLanguageLabel: choiceLanguageModeLabel(attempt.choiceLanguageMode),
+    choiceLanguageLabel: choiceLanguageModeLabel(attempt.choiceLanguageMode, language),
     completedAt: attempt.completedAt,
     total: attempt.total,
     correct: attempt.correct,

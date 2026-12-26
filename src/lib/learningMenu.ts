@@ -21,7 +21,8 @@ export const editorTabs: Item[] = [...tabs, { key: 'label_editor', label: ['ãƒ©ã
 
 export function hasEnglishContent(view: ViewKey) {
   return view === 'home' || view === 'challenge' || view === 'drill' || view === 'review' ||
-    view === 'plates' || view === 'questions' || view === 'history' || view === 'backup';
+    view === 'plates' || view === 'questions' || view === 'history' || view === 'backup' ||
+    view === 'test' || view === 'teacher';
 }
 
 export function pageTitle(view: ViewKey) {

@@ -206,7 +206,8 @@ export interface CertificatePayload {
   certificateId: string;
   participant: TestParticipant;
   testSetId: string;
-  testSetTitleJa: string;
+  testSetTitle: string;
+  language: 'ja' | 'en';
   testSetVersion: string;
   choiceLanguageLabel: string;
   completedAt: string;

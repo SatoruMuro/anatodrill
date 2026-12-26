@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import type { CertificatePayload } from '../types/anatodrill';
+import { certificateText } from './certificateText';
 import { APP_NAME } from './constants';
 import { formatDateTime, formatDuration } from './dates';
 
@@ -60,8 +61,11 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
   const boldStyle = await registerJapaneseFonts(doc);
   const right = doc.internal.pageSize.getWidth() - 36;
   const width = right - 36;
-  const { participant, answers, total, correct, score } = payload;
-  doc.setProperties({ title: APP_NAME + ' 合格証 ' + payload.certificateId });
+  const { participant, answers, total, correct, score, language } = payload;
+  const en = language === 'en';
+  const text = certificateText[language];
+  const fields = text.fields;
+  doc.setProperties({ title: APP_NAME + ' ' + text.title + ' ' + payload.certificateId });
 
   function font(size: number, color = ink, bold = false) {
     doc.setFont(JAPANESE_FONT_FAMILY, bold ? boldStyle : 'normal');
@@ -82,14 +86,16 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
   }
 
   const assigned = payload.testSetId.startsWith('A1-');
-  const shortTitle = assigned ? '指定課題 ' + payload.testSetId.split('-')[1] : payload.testSetTitleJa;
-  header('合格証', answers ? '解剖学用語　／　授業用テスト' : '解剖学用語　／　セルフチェックテスト');
+  const shortTitle = assigned ? (en ? 'Assignment ' : '指定課題 ') + payload.testSetId.split('-')[1] : payload.testSetTitle;
+  header(text.title, en ? (answers ? 'Anatomy terminology / Class test' : 'Anatomy terminology / Self-test')
+    : answers ? '解剖学用語　／　授業用テスト' : '解剖学用語　／　セルフチェックテスト');
   font(11, muted);
-  doc.text('以下の受験者は、記載のテストで合格基準に達しました。', 36, 119);
+  doc.text(en ? 'The student named below met the passing score for this test.'
+    : '以下の受験者は、記載のテストで合格基準に達しました。', 36, 119);
   doc.setFillColor(pale).roundedRect(36, 145, width, 90, 6, 6, 'F');
   const summary = [
-    ['得点', score + '%'], ['正答数', correct + ' / ' + total + ' 問'],
-    ['合格基準', payload.passingScore + '%'], ['判定', '合格'],
+    [en ? 'Score' : '得点', score + '%'], [en ? 'Correct' : '正答数', correct + ' / ' + total + (en ? '' : ' 問')],
+    [en ? 'Pass mark' : '合格基準', payload.passingScore + '%'], [en ? 'Result' : '判定', text.passed],
   ];
   summary.forEach(([title, value], i) => {
     const x = 36 + width * (i + 0.5) / summary.length;
@@ -100,15 +106,16 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
   });
 
   const details = [
-    ['氏名', participant.name],
-    ['学籍番号', participant.studentId || 'なし'],
-    ['テスト', payload.testSetTitleJa],
-    ['選択肢の言語', payload.choiceLanguageLabel],
-    ['完了日時', formatDateTime(payload.completedAt)],
-    ['所要時間', formatDuration(payload.durationSeconds)],
-    [assigned ? '課題コード・版' : '出題範囲ID・版', payload.testSetId + '  /  ' + payload.testSetVersion],
-    ['アプリの版', APP_NAME + '  v' + payload.appVersion],
-    ['解答記録', answers ? '全' + answers.length + '問（次ページ以降）' : '個別の解答記録なし'],
+    [fields.name, participant.name],
+    [fields.studentId, participant.studentId || text.noId],
+    [fields.test, payload.testSetTitle],
+    [fields.language, payload.choiceLanguageLabel],
+    [fields.completed, formatDateTime(payload.completedAt, language).replace(/\u202f/g, ' ')],
+    [fields.duration, formatDuration(payload.durationSeconds, language)],
+    [assigned ? fields.assignment : fields.testId, payload.testSetId + '  /  ' + payload.testSetVersion],
+    [fields.app, APP_NAME + '  v' + payload.appVersion],
+    [fields.answers, en ? (answers ? 'See the following pages' : 'Individual answers unavailable')
+      : answers ? '全' + answers.length + '問（次ページ以降）' : '個別の解答記録なし'],
   ];
   let y = 266;
   for (const [label, value] of details) {
@@ -117,7 +124,7 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
     const height = 42 + (lines.length - 1) * 16;
     if (y + height > 707) {
       doc.addPage();
-      header('合格証（続き）', shortTitle);
+      header(text.continued, shortTitle);
       y = 119;
     }
     line(y);
@@ -129,7 +136,8 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
   }
   line(y);
   font(9.5, muted);
-  doc.text('この合格証は受験者のブラウザで作成した学習記録です。大学等が発行する公式の成績証明書ではありません。', 36, y + 35,
+  doc.text(en ? 'This study record was generated in the student’s browser. It is not an official academic transcript.'
+    : 'この合格証は受験者のブラウザで作成した学習記録です。大学等が発行する公式の成績証明書ではありません。', 36, y + 35,
     { maxWidth: width, lineHeightFactor: 1.5 });
 
   if (answers?.length) {
@@ -153,16 +161,16 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
       const height = Math.max(38, 6 + Math.max(...cells.map(cell => cell.length)) * lineHeight);
       if (i === 0 || rows === 15 || y + height > 777) {
         doc.addPage();
-        header('解答記録', shortTitle + '　／　' + payload.choiceLanguageLabel);
+        header(text.sheet, shortTitle + (en ? ' · ' : '　／　') + payload.choiceLanguageLabel);
         font(10, muted);
-        doc.text(correct + ' / ' + total + ' 問正解　　' + score + '%', right, 90, { align: 'right' });
+        doc.text(correct + ' / ' + total + (en ? ' correct     ' : ' 問正解　　') + score + '%', right, 90, { align: 'right' });
         doc.setFillColor(pine).rect(36, 110, width, 26, 'F');
         font(9, '#FFFFFF', true);
         doc.text('No.', 42, 127);
-        doc.text('設問・図版', cellX[0], 127);
-        doc.text('受験者の解答', cellX[1], 127);
-        doc.text('正答', cellX[2], 127);
-        doc.text('判定', 536, 127, { align: 'center' });
+        doc.text(en ? 'Question / plate' : '設問・図版', cellX[0], 127);
+        doc.text(en ? 'Your answer' : '受験者の解答', cellX[1], 127);
+        doc.text(en ? 'Correct answer' : '正答', cellX[2], 127);
+        doc.text(en ? 'Result' : '判定', 536, 127, { align: 'center' });
         y = 136;
         rows = 0;
       }
@@ -176,8 +184,8 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
         font(size, j === 1 && !record.correct ? brick : ink);
         doc.text(lines, cellX[j], center - (lines.length - 1) * lineHeight / 2, { lineHeightFactor: lineHeight / size });
       });
-      font(9, record.correct ? pine : brick, true);
-      doc.text(record.correct ? '正解' : '不正解', 536, center, { align: 'center' });
+      font(en ? 8 : 9, record.correct ? pine : brick, true);
+      doc.text(record.correct ? text.correct : text.incorrect, 536, center, { align: 'center' });
       y += height;
       line(y);
       rows++;
@@ -189,7 +197,7 @@ export async function generateCertificatePdf(payload: CertificatePayload): Promi
     doc.setPage(i);
     line(789);
     font(9, pine, true);
-    doc.text('証明書ID　' + payload.certificateId, 36, 808);
+    doc.text(text.id + (en ? '  ' : '　') + payload.certificateId, 36, 808);
     font(9, muted);
     doc.text(i + ' / ' + pages, right, 808, { align: 'right' });
   }

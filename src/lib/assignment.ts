@@ -78,9 +78,10 @@ export function parseAssignment(code: string): Assignment | null {
   return assignmentCode(config, id) === code ? config : null;
 }
 
-export function assignmentUrl(code: string) {
+export function assignmentUrl(code: string, language: Language = 'ja') {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin);
   url.searchParams.set('test', code);
+  if (language === 'en') url.searchParams.set('lang', language);
   return url.href;
 }
 

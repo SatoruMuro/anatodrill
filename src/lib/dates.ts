@@ -46,8 +46,8 @@ export function formatDateTime(value: string | Date, language: Language = 'ja'):
   }).format(date);
 }
 
-export function formatDuration(seconds: number): string {
+export function formatDuration(seconds: number, language: Language = 'ja'): string {
   const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${mins}分${secs.toString().padStart(2, '0')}秒`;
+  const secs = (seconds % 60).toString().padStart(2, '0');
+  return language === 'en' ? `${mins} min ${secs} s` : `${mins}分${secs}秒`;
 }

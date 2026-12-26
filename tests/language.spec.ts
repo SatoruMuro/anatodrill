@@ -44,18 +44,17 @@ test('shared switch honors existing settings, explicit links and browser history
   await expect(language(page, 'English')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('Japanese content keeps the English header and the switch on every page', async ({page}) => {
+test('class and teacher pages use English, image credits keep the language switch', async ({page}) => {
   await page.goto('./?lang=en');
   await tab(page, 'Class test').click();
   await expect(tab(page, 'Class test')).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('.language-notice')).toBeVisible();
-  await expect(language(page, 'English')).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.japanese-content main')).toBeVisible();
-  for (const name of ['Image credits', 'Teacher tools']) {
+  await expect(page.locator('.language-notice')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Class test',exact:true})).toBeVisible();
+  for (const name of ['Teacher tools', 'Image credits']) {
     await tab(page, 'Home').click();
     await page.locator('footer').getByText(name, {exact:false}).click();
     await expect(page).toHaveTitle('AnatoDrill | ' + name);
-    await expect(page.locator('.language-notice')).toBeVisible();
+    await expect(page.locator('.language-notice')).toHaveCount(name === 'Image credits' ? 1 : 0);
     await expect(language(page, 'English')).toHaveAttribute('aria-pressed','true');
   }
   await tab(page, 'Today’s review').click();

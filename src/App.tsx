@@ -48,7 +48,7 @@ function initialView(): ViewKey {
   // A shared URL may open a practice session directly. In-app practice
   // keeps the original entry point on reload, including Challenge links.
   return page === 'history' || page === 'backup' || page === 'questions' ||
-    page === 'drill' || page === 'review' || page === 'plates' ? page : 'home';
+    page === 'drill' || page === 'review' || page === 'plates' || page === 'test' ? page : 'home';
 }
 
 export function App() {
@@ -228,24 +228,24 @@ export function App() {
         <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
           onHistory={() => navigate('history')} />
       ) : null}
+      {view === 'teacher' && (
+        <Suspense fallback={<p className="page-shell">{language === 'en' ? 'Loading teacher tools…' : '教員用ツールを読み込み中…'}</p>}>
+          <TeacherTools questions={questions} terms={termsById} collect={teacher === 'collect'} />
+        </Suspense>
+      )}
+      {view === 'test' ? (
+        <TestMode
+          code={assignment}
+          questions={questions}
+          termsById={termsById}
+          imagesById={imagesById}
+          onRecordAnswer={recordAnswer}
+          onSaveAttempt={saveAttempt}
+        />
+      ) : null}
       {japaneseOnly && (
         <InterfaceLanguage.Provider value="ja">
           <div lang="ja" className="japanese-content">
-            {view === 'teacher' && (
-              <Suspense fallback={<p className="page-shell">教員用ツールを読み込み中…</p>}>
-                <TeacherTools questions={questions} terms={termsById} collect={teacher === 'collect'} />
-              </Suspense>
-            )}
-            {view === 'test' ? (
-              <TestMode
-                code={assignment}
-                questions={questions}
-                termsById={termsById}
-                imagesById={imagesById}
-                onRecordAnswer={recordAnswer}
-                onSaveAttempt={saveAttempt}
-              />
-            ) : null}
             {view === 'credits' ? <ImageCredits images={images} /> : null}
             {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}
           </div>
