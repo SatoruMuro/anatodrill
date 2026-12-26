@@ -845,7 +845,7 @@ pdf_kaibo3_1_0f9c0cfd13,肋骨1-12,,,bone,general,pdf_reference_terms,kaibo3_1.p
 pdf_kaibo3_1_75fe6e601a,真肋1-7,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_7e92cea525,仮肋8-12,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_36fdeafdd2,浮遊肋11-12,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
-pdf_kaibo3_1_e83c25c6d3,肋軟骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
+pdf_kaibo3_1_e83c25c6d3,肋軟骨,costal cartilage,cartilago costalis,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_4bd1d8ae36,肋硬骨,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_d8d9b86a8e,肋骨頭,,,bone,general,pdf_reference_terms,kaibo3_1.pdf から追加した解剖学用語です。
 pdf_kaibo3_1_df2dc8b211,肋骨頭関節面,articular facet of head of rib,facies articularis capitis costae,bone,thorax,basic_trunk,肋骨頭で胸椎の椎体と向き合います。
@@ -2383,16 +2383,16 @@ pdf_kaibo5_9a53dd08dd,臼結節,,,viscera,general,pdf_reference_terms,kaibo5.pdf
 pdf_kaibo5_62c5e25d71,咬合面曲線,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_ec45c64681,上歯列弓,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_fde9358fb0,下歯列弓,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_cefd258b99,切歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_9a8489e2e6,犬歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_1dcf80f035,小臼歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_606ccbf0db,大臼歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_cefd258b99,切歯,incisor tooth,dens incisivus,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_9a8489e2e6,犬歯,canine tooth,dens caninus,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_1dcf80f035,小臼歯,premolar tooth,dens premolaris,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_606ccbf0db,大臼歯,molar tooth,dens molaris,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_ab9fd9f28b,智歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_2b6164d0a2,第三,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_517ca71807,乳歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_559a9fc389,永久歯,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_d4f2860b06,歯鮎,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
-pdf_kaibo5_221a718b20,舌,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
+pdf_kaibo5_221a718b20,舌,tongue,lingua,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_2112ce702f,舌尖,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_7067207b9d,舌体,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
 pdf_kaibo5_2e42533306,舌根,,,viscera,general,pdf_reference_terms,kaibo5.pdf から追加した解剖学用語です。
@@ -3518,7 +3518,7 @@ pdf_kaibo6_19db56edf5,前室間溝,,,vascular,general,pdf_reference_terms,kaibo6
 pdf_kaibo6_ab8147ecfb,後室間溝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_f697dfd5d6,冠状溝,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_9791fa4792,右・左心室,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
-pdf_kaibo6_bfdfac4090,心室中隔,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
+pdf_kaibo6_bfdfac4090,心室中隔,interventricular septum,septum interventriculare,heart,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_7f5e5e5316,筋性部,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_fa0aa9d047,膜性部,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
 pdf_kaibo6_188bb20777,房室中隔,,,vascular,general,pdf_reference_terms,kaibo6.pdf から追加した解剖学用語です。
@@ -5076,7 +5076,7 @@ pdf_kaibo7_1c2e5fc9cb,脊髄前庭路,,,nervous system,general,pdf_reference_ter
 pdf_kaibo7_62c247404a,脊髄前庭,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_0e3b4f87e8,神経核路,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_addb97b034,三叉神経脊髄路,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
-pdf_kaibo7_eb8a770228,後索,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
+pdf_kaibo7_eb8a770228,後索,posterior funiculus,funiculus posterior,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_1de7e4769b,後索固有束,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_df86f75fa5,中隔縁束,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
 pdf_kaibo7_a12f735b37,束間束,,,nervous system,general,pdf_reference_terms,kaibo7.pdf から追加した解剖学用語です。
@@ -7232,7 +7232,7 @@ pdf_kaibo8_7b713eef31,軟骨性外耳道,,,sensory organ,general,pdf_reference_t
 pdf_kaibo8_19ddd70936,外耳道軟骨,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_6b2e7ddcb1,外耳道軟骨切,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_a4c358a041,耳珠板,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_82b4f99e70,耳介,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_82b4f99e70,耳介,auricle,auricula,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_4c52da57a7,耳垂,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_c290921941,耳輪,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_1247fdeafc,耳輪脚,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
@@ -7302,7 +7302,7 @@ pdf_kaibo8_09dc054c6a,脂肪層,,,sensory organ,general,pdf_reference_terms,kaib
 pdf_kaibo8_b1172c84b5,生毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_12f43c9edd,頭毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_5c77079d7e,眉毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
-pdf_kaibo8_6ee7fe1845,睫毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
+pdf_kaibo8_6ee7fe1845,睫毛,eyelashes,cilia,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_bdccd16f0e,須毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_45c1db47d8,耳毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。
 pdf_kaibo8_eb8af89490,鼻毛,,,sensory organ,general,pdf_reference_terms,kaibo8.pdf から追加した解剖学用語です。

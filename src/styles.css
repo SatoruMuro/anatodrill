@@ -1574,6 +1574,14 @@ button.plate-marker {
   width: min(860px, 100%);
 }
 
+.question-preview-modal .modal-heading .muted {
+  overflow-wrap: anywhere;
+}
+
+.question-preview-modal .modal-heading button {
+  flex-shrink: 0;
+}
+
 .large-preview-image {
   display: block;
   width: 100%;

@@ -159,3 +159,13 @@ test('legacy progress migrates conservatively without deleting v1 data', async (
   expect(stored.current.progress['trilingual::text::scapula'].correctCount).toBe(3);
   expect(stored.current.progress['trilingual::image::scapula']).toBeUndefined();
 });
+
+test('long question IDs wrap without hiding the close button on mobile', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 700});
+  await page.goto('./?view=questions');
+  await page.getByLabel('検索').fill('q_gray_single_gray111_vertebral_column_plate');
+  await page.getByRole('button', {name: 'この問題を試す'}).click();
+  const modal = page.locator('.question-preview-modal');
+  await expect(modal.locator('.modal-heading button')).toBeInViewport();
+  expect(await modal.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
