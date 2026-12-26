@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnatomyImage, ImagePlateLabel, Question, Term } from '../types/anatodrill';
+import { useLanguage } from '../lib/language';
+import { englishExplanation } from '../lib/challengeContent';
+import { plateTitle } from '../lib/plateContent';
 import { detailLabel } from '../lib/questions';
 import { REGION_OPTIONS } from '../lib/drill';
 import { ImagePlate } from './ImagePlate';
@@ -11,6 +14,7 @@ interface PlateStudyProps {
 }
 
 export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
+  const { language, en, t } = useLanguage();
   const plates = useMemo(() => images.filter((image) => image.labels.length > 0), [images]);
   const [selectedPlateId, setSelectedPlateId] = useState(plates[0]?.id ?? '');
   const [selectedLabel, setSelectedLabel] = useState<ImagePlateLabel | null>(null);
@@ -18,10 +22,12 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
   const selectedTerm = selectedLabel ? termsById.get(selectedLabel.termId) : undefined;
   const platePanel = useRef<HTMLElement>(null);
   const [nearby, setNearby] = useState<ImagePlateLabel[]>([]);
-  const explanation = selectedLabel && questions.find(q =>
+  const matchedQuestion = selectedLabel && questions.find(q =>
     q.imageId === selectedPlateId && q.targetLabel === selectedLabel.label &&
     q.answerTermId === selectedLabel.termId
-  )?.explanation;
+  );
+  const explanation = matchedQuestion?.explanation;
+  const englishNote = en && matchedQuestion && englishExplanation(matchedQuestion, selectedTerm);
 
   // Keep the reviewed points fixed. A separate button reaches each overlapping hit target.
   useEffect(() => {
@@ -43,8 +49,8 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
     return (
       <main className="page-shell">
         <section className="empty-state">
-          <h2>利用できる番号付き図版がありません</h2>
-          <p>images.json に labels を持つ image plate を追加してください。</p>
+          <h2>{t('利用できる番号付き図版がありません', 'No numbered plates available')}</h2>
+          <p>{t('番号付きの図版を追加してください。', 'Add a plate with numbered labels to begin.')}</p>
         </section>
       </main>
     );
@@ -54,11 +60,11 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
     <main className="page-shell">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">Image plate study</p>
-          <h2>図版学習</h2>
+          <p className="eyebrow">{t('Image plate study', 'Anatomy atlas')}</p>
+          <h2>{t('図版学習', 'Study plates')}</h2>
         </div>
         <label className="compact-select">
-          図版
+          {t('図版', 'Plate')}
           <select
             value={selectedPlateId}
             onChange={(event) => {
@@ -70,8 +76,8 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
             {REGION_OPTIONS.filter(group => group.value !== 'all').map(group => {
               const entries = plates.filter(plate => (plate.region || 'general') === group.value);
               return entries.length ? (
-                <optgroup key={group.value} label={group.label}>
-                  {entries.map(plate => <option key={plate.id} value={plate.id}>{plate.title}</option>)}
+                <optgroup key={group.value} label={t(group.label, group.englishLabel)}>
+                  {entries.map(plate => <option key={plate.id} value={plate.id}>{plateTitle(plate, language)}</option>)}
                 </optgroup>
               ) : null;
             })}
@@ -81,6 +87,7 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
 
       <section className="content-grid plate-study-layout">
         <article className="panel" ref={platePanel}>
+          {en && <p className="plate-caption">{plateTitle(selectedPlate, language)}</p>}
           <ImagePlate
             image={selectedPlate}
             selectedLabel={selectedLabel?.label}
@@ -89,10 +96,10 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
         </article>
 
         <article className="panel term-reveal-panel">
-          <h3>番号ラベル</h3>
+          <h3>{t('番号ラベル', 'Numbered labels')}</h3>
           {nearby.length > 0 && (
-            <div role="group" aria-label="近い番号を選ぶ">
-              <p className="muted">図で重なる番号は、ここからも選べます。</p>
+            <div role="group" aria-label={t('近い番号を選ぶ', 'Select a nearby label')}>
+              <p className="muted">{t('図で重なる番号は、ここからも選べます。', 'If labels overlap, select a number here.')}</p>
               <div className="button-row">
                 {nearby.map(point => (
                   <button key={point.label} type="button"
@@ -105,16 +112,26 @@ export function PlateStudy({ images, termsById, questions }: PlateStudyProps) {
             </div>
           )}
           {selectedLabel && selectedTerm ? (
-            <div className="term-detail">
+            <div className="term-detail" aria-live="polite">
               <span className="large-label">{selectedLabel.label}</span>
-              <h4>{detailLabel(selectedTerm)}</h4>
-              {selectedTerm.english && selectedTerm.latin
-                ? <p>{explanation && !explanation.startsWith('番号') ? explanation : selectedTerm.explanation}</p>
-                : <p className="muted">日本語のみ登録済みです。現在は図版学習で確認できます。</p>}
-              {selectedLabel.note && selectedLabel.note !== selectedTerm.japanese ? <p className="muted">Note: {selectedLabel.note}</p> : null}
+              {en ? (
+                <>
+                  <h4>{selectedTerm.english || <span lang="ja">{selectedTerm.japanese}</span>}</h4>
+                  {selectedTerm.latin && <p className="term-latin">Latin · <i lang="la">{selectedTerm.latin}</i></p>}
+                  {englishNote && <p>{englishNote}</p>}
+                </>
+              ) : (
+                <>
+                  <h4>{detailLabel(selectedTerm)}</h4>
+                  {selectedTerm.english && selectedTerm.latin
+                    ? <p>{explanation && !explanation.startsWith('番号') ? explanation : selectedTerm.explanation}</p>
+                    : <p className="muted">日本語のみ登録済みです。現在は図版学習で確認できます。</p>}
+                  {selectedLabel.note && selectedLabel.note !== selectedTerm.japanese ? <p className="muted">Note: {selectedLabel.note}</p> : null}
+                </>
+              )}
             </div>
           ) : (
-            <p className="muted">図中の番号をタップすると用語が表示されます。</p>
+            <p className="muted">{t('図中の番号をタップすると用語が表示されます。', 'Select a number on the plate to see the English and Latin names.')}</p>
           )}
         </article>
       </section>

@@ -85,7 +85,7 @@ export function Home({level, onLevelChange, bank, questions, data, reviewCount, 
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           onNavigate('questions');
-        }}>{t('問題一覧', 'Question list (JA)')}</a>
+        }}>{t('問題一覧', 'Question list')}</a>
         <a className="teacher-link" href={en ? '?teacher=1&lang=en' : '?teacher=1'}>{t('教員用ツール', 'Teacher tools (JA)')}</a>
         <button type="button" onClick={()=>onNavigate('credits')}>{t('画像クレジット', 'Image credits (JA)')}</button>
         <span>v{APP_VERSION}</span>

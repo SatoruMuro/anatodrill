@@ -46,14 +46,14 @@ test('shared switch honors existing settings, explicit links and browser history
 
 test('Japanese content keeps the English header and the switch on every page', async ({page}) => {
   await page.goto('./?lang=en');
-  for (const name of ['Study plates', 'Class test', 'History', 'Backup']) {
+  for (const name of ['Class test', 'History', 'Backup']) {
     await tab(page, name).click();
     await expect(tab(page, name)).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.language-notice')).toBeVisible();
     await expect(language(page, 'English')).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.japanese-content main')).toBeVisible();
   }
-  for (const name of ['Image credits', 'Question list', 'Teacher tools']) {
+  for (const name of ['Image credits', 'Teacher tools']) {
     await tab(page, 'Home').click();
     await page.locator('footer').getByText(name, {exact:false}).click();
     await expect(page).toHaveTitle('AnatoDrill | ' + name);

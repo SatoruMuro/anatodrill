@@ -20,7 +20,8 @@ export const tabs: Item[] = [
 export const editorTabs: Item[] = [...tabs, { key: 'label_editor', label: ['ラベル作成', 'Label editor'] }];
 
 export function hasEnglishContent(view: ViewKey) {
-  return view === 'home' || view === 'challenge' || view === 'drill' || view === 'review';
+  return view === 'home' || view === 'challenge' || view === 'drill' || view === 'review' ||
+    view === 'plates' || view === 'questions';
 }
 
 export function pageTitle(view: ViewKey) {

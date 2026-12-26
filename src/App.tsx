@@ -48,7 +48,7 @@ function initialView(): ViewKey {
   // A shared URL may open a practice session directly. In-app practice
   // keeps the original entry point on reload, including Challenge links.
   return page === 'history' || page === 'backup' || page === 'questions' ||
-    page === 'drill' || page === 'review' ? page : 'home';
+    page === 'drill' || page === 'review' || page === 'plates' ? page : 'home';
 }
 
 export function App() {
@@ -216,6 +216,10 @@ export function App() {
           onRecordAnswer={recordAnswer}
         />
       ) : null}
+      {view === 'questions' ? (
+        <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
+      ) : null}
+      {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
       {japaneseOnly && (
         <InterfaceLanguage.Provider value="ja">
           <div lang="ja" className="japanese-content">
@@ -234,10 +238,6 @@ export function App() {
                 onSaveAttempt={saveAttempt}
               />
             ) : null}
-            {view === 'questions' ? (
-              <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
-            ) : null}
-            {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
             {view === 'history' ? (
               <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
                 testSets={testSets} onBackup={() => navigate('backup')} />

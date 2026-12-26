@@ -1,3 +1,4 @@
+import { plateTitle } from '../lib/plateContent';
 import { useLanguage } from '../lib/language';
 import type { AnatomyImage, ImagePlateLabel } from '../types/anatodrill';
 import { assetUrl } from '../lib/questions';
@@ -14,12 +15,12 @@ interface ImagePlateProps {
 }
 
 export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const labels = targetOnly ? image.labels.filter(label => label.label === activeLabel) : image.labels;
   return (
     <div className="plate-viewer">
-      <img src={assetUrl(image.file)} alt={altText ?? image.title} loading={lazy ? 'lazy' : 'eager'} />
-      <div className="plate-marker-layer" aria-label={targetOnly ? t('出題位置', 'Target') : '番号付き解剖図ラベル'}>
+      <img src={assetUrl(image.file)} alt={altText ?? plateTitle(image, language)} loading={lazy ? 'lazy' : 'eager'} />
+      <div className="plate-marker-layer" aria-label={targetOnly ? t('出題位置', 'Target') : t('番号付き解剖図ラベル', 'Numbered labels')}>
         {labels.map((label) => {
           const isActive = label.label === activeLabel;
           const isSelected = label.label === selectedLabel;
@@ -37,8 +38,9 @@ export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel
                 style={{ left: `${label.x * 100}%`, top: `${label.y * 100}%` }}
                 data-normalized-x={label.x}
                 data-normalized-y={label.y}
+                aria-pressed={isSelected}
                 onClick={() => onSelectLabel(label)}
-                aria-label={`ラベル ${label.label}`}
+                aria-label={`${t('ラベル', 'Label')} ${label.label}`}
               >
                 <span className="plate-marker-visual">{label.label}</span>
               </button>
@@ -53,7 +55,7 @@ export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel
               data-normalized-x={label.x}
               data-normalized-y={label.y}
               role={targetOnly ? 'img' : undefined}
-              aria-label={targetOnly ? t('出題位置を示す丸', 'Target circle') : `ラベル ${label.label}`}
+              aria-label={targetOnly ? t('出題位置を示す丸', 'Target circle') : `${t('ラベル', 'Label')} ${label.label}`}
             >
               <span className={targetOnly ? 'plate-marker-visual target-ring' : 'plate-marker-visual'}>
                 {targetOnly ? null : label.label}
