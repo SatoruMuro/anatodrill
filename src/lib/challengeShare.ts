@@ -6,8 +6,8 @@ const challengeUrl = (level: ChallengeLevel, lang: Language = 'ja') => `${ANATOD
 export const ANATODRILL_SHARE_HASHTAG = '#AnatoDrill';
 
 const SHARE_CARD_SIZE = 1080;
-const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif';
-// Preload the header mark so native sharing stays in the original tap handler.
+const SHARE_CARD_FONT = 'system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Noto Sans CJK JP", sans-serif';
+// Load the logo while the learner is answering the challenge.
 const brandMark = new Image();
 brandMark.src = `${import.meta.env.BASE_URL}anatodrill.svg`;
 
@@ -69,7 +69,7 @@ function dataUrlToFile(dataUrl: string, fileName: string): File {
   return new File([bytes], fileName, { type: 'image/png' });
 }
 
-export function createChallengeShareCard(correct: number, level: ChallengeLevel, lang: Language = 'ja'): File {
+export function createChallengeShareCard(correct: number, level: ChallengeLevel, lang: Language = 'ja') {
   const en = lang === 'en';
   const canvas = document.createElement('canvas');
   canvas.width = SHARE_CARD_SIZE;
@@ -141,10 +141,9 @@ export function createChallengeShareCard(correct: number, level: ChallengeLevel,
   context.fillText(challengeUrl(level, lang), 540, 927, 830);
   context.fillText(ANATODRILL_SHARE_HASHTAG, 540, 967);
 
-  return dataUrlToFile(
-    canvas.toDataURL('image/png'),
-    `AnatoDrill-Challenge-${correct}-of-10.png`,
-  );
+  const src = canvas.toDataURL('image/png');
+  if (!src.startsWith('data:image/png;base64,')) throw new Error('PNG export failed');
+  return { src, file: dataUrlToFile(src, `AnatoDrill-Challenge-${correct}-of-10.png`) };
 }
 
 export function downloadChallengeShareCard(file: File): void {

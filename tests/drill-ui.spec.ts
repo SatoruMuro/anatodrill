@@ -56,7 +56,12 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
   await expect(page.getByText('10問Challenge complete')).toBeVisible();
   await expect(page.locator('.challenge-score')).toContainText('/ 10');
   await expect(page.getByRole('button', { name: 'もう一度10問Challenge' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Xで結果をシェア' })).toBeVisible();
+  const share = page.getByRole('button', { name: '画像付きでシェア', exact: true });
+  const panel = page.locator('.challenge-share-panel');
+  await expect(panel.getByRole('button').first()).toHaveAccessibleName('画像付きでシェア');
+  await expect(share).toHaveClass(/primary-button/);
+  await expect(panel.locator('img')).toHaveJSProperty('naturalWidth', 1080);
+  await expect(panel.locator('img')).toHaveJSProperty('naturalHeight', 1080);
   const score = await page.locator('.challenge-score strong').innerText();
   const preview = page.locator('.share-text-preview pre');
   const text = await preview.innerText();
@@ -72,6 +77,8 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
     page.waitForEvent('download'), page.getByRole('button', { name: '結果画像を保存' }).click(),
   ]);
   expect(download.suggestedFilename()).toBe(`AnatoDrill-Challenge-${score}-of-10.png`);
+  const png = readFileSync(await download.path());
+  expect(await panel.locator('img').getAttribute('src') === 'data:image/png;base64,' + png.toString('base64')).toBe(true);
   if (process.env.CERT_QA) await download.saveAs('../challenge.png');
 
   await page.evaluate(() => {
@@ -79,17 +86,29 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
     Object.defineProperty(navigator, 'clipboard', {
       value: {writeText: async (value: string) => { document.body.dataset.copied = value; }},
     });
-    Object.defineProperty(navigator, 'canShare', { value: () => true });
+    Object.defineProperty(navigator, 'canShare', {
+      value: ({ files }: ShareData) => files?.length === 1 && files[0].type === 'image/png',
+    });
     Object.defineProperty(navigator, 'share', {
       value: async ({ text, files }: ShareData) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.body.dataset.matchesPreview = String(reader.result === document.querySelector<HTMLImageElement>('.share-card-preview')?.src);
+        };
+        reader.readAsDataURL(files![0]);
         document.body.dataset.shared = JSON.stringify([text, files?.[0].name, files?.[0].type]);
       },
     });
   });
-  for (const name of ['Xで結果をシェア', 'Threads']) {
+  await share.click();
+  await expect(page.locator('body')).toHaveAttribute('data-shared',
+    JSON.stringify([text, download.suggestedFilename(), 'image/png']));
+  await expect(page.locator('body')).toHaveAttribute('data-matches-preview', 'true');
+  expect(await page.locator('body').getAttribute('data-url')).toBeNull();
+  for (const name of ['X 本文のみ', 'Threads 本文のみ']) {
     await page.getByRole('button', { name, exact: true }).click();
     const url = new URL(await page.locator('body').getAttribute('data-url') ?? '');
-    expect(url.hostname).toBe(name === 'Threads' ? 'www.threads.com' : 'x.com');
+    expect(url.hostname).toBe(name.startsWith('Threads') ? 'www.threads.com' : 'x.com');
     expect(url.searchParams.get('text')).toBe(text);
   }
   await page.getByRole('button', { name: '本文をコピー' }).click();

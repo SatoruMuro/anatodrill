@@ -37,7 +37,7 @@ test('class test records the selected choices, survives backup and reissues an u
   }
   await expect(page.getByRole('heading', { name: '合格', exact: true })).toBeVisible();
   await expect(page.locator('.score-display')).toHaveText('80%');
-  await expect(page.locator('.sns-share-button')).toHaveCount(0);
+  await expect(page.locator('.challenge-share-panel, .sns-share-button, .share-image-button')).toHaveCount(0);
   const attempt = await savedAttempt(page);
   expect(attempt.answers).toHaveLength(30);
   expect(attempt.answers).toMatchObject(responses);
@@ -94,6 +94,6 @@ test('a failed class test offers neither a certificate nor social sharing', asyn
   }
   await expect(page.getByRole('heading', { name: '未合格' })).toBeVisible();
   await expect(page.getByRole('button', { name: /PDF|シェア/ })).toHaveCount(0);
-  await expect(page.locator('.sns-share-button')).toHaveCount(0);
+  await expect(page.locator('.challenge-share-panel, .sns-share-button, .share-image-button')).toHaveCount(0);
   expect((await savedAttempt(page)).answers).toHaveLength(30);
 });

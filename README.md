@@ -55,7 +55,7 @@ The learner question bank contains only illustrated items. Challenge, practice, 
 
 ### Sharing a Challenge
 
-Only a completed 10-question Challenge offers social sharing. X and Threads open a draft with this run's score and a direct Challenge link. Instagram and Facebook use the device share sheet when available. Otherwise the learner can attach the saved PNG and paste the text manually. Sharing receives only the score. It never reads a test attempt, a learner name, a student ID or a leaderboard nickname.
+Only a completed 10-question Challenge offers social sharing. “Share with image” passes the previewed PNG and caption to the device share sheet. The learner chooses the app, which may omit the caption. If file sharing is unavailable or fails, the image downloads for manual attachment. Cancelling the sheet triggers no download. Separate controls save the PNG or copy the text. Instagram and Facebook also offer device sharing with a manual fallback. The text-only X and Threads shortcuts open a draft with the score and a direct Challenge link. The card and text use only the score, difficulty and interface language. They never include a test attempt, learner name, student ID or leaderboard nickname.
 
 ### Weekly Challenge leaderboard
 

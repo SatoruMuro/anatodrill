@@ -1039,6 +1039,67 @@ button.plate-marker {
   white-space: nowrap;
 }
 
+.share-card-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.share-card-preview {
+  width: min(34%, 220px);
+  height: auto;
+  border-radius: 10px;
+}
+
+.share-actions {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.share-image-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  font-size: 1.06rem;
+}
+
+.share-actions p {
+  margin: 0;
+  color: #53635e;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.share-actions .share-status {
+  color: #0d6b5f;
+  font-weight: 800;
+}
+
+.share-status:empty {
+  display: none;
+}
+
+.share-utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share-utility-row button {
+  flex: 1 1 auto;
+  padding-inline: 8px;
+  font-size: 0.9rem;
+}
+
+.challenge-share-panel button:disabled {
+  opacity: 0.55;
+}
+
 .share-text-preview {
   margin-top: 16px;
   padding: 16px;
@@ -1070,56 +1131,16 @@ button.plate-marker {
 }
 
 .sns-share-button {
-  min-height: 48px;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: #ffffff;
-  font-weight: 900;
-  transition: transform 140ms ease, opacity 140ms ease;
+  min-height: 44px;
+  padding: 6px;
+  font-size: 0.9rem;
+  color: #2d3b37;
 }
 
-.sns-share-button:hover {
-  transform: translateY(-1px);
-}
-
-.sns-share-button:disabled {
-  opacity: 0.55;
-}
-
-.sns-share-button.x,
-.sns-share-button.threads {
-  background: #111111;
-}
-
-.sns-share-button.instagram {
-  background: linear-gradient(120deg, #7c3aed, #d62976 52%, #f59e0b);
-}
-
-.sns-share-button.facebook {
-  background: #1877f2;
-}
-
-.share-utility-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.share-utility-row p,
-.share-status {
-  margin: 0;
+.sns-share-button small {
+  display: block;
   color: #53635e;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.share-status {
-  margin-top: 12px;
-  color: #0d6b5f;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .score-display {
@@ -2109,8 +2130,17 @@ button.plate-marker {
     grid-template-columns: 1fr;
   }
 
-  .sns-share-button {
-    padding-inline: 4px;
+  .share-card-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .share-card-preview {
+    width: min(72%, 200px);
+  }
+
+  .share-actions {
+    width: 100%;
   }
 
   .sns-share-grid {
@@ -2142,14 +2172,21 @@ button.plate-marker {
     flex-direction: column;
   }
 
-  .challenge-share-heading,
-  .share-utility-row {
-    align-items: stretch;
-    flex-direction: column;
+  .challenge-share-heading {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .challenge-share-heading h3 {
+    margin: 0;
+    font-size: 1.1rem;
   }
 
   .privacy-badge {
-    align-self: flex-start;
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
   }
 
   .answer-prompt {

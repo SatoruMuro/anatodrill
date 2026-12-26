@@ -93,7 +93,47 @@ test('English deep link, sharing, leaderboard and review count as a single run',
   }
   const runCount = () => page.evaluate(() => Object.keys(localStorage).filter(k=>k.startsWith('anatodrill.weekly.v1.run.')).length);
   await expect(page.locator('.challenge-score strong')).toHaveText(String(score));
-  await expect(page.locator('.share-text-preview pre')).toContainText('?challenge=10&level=all&lang=en');
+  const preview = page.locator('.share-text-preview pre');
+  await expect(preview).toContainText('?challenge=10&level=all&lang=en');
+  const image = page.locator('.share-card-preview');
+  await expect(image).toHaveJSProperty('naturalWidth', 1080);
+  const englishPNG = await image.getAttribute('src');
+  const share = page.getByRole('button', { name: 'Share with image', exact: true });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async ({ text, files }: ShareData) => {
+        document.body.dataset.caption = text;
+        document.body.dataset.file = files?.[0].name;
+      },
+    });
+  });
+  await share.click();
+  await expect(page.locator('body')).toHaveAttribute('data-caption', await preview.innerText());
+  await expect(page.locator('body')).toHaveAttribute('data-file', `AnatoDrill-Challenge-${score}-of-10.png`);
+  // A dismissal must never silently download or post the result.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'share', {
+      configurable: true, value: async () => { throw new DOMException('Dismissed', 'AbortError'); },
+    });
+    document.addEventListener('click', e => {
+      if (e.target instanceof HTMLAnchorElement && e.target.download) document.body.dataset.download = 'yes';
+    });
+    window.open = () => { document.body.dataset.opened = 'yes'; return null; };
+  });
+  await share.click();
+  await expect(page.locator('.share-status')).toHaveText('Sharing cancelled.');
+  expect(await page.locator('body').getAttribute('data-download')).toBeNull();
+  await expect(share).toBeEnabled();
+  // Browsers with text-only sharing must fall back to a PNG, even if share() exists.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'canShare', { value: () => false });
+  });
+  const [saved] = await Promise.all([page.waitForEvent('download'), share.click()]);
+  expect(saved.suggestedFilename()).toBe(`AnatoDrill-Challenge-${score}-of-10.png`);
+  await expect(page.locator('.share-status')).toContainText('Attach the saved image');
+  expect(await page.locator('body').getAttribute('data-opened')).toBeNull();
   await expect(page.locator('main')).not.toContainText(japanese);
   await checkWidth();
   await page.getByRole('button',{name:'Join leaderboard'}).click();
@@ -102,7 +142,10 @@ test('English deep link, sharing, leaderboard and review count as a single run',
   await page.getByRole('button',{name:'Close'}).click();
   await page.getByRole('button',{name:'日本語',exact:true}).click();
   await expect(page.locator('.challenge-score strong')).toHaveText(String(score));
-  await expect(page.locator('.share-text-preview pre')).not.toContainText('lang=en');
+  await expect(preview).not.toContainText('lang=en');
+  await expect(page.getByRole('button',{name:'画像付きでシェア'})).toBeVisible();
+  expect(await image.getAttribute('src')).not.toEqual(englishPNG);
+  await expect(page.locator('.share-status')).toBeEmpty();
   await page.getByRole('button',{name:'English',exact:true}).click();
   if(score < 10){
     await page.getByRole('button',{name:'Review missed questions'}).click();
