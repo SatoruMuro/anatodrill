@@ -13,12 +13,12 @@ export function dateKey(date: Date): string {
 
 export function isTodayOrEarlier(value: string | null, reference = new Date()): boolean {
   if (!value) {
-    return true;
+    return false;
   }
 
   const target = new Date(value);
   if (Number.isNaN(target.getTime())) {
-    return true;
+    return false;
   }
 
   return dateKey(target) <= dateKey(reference);

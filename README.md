@@ -29,6 +29,9 @@ Studying and saving progress work in the browser. No learner account is required
 
 The learner question bank contains only illustrated items. Challenge, practice, review, browsing and classroom tests use the same generated bank. The build still reads the original text-only CSV records and retains their vocabulary. Existing text progress and previous tests remain in History and in backup files. The home screen and active review queue use image progress.
 
+- 今日の復習は、解答済みで復習日が今日以前の用語だけを対象にします。ホームの件数は全形式の合計です。学習した選択肢の言語形式ごとに、用語につき1問を出題します。別図が複数ある場合は毎回ランダムに1枚選びます。
+- 苦手10問は、解答済みで誤答歴があるか連続正解が2回未満の用語から、習熟済み（同じ形式で4回以上連続正解）を除いて最大10問出題します。習熟後も復習日は設定され、再び間違えると苦手の候補に戻ります。
+
 ### 用語レベルの運用
 
 - 用語IDごとの分類を `content/csv/term_levels.csv` で管理します。2026年12月24日現在、監修表の6,844語、第12回の新規15語、第13回の「肋間静脈」（中級）、第14回の「臍」（初級）の計6,861語が「承認済」です。第13回の選択肢専用の新規9語は「仮分類」です。OCR断片等の798件は「対象外」です。

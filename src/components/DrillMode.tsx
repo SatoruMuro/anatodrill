@@ -207,7 +207,7 @@ export function DrillMode({
             <h3>{selectedPreset?.label}</h3>
             <p>{selectedPreset?.description}</p>
             <p>フィルタ対象 {eligibleQuestions.length}問 / 今回の出題 {candidateCount}問</p>
-            {preset === 'weak10' && candidateCount === 0 ? <p>この条件の苦手履歴はまだありません。</p> : null}
+            {preset === 'weak10' && candidateCount === 0 ? <p>この条件で練習する苦手な用語はありません。</p> : null}
             {preset === 'unlearned10' && candidateCount === 0 ? <p>この条件の未学習項目はありません。</p> : null}
           </section>
 
@@ -270,7 +270,7 @@ export function DrillMode({
           <p>{queue.length}問を解答しました。</p>
           <p>選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
           <div className="button-row">
-            {queue.length ? <button type="button" className="primary-button" onClick={restart}>同じ条件でもう一度</button> : null}
+            {queue.length && candidateCount > 0 ? <button type="button" className="primary-button" onClick={restart}>同じ条件でもう一度</button> : null}
             <button type="button" className="secondary-button" onClick={() => setStarted(false)}>条件を選び直す</button>
           </div>
         </section>

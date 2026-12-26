@@ -15,7 +15,7 @@ import { QuestionBrowser } from './components/QuestionBrowser';
 import { ReviewMode } from './components/ReviewMode';
 import { TestMode } from './components/TestMode';
 import type { AnatomyImage, AnswerRecord, DrillPreset, LearningData, Question, Term, TestAttempt, TestSet, ViewKey } from './types/anatodrill';
-import { progressKey, updateProgressRecord } from './lib/progress';
+import { dueQuestions, progressKey, updateProgressRecord } from './lib/progress';
 import { buildImageMap, buildTermMap } from './lib/questions';
 import { loadLearningData, saveLearningData } from './lib/storage';
 
@@ -58,6 +58,20 @@ export function App() {
   const termsById = useMemo(() => buildTermMap(terms), []);
   const imagesById = useMemo(() => buildImageMap(images), []);
   const isEditorMode = isDevMode;
+
+  // Refresh the due list at local midnight even if the tab stays open.
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => {
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    const timer = window.setTimeout(() => setToday(new Date()), midnight.getTime() - Date.now());
+    return () => window.clearTimeout(timer);
+  }, [today]);
+  const needsReviewList = view === 'home' || view === 'review';
+  const reviewItems = useMemo(
+    () => needsReviewList ? dueQuestions(questions, learningData, termsById, today) : [],
+    [needsReviewList, learningData, termsById, today],
+  );
 
   useEffect(() => {
     try {
@@ -145,6 +159,7 @@ export function App() {
           terms={terms}
           questions={questions}
           data={learningData}
+          reviewCount={reviewItems.length}
           onNavigate={navigate}
           onStartChallenge={() => startDrill('today10', true)}
           onStartDrill={(preset) => startDrill(preset)}
@@ -165,8 +180,7 @@ export function App() {
       ) : null}
       {view === 'review' ? (
         <ReviewMode
-          questions={questions}
-          terms={terms}
+          items={reviewItems}
           termsById={termsById}
           imagesById={imagesById}
           data={learningData}

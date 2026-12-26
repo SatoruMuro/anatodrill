@@ -3,7 +3,6 @@ import type {
   LearningData,
   LearningModality,
   Question,
-  SelectableChoiceLanguageMode,
   Term,
   TermProgress,
 } from '../types/anatodrill';
@@ -11,6 +10,8 @@ import { addDays, isTodayOrEarlier } from './dates';
 import { questionSupportsChoiceLanguage } from './choiceLanguage';
 import { shuffle } from './random';
 import { questionModality } from './modality';
+
+const MASTERY_LEVEL = 4;
 
 const REVIEW_INTERVAL_DAYS: Record<number, number> = {
   0: 0,
@@ -80,57 +81,53 @@ export function updateProgressRecord(
   };
 }
 
-export function dueTermIds(
-  terms: readonly Term[],
-  data: LearningData,
-  choiceLanguageMode: ChoiceLanguageMode,
-  modality: LearningModality,
-): Set<string> {
-  return new Set(
-    terms
-      .filter((term) =>
-        isTodayOrEarlier(data.progress[progressKey(term.id, choiceLanguageMode, modality)]?.nextReviewAt ?? null),
-      )
-      .sort((a, b) => {
-        const aProgress = data.progress[progressKey(a.id, choiceLanguageMode, modality)];
-        const bProgress = data.progress[progressKey(b.id, choiceLanguageMode, modality)];
-        const aWrong = aProgress?.wrongCount ?? 0;
-        const bWrong = bProgress?.wrongCount ?? 0;
-        if (aWrong !== bWrong) {
-          return bWrong - aWrong;
-        }
-        return (aProgress?.level ?? 0) - (bProgress?.level ?? 0);
-      })
-      .map((term) => term.id),
-  );
+function hasAnswered(record: TermProgress): boolean {
+  return record.correctCount + record.wrongCount > 0;
+}
+
+function isMastered(record: TermProgress): boolean {
+  return record.level >= MASTERY_LEVEL;
+}
+
+export function isWeak(record: TermProgress | undefined): boolean {
+  return !!record && hasAnswered(record) && !isMastered(record) && (record.wrongCount > 0 || record.level < 2);
+}
+
+function isDue(record: TermProgress, today: Date): boolean {
+  return hasAnswered(record) && isTodayOrEarlier(record.nextReviewAt, today);
+}
+
+export interface ReviewItem {
+  question: Question;
+  choiceLanguageMode: ChoiceLanguageMode;
 }
 
 export function dueQuestions(
   questions: readonly Question[],
-  terms: readonly Term[],
   data: LearningData,
-  choiceLanguageMode: SelectableChoiceLanguageMode,
   termsById: ReadonlyMap<string, Term>,
-): Question[] {
-  return shuffle(questions)
-    .filter(
-      (question) =>
-        isTodayOrEarlier(
-          data.progress[progressKey(question.answerTermId, choiceLanguageMode, questionModality(question))]
-            ?.nextReviewAt ?? null,
-        ) &&
-        questionSupportsChoiceLanguage(question, choiceLanguageMode, termsById),
-    )
-    .sort((a, b) => {
-      const aProgress = data.progress[progressKey(a.answerTermId, choiceLanguageMode, questionModality(a))];
-      const bProgress = data.progress[progressKey(b.answerTermId, choiceLanguageMode, questionModality(b))];
-      const aWrong = aProgress?.wrongCount ?? 0;
-      const bWrong = bProgress?.wrongCount ?? 0;
-      if (aWrong !== bWrong) {
-        return bWrong - aWrong;
-      }
-      return (aProgress?.level ?? 0) - (bProgress?.level ?? 0);
-    });
+  today = new Date(),
+): ReviewItem[] {
+  const due = Object.values(data.progress)
+    .filter(record => record.modality === 'image' && record.choiceLanguageMode !== 'bilingual' && isDue(record, today));
+  if (!due.length) return [];
+
+  // Several plates can test the same progress record. Pick one so a single
+  // review cannot advance the interval multiple times for the same skill.
+  const byTerm = new Map<string, Question[]>();
+  for (const question of shuffle(questions)) {
+    if (questionModality(question) !== 'image') continue;
+    const group = byTerm.get(question.answerTermId) ?? [];
+    group.push(question);
+    byTerm.set(question.answerTermId, group);
+  }
+  const queue: ReviewItem[] = [];
+  for (const record of shuffle(due).sort((a, b) => b.wrongCount - a.wrongCount || a.level - b.level)) {
+    const { termId, choiceLanguageMode } = record;
+    const question = byTerm.get(termId)?.find(q => questionSupportsChoiceLanguage(q, choiceLanguageMode, termsById));
+    if (question) queue.push({ question, choiceLanguageMode });
+  }
+  return queue;
 }
 
 export function progressSummary(
@@ -141,13 +138,15 @@ export function progressSummary(
 ) {
   const records = Object.values(data.progress).filter(
     (record) =>
+      hasAnswered(record) &&
       (!choiceLanguageMode || record.choiceLanguageMode === choiceLanguageMode) &&
       (!modality || record.modality === modality),
   );
   const answered = new Set(records.map((record) => record.termId)).size;
-  const mastered = new Set(records.filter((record) => record.level >= 4).map((record) => record.termId)).size;
-  const due = records.filter((record) => isTodayOrEarlier(record.nextReviewAt)).length;
-  const weak = records.filter((record) => record.wrongCount > 0 || record.level < 2).length;
+  const mastered = new Set(records.filter(isMastered).map((record) => record.termId)).size;
+  const today = new Date();
+  const due = records.filter(record => isDue(record, today)).length;
+  const weak = records.filter(isWeak).length;
   const wrong = records.reduce((sum, record) => sum + record.wrongCount, 0);
   const correct = records.reduce((sum, record) => sum + record.correctCount, 0);
 
