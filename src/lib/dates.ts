@@ -1,3 +1,5 @@
+import type { Language } from './language';
+
 export function addDays(date: Date, days: number): Date {
   const next = new Date(date);
   next.setDate(next.getDate() + days);
@@ -24,12 +26,17 @@ export function isTodayOrEarlier(value: string | null, reference = new Date()): 
   return dateKey(target) <= dateKey(reference);
 }
 
-export function formatDateTime(value: string | Date): string {
+export function formatDateTime(value: string | Date, language: Language = 'ja'): string {
   const date = typeof value === 'string' ? new Date(value) : value;
   if (Number.isNaN(date.getTime())) {
-    return '未記録';
+    return language === 'en' ? 'Not recorded' : '未記録';
   }
 
+  if (language === 'en') {
+    return new Intl.DateTimeFormat('en', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    }).format(date);
+  }
   return new Intl.DateTimeFormat('ja-JP', {
     year: 'numeric',
     month: '2-digit',

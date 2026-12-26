@@ -1,4 +1,5 @@
 import type { Question, SelectableChoiceLanguageMode, Term } from '../types/anatodrill';
+import { englishLevels, type Language } from './language';
 import { difficulties, includesLevel, levelLabel, type Difficulty } from './levels';
 import { questionSupportsChoiceLanguage } from './choiceLanguage';
 import { CATEGORY_OPTIONS, REGION_OPTIONS, categoryGroup, matchesRegion, type DrillScope } from './drill';
@@ -10,7 +11,7 @@ const languages = ['trilingual', 'japanese', 'english', 'latin'] as const;
 export const regionChoices = REGION_OPTIONS.slice(1);
 export const categoryChoices = [
   ...CATEGORY_OPTIONS.slice(1).map(o => o.value === 'vessel' ? { ...o, label: '血管全体' } : o),
-  { value: 'artery', label: '動脈' }, { value: 'vein', label: '静脈' },
+  { value: 'artery', label: '動脈', englishLabel: 'Arteries' }, { value: 'vein', label: '静脈', englishLabel: 'Veins' },
 ];
 
 export interface Assignment {
@@ -39,15 +40,18 @@ export function assignmentPool(questions: Question[], terms: Map<string, Term>, 
   });
 }
 
-function label(list: {value: string; label: string}[], selected: string[], fallback: string) {
-  return selected.length ? list.filter(o => selected.includes(o.value)).map(o => o.label).join('・') : fallback;
-}
-
-export function assignmentTitle(config: Assignment) {
-  const area = label(regionChoices, config.regions, '全部位');
-  const group = label(categoryChoices, config.categories, '全カテゴリ');
-  const level = config.levels ? levelLabel(config.levels) : config.scope === 'core' ? '基本編' : '発展編';
-  return [level, area, group].join(' ／ ');
+// The default title is also stored in certificates and checked on submission.
+export function assignmentTitle(config: Assignment, language: Language = 'ja') {
+  const en = language === 'en';
+  const label = (list: {value: string; label: string; englishLabel: string}[], selected: string[], fallback: string) =>
+    selected.length ? list.filter(o => selected.includes(o.value))
+      .map(o => en ? o.englishLabel : o.label).join(en ? ', ' : '・') : fallback;
+  const area = label(regionChoices, config.regions, en ? 'All regions' : '全部位');
+  const group = label(categoryChoices, config.categories, en ? 'All structures' : '全カテゴリ');
+  const level = config.levels
+    ? (en ? levelLabel(config.levels, englishLevels, ', ') : levelLabel(config.levels))
+    : config.scope === 'core' ? (en ? 'Core' : '基本編') : (en ? 'Extended' : '発展編');
+  return [level, area, group].join(en ? ' · ' : ' ／ ');
 }
 
 function mask(options: readonly string[], selected: string[]) {

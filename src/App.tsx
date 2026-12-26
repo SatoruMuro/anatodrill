@@ -220,6 +220,14 @@ export function App() {
         <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
       ) : null}
       {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
+      {view === 'history' ? (
+        <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
+          testSets={testSets} onBackup={() => navigate('backup')} />
+      ) : null}
+      {view === 'backup' ? (
+        <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
+          onHistory={() => navigate('history')} />
+      ) : null}
       {japaneseOnly && (
         <InterfaceLanguage.Provider value="ja">
           <div lang="ja" className="japanese-content">
@@ -237,14 +245,6 @@ export function App() {
                 onRecordAnswer={recordAnswer}
                 onSaveAttempt={saveAttempt}
               />
-            ) : null}
-            {view === 'history' ? (
-              <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
-                testSets={testSets} onBackup={() => navigate('backup')} />
-            ) : null}
-            {view === 'backup' ? (
-              <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
-                onHistory={() => navigate('history')} />
             ) : null}
             {view === 'credits' ? <ImageCredits images={images} /> : null}
             {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}

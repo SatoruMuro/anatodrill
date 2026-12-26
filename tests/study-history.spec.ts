@@ -120,8 +120,8 @@ test('charts fit mobile and desktop, backup is reachable in both interface langu
   await page.goto('./?lang=en');
   await page.getByRole('button',{name:/^Backup Transfer or restore/}).click();
   await expect(page.locator('.transfer')).toBeInViewport();
-  await page.getByRole('button',{name:'学習記録を見る'}).click();
-  await expect(page.getByRole('heading',{name:'学習記録',exact:true})).toBeInViewport();
+  await page.getByRole('button',{name:'View history'}).click();
+  await expect(page.getByRole('heading',{name:'History',exact:true})).toBeInViewport();
   await page.locator('.study-details summary').click();
   for (const width of [320, 390, 820, 1280]) {
     await page.setViewportSize({width,height:844});
