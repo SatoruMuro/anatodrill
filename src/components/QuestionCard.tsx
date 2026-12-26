@@ -126,6 +126,7 @@ export function QuestionCard({
     setAnswerState(state);
     onAnswer({
       questionId: question.id,
+      imageId: question.imageId,
       termId: question.answerTermId,
       choiceLanguageMode,
       modality: questionModality(question),

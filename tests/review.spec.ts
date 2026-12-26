@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { CHOICE_LANGUAGE_OPTIONS, questionSupportsChoiceLanguage } from '../src/lib/choiceLanguage';
+import { buildBackup, parseBackupFile } from '../src/lib/storage';
 import { buildDrillQueue } from '../src/lib/drill';
 import { addDays } from '../src/lib/dates';
 import {
@@ -37,6 +39,88 @@ test('review requires an answered, due, playable image record and picks one plat
   ), byId, today);
   expect(due.map(item => item.choiceLanguageMode).sort()).toEqual(['english', 'trilingual']);
   expect(due.every(item => item.question.answerTermId === 'scapula')).toBe(true);
+});
+
+test('review avoids the last illustration whenever a playable alternative exists in the bank', () => {
+  for (const { value: choiceLanguageMode } of CHOICE_LANGUAGE_OPTIONS) {
+    const images = new Map<string, Set<string>>();
+    for (const q of bank) {
+      if (!q.imageId || !questionSupportsChoiceLanguage(q, choiceLanguageMode, byId)) continue;
+      const group = images.get(q.answerTermId) ?? new Set<string>();
+      group.add(q.imageId);
+      images.set(q.answerTermId, group);
+    }
+    // Try each plate as the last answer, batching one record per term.
+    const groups = [...images].map(([termId, ids]) => ({ termId, plates: [...ids] }));
+    expect(groups.length).toBeGreaterThan(0);
+    const maxPlates = Math.max(...groups.map(g => g.plates.length));
+    for (let i = 0; i < maxPlates; i++) {
+      const records = groups.filter(g => g.plates.length > i).map(({ termId, plates }) =>
+        ({ ...missed, termId, choiceLanguageMode, lastImageId: plates[i] }));
+      const data = history(...records);
+      const due = dueQuestions(bank, data, byId, today);
+      expect(due).toHaveLength(records.length);
+      expect(new Set(due.map(item => item.question.answerTermId)).size).toBe(records.length);
+      expect(due.filter(({ question: q }) => {
+        const previous = data.progress[progressKey(q.answerTermId, choiceLanguageMode, 'image')];
+        const ids = images.get(q.answerTermId)!;
+        return !previous || !q.imageId || !ids.has(q.imageId) || (ids.size > 1 && previous.lastImageId === q.imageId);
+      })).toEqual([]);
+    }
+  }
+});
+
+test('review keeps separate last plates by answer language and skips unusable alternatives', () => {
+  const [a, b] = bank.filter(q => q.answerTermId === 'atlas');
+  const data = history(
+    updateProgressRecord(undefined, 'atlas', 'english', 'image', false, today, a.imageId),
+    updateProgressRecord(undefined, 'atlas', 'latin', 'image', false, today, b.imageId),
+  );
+  const due = dueQuestions([a, b], data, byId, today);
+  expect(due.find(item => item.choiceLanguageMode === 'english')?.question).toBe(b);
+  expect(due.find(item => item.choiceLanguageMode === 'latin')?.question).toBe(a);
+  const limited = dueQuestions([a, { ...b, choices: ['missing-term'] }], data, byId, today);
+  expect(limited.map(item => item.question)).toEqual([a, a]);
+});
+
+test('backups retain the last illustration and accept earlier progress without one', () => {
+  const known = new Set(byId.keys());
+  const restore = (data: LearningData) => parseBackupFile(JSON.parse(JSON.stringify(buildBackup(data))), known);
+  const old = history(missed);
+  expect(restore(old)?.progress).toEqual(old.progress);
+  const recent = history({ ...missed, lastImageId: 'previous-plate' });
+  expect(restore(recent)?.progress).toEqual(recent.progress);
+  const record = Object.values(recent.progress)[0];
+  expect(dueQuestions(bank, recent, byId, today)).toHaveLength(1);
+  Object.assign(record, { lastImageId: 123 });
+  expect(restore(recent)?.progress).toEqual(old.progress);
+});
+
+test('review remembers answered illustrations across reloads and switches again after a mistake', async ({ page }) => {
+  await page.route('https://script.google.com/**', route => route.abort());
+  await page.clock.setFixedTime(today);
+  await page.goto('./?view=review&lang=en');
+  const key = progressKey('atlas', 'english', 'image');
+  const prior = updateProgressRecord(undefined, 'atlas', 'english', 'image', false, today, 'gray86_atlas_superior');
+  await page.evaluate(seed => localStorage.setItem('anatodrill.learningData.v2', JSON.stringify(seed)), history(prior));
+  const progress = () => page.evaluate(k => JSON.parse(localStorage.getItem('anatodrill.learningData.v2')!).progress[k], key);
+  const start = page.getByRole('button', { name: 'Start review' });
+  const image = page.locator('.question-card img').first();
+  await page.reload();
+  await start.click();
+  await expect(image).toHaveAttribute('src', /gray994_plate\.svg$/);
+  expect(await progress()).toEqual(prior);
+  await page.locator('.choice-button').filter({ hasNotText: /^atlas$/i }).first().click();
+  await expect(page.locator('.answer-result')).toHaveText('Incorrect');
+  await expect.poll(progress).toMatchObject({ lastImageId: 'gray994_plate', wrongCount: 2, level: 0 });
+  await page.reload();
+  await start.click();
+  await expect(image).toHaveAttribute('src', /gray86_atlas_superior\.png$/);
+  await page.locator('.choice-button').filter({ hasText: /^atlas$/i }).click();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.locator('main')).toContainText('Today’s review is complete');
+  expect(await progress()).toMatchObject({ lastImageId: 'gray86_atlas_superior', wrongCount: 2,
+    correctCount: 1, level: 1, nextReviewAt: addDays(today, 1).toISOString() });
 });
 
 test('mastery clears past mistakes from weak practice but keeps scheduled reviews', () => {

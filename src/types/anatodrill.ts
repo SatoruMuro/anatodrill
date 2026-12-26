@@ -106,6 +106,7 @@ export interface TermProgress {
   correctCount: number;
   wrongCount: number;
   lastAnsweredAt: string | null;
+  lastImageId?: string;
   lastWrongAt: string | null;
   nextReviewAt: string | null;
   level: number;
@@ -175,6 +176,7 @@ export interface AnswerRecord {
   selectedTermId?: string;
   point?: { x: number; y: number };
   questionId: string;
+  imageId?: string;
   termId: string;
   choiceLanguageMode: ChoiceLanguageMode;
   modality: LearningModality;

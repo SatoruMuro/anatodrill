@@ -38,6 +38,8 @@ function normalizeProgress(value: unknown, knownTermIds: Set<string>, fallbackMo
     correctCount: value.correctCount,
     wrongCount: value.wrongCount,
     lastAnsweredAt: value.lastAnsweredAt,
+    ...(modality === 'image' && typeof value.lastImageId === 'string' && value.lastImageId.trim()
+      ? { lastImageId: value.lastImageId.trim() } : {}),
     lastWrongAt: typeof value.lastWrongAt === 'string' ? value.lastWrongAt : null,
     nextReviewAt: value.nextReviewAt,
     level,

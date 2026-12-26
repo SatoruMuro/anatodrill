@@ -109,6 +109,7 @@ export function App() {
             record.modality,
             record.correct,
             now,
+            record.imageId,
           ),
         },
       };

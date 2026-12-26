@@ -78,6 +78,8 @@ export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer 
             <h3>{selected ? t(selected.label, selected.englishLabel) : t('すべての復習形式', 'All answer languages')}</h3>
             <p>{selected ? t(selected.description, selected.englishDescription) :
               t('用語ごとに、学習したときの言語で出題します。', 'Each term uses the answer language you studied it in.')}</p>
+            <p>{t('同じ用語に複数の図版がある場合は、前回と違う図版を優先します。',
+              'When possible, you’ll see a different illustration from the last time you answered this term.')}</p>
             {available.length ? (
               <p>{t('正解すると次の復習までの間隔が延び、間違えた用語は今日もう一度復習できます。',
                 'A correct answer increases the review interval. You can try missed terms again today.')}</p>

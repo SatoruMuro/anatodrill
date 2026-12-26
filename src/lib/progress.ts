@@ -63,6 +63,7 @@ export function updateProgressRecord(
   modality: LearningModality,
   correct: boolean,
   answeredAt = new Date(),
+  imageId?: string,
 ): TermProgress {
   const base = existing ?? createInitialProgress(termId, choiceLanguageMode, modality);
   const nextLevel = correct ? Math.min(5, base.level + 1) : 0;
@@ -75,6 +76,7 @@ export function updateProgressRecord(
     correctCount: base.correctCount + (correct ? 1 : 0),
     wrongCount: base.wrongCount + (correct ? 0 : 1),
     lastAnsweredAt: answeredAt.toISOString(),
+    ...(modality === 'image' && imageId ? { lastImageId: imageId } : {}),
     lastWrongAt: correct ? base.lastWrongAt : answeredAt.toISOString(),
     nextReviewAt: addDays(answeredAt, intervalDays).toISOString(),
     level: nextLevel,
@@ -124,8 +126,11 @@ export function dueQuestions(
   const queue: ReviewItem[] = [];
   for (const record of shuffle(due).sort((a, b) => b.wrongCount - a.wrongCount || a.level - b.level)) {
     const { termId, choiceLanguageMode } = record;
-    const question = byTerm.get(termId)?.find(q => questionSupportsChoiceLanguage(q, choiceLanguageMode, termsById));
-    if (question) queue.push({ question, choiceLanguageMode });
+    const eligible = byTerm.get(termId)?.filter(q => questionSupportsChoiceLanguage(q, choiceLanguageMode, termsById));
+    if (!eligible?.length) continue;
+    // Different questions can point to the same illustration.
+    const question = eligible.find(q => q.imageId && q.imageId !== record.lastImageId) ?? eligible[0];
+    queue.push({ question, choiceLanguageMode });
   }
   return queue;
 }
