@@ -19,12 +19,6 @@ export const tabs: Item[] = [
 ];
 export const editorTabs: Item[] = [...tabs, { key: 'label_editor', label: ['ラベル作成', 'Label editor'] }];
 
-export function hasEnglishContent(view: ViewKey) {
-  return view === 'home' || view === 'challenge' || view === 'drill' || view === 'review' ||
-    view === 'plates' || view === 'questions' || view === 'history' || view === 'backup' ||
-    view === 'test' || view === 'teacher';
-}
-
 export function pageTitle(view: ViewKey) {
   if (view === 'home') return 'AnatoDrill | Anatomy practice';
   if (view === 'challenge') return 'AnatoDrill | 10-Question Anatomy Challenge';

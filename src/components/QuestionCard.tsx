@@ -77,7 +77,7 @@ export function QuestionCard({
   imagesById,
   sequenceLabel,
   choiceLanguageMode = 'bilingual',
-  continueLabel = '次へ',
+  continueLabel,
   allowReport = true,
   onAnswer,
   onContinue,
@@ -307,7 +307,7 @@ export function QuestionCard({
           </p>
           {en ? (explanation && <p>{explanation}</p>) : <p>{explanation || answerTerm.explanation}</p>}
           <button type="button" className="primary-button" onClick={onContinue}>
-            {continueLabel}
+            {continueLabel ?? t('次へ', 'Next')}
           </button>
         </div>
       ) : null}

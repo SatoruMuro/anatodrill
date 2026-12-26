@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { InterfaceLanguage, initialLanguage, rememberLanguage, syncLanguageUrl, type Language } from './lib/language';
-import { hasEnglishContent, pageTitle } from './lib/learningMenu';
+import { pageTitle } from './lib/learningMenu';
 import imagesJson from './data/images.json';
 import questionsJson from './data/questions.json';
 import testSetsJson from './data/testSets.json';
@@ -47,7 +47,7 @@ function initialView(): ViewKey {
   const page = initialSearchParams.get('view');
   // A shared URL may open a practice session directly. In-app practice
   // keeps the original entry point on reload, including Challenge links.
-  return page === 'history' || page === 'backup' || page === 'questions' ||
+  return page === 'history' || page === 'backup' || page === 'questions' || page === 'credits' ||
     page === 'drill' || page === 'review' || page === 'plates' || page === 'test' ? page : 'home';
 }
 
@@ -58,7 +58,6 @@ export function App() {
   const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
   const challengeMode = view === 'challenge';
   const [language, setLanguage] = useState(() => initialLanguage(initialSearchParams.get('lang')));
-  const japaneseOnly = !hasEnglishContent(view);
   const switchLanguage = (next: Language) => {
     setLanguage(next);
     rememberLanguage(next);
@@ -149,7 +148,7 @@ export function App() {
   const navigate = (nextView: ViewKey) => {
     if (nextView !== view && !isDevMode && assignment === null && !teacher && !isDirectChallenge) {
       const url = new URL(window.location.href);
-      const direct = nextView === 'history' || nextView === 'backup' || nextView === 'questions';
+      const direct = nextView === 'history' || nextView === 'backup' || nextView === 'questions' || nextView === 'credits';
       if (direct || url.searchParams.has('view')) {
         if (direct) url.searchParams.set('view', nextView);
         else url.searchParams.delete('view');
@@ -173,14 +172,13 @@ export function App() {
             : 'このブラウザに学習履歴を保存できません。ページを閉じる前に、必要な合格証PDFやバックアップを保存してください。'}
         </div>
       )}
-      {japaneseOnly && language === 'en' && (
-        <p className="language-notice">This page is currently available in Japanese. Your language setting is still English.</p>
-      )}
       {isEditorMode ? (
-        <aside lang="ja" className="dev-mode-notice">
-          <span>編集者モードです。一括更新JSON・CSVには、ラベルと要登録用語が一緒に保存されます。</span>
+        <aside className="dev-mode-notice">
+          <span>{language === 'en'
+            ? 'Editor mode. JSON and CSV update files include both labels and terms awaiting registration.'
+            : '編集者モードです。一括更新JSON・CSVには、ラベルと要登録用語が一緒に保存されます。'}</span>
           <button className="secondary-button" type="button" onClick={closeEditor}>
-            閉じる
+            {language === 'en' ? 'Exit editor' : '閉じる'}
           </button>
         </aside>
       ) : null}
@@ -243,14 +241,8 @@ export function App() {
           onSaveAttempt={saveAttempt}
         />
       ) : null}
-      {japaneseOnly && (
-        <InterfaceLanguage.Provider value="ja">
-          <div lang="ja" className="japanese-content">
-            {view === 'credits' ? <ImageCredits images={images} /> : null}
-            {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}
-          </div>
-        </InterfaceLanguage.Provider>
-      )}
+      {view === 'credits' && <ImageCredits images={images} />}
+      {isEditorMode && view === 'label_editor' && <LabelEditor images={images} terms={terms} />}
     </InterfaceLanguage.Provider>
   );
 }

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { tabs, editorTabs, hasEnglishContent } from '../lib/learningMenu';
+import { tabs, editorTabs } from '../lib/learningMenu';
 import { useLanguage, type Language } from '../lib/language';
 import type { ViewKey } from '../types/anatodrill';
 
@@ -11,7 +11,7 @@ interface NavigationProps {
 }
 
 export function Navigation({ onLanguage, current, onNavigate, isDevMode = false }: NavigationProps) {
-  const { language, en, t } = useLanguage();
+  const { language, t } = useLanguage();
   const visibleItems = isDevMode ? editorTabs : tabs;
   const menu = useRef<HTMLElement>(null);
 
@@ -53,7 +53,6 @@ export function Navigation({ onLanguage, current, onNavigate, isDevMode = false 
             className={item.key === current ? 'nav-button active' : 'nav-button'}
             key={item.key}
             aria-current={item.key === current ? 'page' : undefined}
-            title={en && !hasEnglishContent(item.key) ? 'Available in Japanese' : undefined}
             type="button"
             onClick={() => onNavigate(item.key)}
           >

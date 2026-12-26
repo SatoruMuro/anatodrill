@@ -44,7 +44,7 @@ test('shared switch honors existing settings, explicit links and browser history
   await expect(language(page, 'English')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('class and teacher pages use English, image credits keep the language switch', async ({page}) => {
+test('class, teacher and credit pages use the shared language switch', async ({page}) => {
   await page.goto('./?lang=en');
   await tab(page, 'Class test').click();
   await expect(tab(page, 'Class test')).toHaveAttribute('aria-current', 'page');
@@ -54,7 +54,8 @@ test('class and teacher pages use English, image credits keep the language switc
     await tab(page, 'Home').click();
     await page.locator('footer').getByText(name, {exact:false}).click();
     await expect(page).toHaveTitle('AnatoDrill | ' + name);
-    await expect(page.locator('.language-notice')).toHaveCount(name === 'Image credits' ? 1 : 0);
+    await expect(page.locator('.language-notice')).toHaveCount(0);
+    await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
     await expect(language(page, 'English')).toHaveAttribute('aria-pressed','true');
   }
   await tab(page, 'Today’s review').click();

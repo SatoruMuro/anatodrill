@@ -1258,9 +1258,13 @@ button.plate-marker {
   margin-top: 18px;
 }
 
+.credit-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .credit-item a {
   color: #0d6b5f;
-  overflow-wrap: anywhere;
 }
 
 .attempt-list {
@@ -1399,12 +1403,14 @@ button.plate-marker {
 
 .question-review-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .question-review-card {
   content-visibility: auto;
-  contain-intrinsic-size: auto 540px;
+  /* Reserve height for offscreen cards without imposing a minimum width. */
+  contain-intrinsic-block-size: auto 540px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 230px;
   gap: 18px;
@@ -1616,6 +1622,12 @@ button.plate-marker {
 
 .label-editor-shell {
   width: min(1440px, calc(100% - 32px));
+  overflow-wrap: anywhere;
+}
+
+.label-editor-shell :is(.panel, .compact-select, select, input, textarea) {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .label-editor-layout {
@@ -2328,16 +2340,6 @@ html:lang(en) .standings th { white-space: normal; overflow-wrap: anywhere; }
   .preset-options button { font-size: .86rem; }
 }
 
-.japanese-content { display: contents; }
-.language-notice {
-  margin: 0;
-  padding: 10px 16px;
-  text-align: center;
-  font-size: .9rem;
-  line-height: 1.45;
-  color: #24564e;
-  background: #e8f5f1;
-}
 html:lang(en) .drill-settings .level-options {
   grid-template-columns: 1fr 1.35fr 1.08fr 1fr;
 }

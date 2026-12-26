@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import type { AnatomyImage, ImagePlateLabel, ImageStructureSuggestion, Term } from '../types/anatodrill';
+import { useLanguage } from '../lib/language';
+import { plateTitle } from '../lib/plateContent';
 import { assetUrl, detailLabel } from '../lib/questions';
 
 interface LabelEditorProps {
@@ -479,22 +481,28 @@ function termMatches(term: Term, search: string): boolean {
     .includes(search.toLowerCase());
 }
 
-function resolutionMessage(resolution: TermResolution): string {
-  if (resolution.status === 'empty') {
-    return '構造名またはtermIdを入力してください。';
-  }
-  if (resolution.status === 'resolved' && resolution.term) {
-    return `解決済み: ${resolution.term.japanese} / ${resolution.term.english} / ${resolution.term.id}`;
-  }
-  if (resolution.status === 'ambiguous') {
-    return '同名の登録済み用語が複数あります。下の候補から選択してください。';
-  }
-  return resolution.candidates.length > 0
-    ? '完全一致する用語は未登録です。候補を選ぶか、「要登録」としてこのまま追加できます。'
-    : '未登録用語です。「要登録」としてこのままラベルへ追加できます。';
-}
-
 export function LabelEditor({ images, terms }: LabelEditorProps) {
+  const { language, en, t } = useLanguage();
+  const displayTerm = (term: Term) => en ? [term.english, term.latin].filter(Boolean).join(' | ') : detailLabel(term);
+  const labelCountText = (count: number) => count === 1 ? '1 label' : count + ' labels';
+
+  function resolutionMessage(resolution: TermResolution): string {
+    if (resolution.status === 'empty') {
+      return t('構造名またはtermIdを入力してください。', 'Enter a structure name or term ID.');
+    }
+    if (resolution.status === 'resolved' && resolution.term) {
+      const term = resolution.term;
+      return en ? `Matched ${term.english} / ${term.id}` : `解決済み: ${term.japanese} / ${term.english} / ${term.id}`;
+    }
+    if (resolution.status === 'ambiguous') {
+      return t('同名の登録済み用語が複数あります。下の候補から選択してください。', 'Several terms share this name. Select one of the matches.');
+    }
+    return resolution.candidates.length > 0
+      ? t('完全一致する用語は未登録です。候補を選ぶか、「要登録」としてこのまま追加できます。',
+        'No exact match. Choose a suggestion or add this term for registration.')
+      : t('未登録用語です。「要登録」としてこのままラベルへ追加できます。', 'You can add this term as a label pending registration.');
+  }
+
   const selectableImages = useMemo(() => {
     const labelTargetImages = images.filter((image) => image.file.includes('/plates/') || image.labels.length > 0);
     const grayPlateImages = labelTargetImages.filter((image) => image.file.includes('/images/gray/plates/'));
@@ -519,7 +527,7 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
     note: '',
   });
   const [termSearch, setTermSearch] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
+  const [copyStatus, setCopyStatus] = useState<'' | 'reset' | 'copied'>('');
   const [showOnlyUnlabeled, setShowOnlyUnlabeled] = useState(false);
 
   useEffect(() => {
@@ -785,7 +793,7 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
       y: '',
       note: '',
     });
-    setCopyStatus('この画像の下書きをCSV登録済みの状態へ戻しました。');
+    setCopyStatus('reset');
   };
 
   const copyJson = async () => {
@@ -793,57 +801,51 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
       return;
     }
     await copyText(labelUpdateBundleToJson(currentBundle));
-    setCopyStatus('ラベルと要登録リストを含む一括更新JSONをコピーしました。');
+    setCopyStatus('copied');
   };
 
   if (!selectedImage) {
     return (
       <main className="page-shell">
         <section className="empty-state">
-          <h2>ラベル作成に使える画像がありません</h2>
-          <p>images.json に画像を追加してください。</p>
+          <h2>{t('ラベル作成に使える画像がありません', 'No images available for labeling')}</h2>
+          <p>{t('images.json に画像を追加してください。', 'Add images to images.json.')}</p>
         </section>
       </main>
     );
   }
 
-  const jsonOutput = canExport
-    ? labelUpdateBundleToJson(currentBundle)
-    : '同名で曖昧な用語、重複番号、空欄、または不正な座標があります。';
-  const csvOutput = canExport
-    ? labelUpdateBundleToCsv(currentBundle, terms)
-    : '同名で曖昧な用語、重複番号、空欄、または不正な座標があります。';
-  const allCsvOutput = canExportAll
-    ? labelUpdateBundleToCsv(allBundle, terms)
-    : 'いずれかの画像に曖昧な用語、重複番号、空欄、または不正な座標があります。';
+  const invalidLabels = t('同名で曖昧な用語、重複番号、空欄、または不正な座標があります。',
+    'Check for ambiguous terms, duplicate numbers, empty fields or invalid coordinates.');
+  const jsonOutput = canExport ? labelUpdateBundleToJson(currentBundle) : invalidLabels;
+  const csvOutput = canExport ? labelUpdateBundleToCsv(currentBundle, terms) : invalidLabels;
   const labelsOnlyJsonOutput = labelsToJson(labels, terms);
   const labelsOnlyCsvOutput = labelsToCsvRows(selectedImage.id, labels, terms);
-  const allLabelsOnlyCsvOutput = allLabelsToCsvRows(selectableImages, labelsByImageId, terms);
 
   return (
     <main className="page-shell label-editor-shell">
       <section className="mode-heading">
         <div>
           <p className="eyebrow">Developer tool</p>
-          <h2>ラベル作成</h2>
-          <p className="muted">登録済み・未登録を問わず、画像をクリックして番号ラベルを作成します。</p>
+          <h2>{t('ラベル作成', 'Label editor')}</h2>
+          <p className="muted">{t('登録済み・未登録を問わず、画像をクリックして番号ラベルを作成します。', 'Click the illustration to place a numbered label for an existing or new term.')}</p>
         </div>
       </section>
 
       <section className="warning-band">
-        作業内容はこの端末に自動保存されます。未登録語は「要登録」として保存され、一括更新JSON・CSVにラベル情報と一緒に含まれます。
+        {t('作業内容はこの端末に自動保存されます。未登録語は「要登録」として保存され、一括更新JSON・CSVにラベル情報と一緒に含まれます。', 'Drafts are saved on this device. JSON and CSV updates include labels and any terms awaiting registration.')}
       </section>
 
       <section className="label-editor-layout">
         <article className="panel">
           <label className="compact-select">
-            画像
+            {t('画像', 'Illustration')}
             <select value={selectedImageId} onChange={(event) => changeImage(event.target.value)}>
               {visibleImageStats.map(({ image, labelCount }) => (
                 <option key={image.id} value={image.id}>
-                  {labelCount === 0 ? '未設定' : `設定済み ${labelCount}件`} |{' '}
+                  {en ? labelCountText(labelCount) : labelCount === 0 ? '未設定' : `設定済み ${labelCount}件`} |{' '}
                   {image.file.includes('/images/gray/plates/') ? 'Gray plate: ' : ''}
-                  {image.title} ({image.id})
+                  {plateTitle(image, language)} ({image.id})
                 </option>
               ))}
             </select>
@@ -852,10 +854,11 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
           <div className="label-editor-image-meta">
             <div className="label-editor-status-row">
               <span className={labels.length === 0 ? 'label-status-pill missing' : 'label-status-pill ready'}>
-                {labels.length === 0 ? 'この画像はラベル未設定' : `この画像はラベル ${labels.length}件`}
+                {en ? labelCountText(labels.length) : labels.length === 0 ? 'この画像はラベル未設定' : `この画像はラベル ${labels.length}件`}
               </span>
               <span className="muted">
-                未設定 {unlabeledImageStats.length} / ラベル対象図版 {selectableImages.length}
+                {en ? `${unlabeledImageStats.length} of ${selectableImages.length} plates unlabeled`
+                  : `未設定 ${unlabeledImageStats.length} / ラベル対象図版 ${selectableImages.length}`}
               </span>
             </div>
             <label className="label-filter-toggle">
@@ -864,13 +867,13 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                 checked={showOnlyUnlabeled}
                 onChange={(event) => toggleShowOnlyUnlabeled(event.target.checked)}
               />
-              未設定のみ表示
+              {t('未設定のみ表示', 'Show unlabeled plates only')}
             </label>
           </div>
 
           {unlabeledImageStats.length > 0 ? (
             <div className="unlabeled-image-panel">
-              <p>ラベル未設定の画像</p>
+              <p>{t('ラベル未設定の画像', 'Unlabeled plates')}</p>
               <div className="unlabeled-image-list">
                 {unlabeledImageStats.map(({ image }) => (
                   <button
@@ -879,18 +882,18 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                     className={image.id === selectedImageId ? 'secondary-button active' : 'secondary-button'}
                     onClick={() => changeImage(image.id)}
                   >
-                    {image.title}
+                    {plateTitle(image, language)}
                     <span>{image.id}</span>
                   </button>
                 ))}
               </div>
             </div>
           ) : (
-            <p className="status-line">すべての画像にラベルがあります。</p>
+            <p className="status-line">{t('すべての画像にラベルがあります。', 'All images have labels.')}</p>
           )}
 
           <button type="button" className="label-editor-image" onClick={handleImageClick}>
-            <img src={assetUrl(selectedImage.file)} alt={selectedImage.title} />
+            <img src={assetUrl(selectedImage.file)} alt={plateTitle(selectedImage, language)} />
             <span className="plate-marker-layer" aria-hidden="true">
               {labels.map((label) => (
                 <span
@@ -913,12 +916,12 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
           </button>
 
           <p className="image-credit-inline">
-            画像: {selectedImage.title} / {selectedImage.file}
+            {t('画像: ', 'Illustration · ')}{plateTitle(selectedImage, language)} / {selectedImage.file}
           </p>
         </article>
 
         <article className="panel label-editor-controls">
-          <h3>ラベル入力</h3>
+          <h3>{t('ラベル入力', 'Label details')}</h3>
           <div className="label-editor-form">
             <label>
               label
@@ -928,14 +931,14 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
               />
             </label>
             <label>
-              構造名 / termId
+              {t('構造名 / termId', 'Structure / term ID')}
               <input
                 value={draft.termInput}
                 onChange={(event) => {
                   setDraft((current) => ({ ...current, termInput: event.target.value }));
                   setTermSearch(event.target.value);
                 }}
-                placeholder="例: 胸椎 / thoracic_vertebra"
+                placeholder={t('例: 胸椎 / thoracic_vertebra', 'e.g. thoracic vertebra')}
               />
             </label>
             <label>
@@ -976,11 +979,11 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
           {suggestedStructures.length > 0 ? (
             <section className="image-suggestion-panel" aria-labelledby="image-suggestion-title">
               <div className="image-suggestion-heading">
-                <h4 id="image-suggestion-title">画像からの候補</h4>
-                <span>{suggestedStructures.length}件</span>
+                <h4 id="image-suggestion-title">{t('画像からの候補', 'Suggested structures')}</h4>
+                <span>{suggestedStructures.length}{!en && '件'}</span>
               </div>
               <p>
-                図版内の英語・他言語の表記や図の内容から推定した補助候補です。画像を確認してから使用してください。
+                {t('図版内の英語・他言語の表記や図の内容から推定した補助候補です。画像を確認してから使用してください。', 'These suggestions are based on the illustration and its original labels. Check the image before using a suggestion.')}
               </p>
               <div className="image-suggestion-list">
                 {suggestedStructures.map((suggestion) => (
@@ -991,15 +994,15 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                     onClick={() => selectSuggestedStructure(suggestion)}
                   >
                     <span className="image-suggestion-name">
-                      <strong>{suggestion.japanese}</strong>
-                      <span>{suggestion.english}</span>
+                      <strong>{en ? suggestion.english : suggestion.japanese}</strong>
+                      {en ? <span lang="ja">{suggestion.japanese}</span> : <span>{suggestion.english}</span>}
                     </span>
-                    <span className="image-suggestion-state">{suggestion.termId ? '登録済み' : '未登録'}</span>
+                    <span className="image-suggestion-state">{suggestion.termId ? t('登録済み', 'Registered') : t('未登録', 'Unregistered')}</span>
                   </button>
                 ))}
               </div>
               <p className="image-suggestion-footnote">
-                登録済み候補はそのまま使用できます。未登録候補もラベルに使え、一括更新ファイルの要登録リストに含まれます。
+                {t('登録済み候補はそのまま使用できます。未登録候補もラベルに使え、一括更新ファイルの要登録リストに含まれます。', 'You can use any suggestion. New terms will be listed for registration in the update file.')}
               </p>
             </section>
           ) : null}
@@ -1016,7 +1019,8 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
             {resolutionMessage(draftResolution)}
           </p>
           {draftLabelIsDuplicate ? (
-            <p className="error-text">ラベル番号「{draft.label.trim()}」はこの画像ですでに使われています。</p>
+            <p className="error-text">{en ? `Label ${draft.label.trim()} is already in use on this image.`
+              : `ラベル番号「${draft.label.trim()}」はこの画像ですでに使われています。`}</p>
           ) : null}
 
           {draftCandidates.length > 0 && draftResolution.status !== 'resolved' ? (
@@ -1031,7 +1035,7 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                     setTermSearch(term.id);
                   }}
                 >
-                  {detailLabel(term)} / {term.id}
+                  {displayTerm(term)} / {term.id}
                 </button>
               ))}
             </div>
@@ -1043,15 +1047,15 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
             onClick={addLabel}
             disabled={!canAddDraft}
           >
-            {draftResolution.status === 'missing' ? '要登録としてラベルを追加' : 'ラベルを追加'}
+            {draftResolution.status === 'missing' ? t('要登録としてラベルを追加', 'Add label pending registration') : t('ラベルを追加', 'Add label')}
           </button>
 
           <label className="term-search-box">
-            用語検索
+            {t('用語検索', 'Find a term')}
             <input
               value={termSearch}
               onChange={(event) => setTermSearch(event.target.value)}
-              placeholder="termId / 日本語 / English / Latin"
+              placeholder={t('termId / 日本語 / English / Latin', 'Term ID / Japanese / English / Latin')}
             />
           </label>
           <div className="term-search-results">
@@ -1065,7 +1069,7 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                   setTermSearch(term.id);
                 }}
               >
-                {detailLabel(term)} / {term.id}
+                {displayTerm(term)} / {term.id}
               </button>
             ))}
           </div>
@@ -1076,12 +1080,13 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
         <div className="modal-heading">
           <div>
             <p className="eyebrow">Label update bundle</p>
-            <h3>作成中のラベル</h3>
-            <p className="muted">要登録 {currentBundle.termsToRegister.length}件 / ラベル {labels.length}件</p>
+            <h3>{t('作成中のラベル', 'Draft labels')}</h3>
+            <p className="muted">{en ? `${currentBundle.termsToRegister.length} pending / ${labelCountText(labels.length)}`
+              : `要登録 ${currentBundle.termsToRegister.length}件 / ラベル ${labels.length}件`}</p>
           </div>
           <div className="button-row">
             <button type="button" className="secondary-button" disabled={!canExport} onClick={copyJson}>
-              一括更新JSONコピー
+              {t('一括更新JSONコピー', 'Copy JSON update')}
             </button>
             <button
               type="button"
@@ -1091,7 +1096,7 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                 downloadText(`${selectedImage.id}-anatodrill-label-update.json`, jsonOutput, 'application/json')
               }
             >
-              一括更新JSON
+              {t('一括更新JSON', 'Download JSON update')}
             </button>
             <button
               type="button"
@@ -1101,17 +1106,17 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                 downloadText(`${selectedImage.id}-anatodrill-label-update.csv`, csvOutput, 'text/csv;charset=utf-8')
               }
             >
-              一括更新CSV
+              {t('一括更新CSV', 'Download CSV update')}
             </button>
             <button
               type="button"
               className="primary-button"
               disabled={!canExportAll}
               onClick={() =>
-                downloadText('anatodrill-label-update-all.csv', allCsvOutput, 'text/csv;charset=utf-8')
+                downloadText('anatodrill-label-update-all.csv', labelUpdateBundleToCsv(allBundle, terms), 'text/csv;charset=utf-8')
               }
             >
-              全図版一括CSV
+              {t('全図版一括CSV', 'CSV update for all plates')}
             </button>
             <button
               type="button"
@@ -1119,64 +1124,66 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
               disabled={!canExport}
               onClick={() => downloadText(`${selectedImage.id}-labels-only.json`, labelsOnlyJsonOutput, 'application/json')}
             >
-              ラベルJSONのみ
+              {t('ラベルJSONのみ', 'Labels only (JSON)')}
             </button>
             <button
               type="button"
               className="secondary-button"
               disabled={!canExport || pendingLabels.length > 0}
-              title={pendingLabels.length > 0 ? '要登録用語があるため、一括更新ファイルを使用してください。' : ''}
+              title={pendingLabels.length > 0 ? t('要登録用語があるため、一括更新ファイルを使用してください。', 'Use the update file to include terms awaiting registration.') : ''}
               onClick={() =>
                 downloadText(`${selectedImage.id}-image_labels.csv`, labelsOnlyCsvOutput, 'text/csv;charset=utf-8')
               }
             >
-              image_labels.csvのみ
+              {t('image_labels.csvのみ', 'Current image (image_labels.csv)')}
             </button>
             <button
               type="button"
               className="secondary-button"
               disabled={!canExportAll || allBundle.termsToRegister.length > 0}
-              title={allBundle.termsToRegister.length > 0 ? '要登録用語があるため、全図版一括CSVを使用してください。' : ''}
+              title={allBundle.termsToRegister.length > 0 ? t('要登録用語があるため、全図版一括CSVを使用してください。', 'Use the CSV update for all plates to include terms awaiting registration.') : ''}
               onClick={() =>
-                downloadText('anatodrill-image_labels-all.csv', allLabelsOnlyCsvOutput, 'text/csv;charset=utf-8')
+                downloadText('anatodrill-image_labels-all.csv', allLabelsToCsvRows(selectableImages, labelsByImageId, terms), 'text/csv;charset=utf-8')
               }
             >
-              全image_labels.csv
+              {t('全image_labels.csv', 'All images (image_labels.csv)')}
             </button>
             <button type="button" className="secondary-button danger" onClick={resetCurrentDraft}>
-              この画像を元に戻す
+              {t('この画像を元に戻す', 'Reset labels for this image')}
             </button>
           </div>
         </div>
         {!canExport ? (
           <p className="error-text">
-            同名で曖昧な用語、重複番号、空欄、または不正な座標があります。修正後に出力してください。
+            {t('同名で曖昧な用語、重複番号、空欄、または不正な座標があります。修正後に出力してください。', 'Resolve ambiguous terms, duplicate numbers, missing values and invalid coordinates before exporting.')}
           </p>
         ) : null}
         {currentBundle.termsToRegister.length > 0 ? (
           <section className="pending-term-panel" aria-labelledby="pending-term-title">
             <div className="pending-term-heading">
-              <h4 id="pending-term-title">要登録リスト</h4>
-              <span>{currentBundle.termsToRegister.length}件</span>
+              <h4 id="pending-term-title">{t('要登録リスト', 'Terms awaiting registration')}</h4>
+              <span>{currentBundle.termsToRegister.length}{!en && '件'}</span>
             </div>
-            <p>この用語は未登録ですが、ラベル作業を続けられます。一括更新JSON・CSVに登録情報として同梱されます。</p>
+            <p>{t('この用語は未登録ですが、ラベル作業を続けられます。一括更新JSON・CSVに登録情報として同梱されます。', 'You can continue labeling. These terms will be included in the JSON and CSV updates.')}</p>
             <div className="pending-term-list">
               {currentBundle.termsToRegister.map((pending) => (
                 <article key={pending.input} className="pending-term-card">
                   <strong>{pending.japanese || pending.input}</strong>
-                  <span>{pending.english || '英語：登録時に補完'}</span>
-                  <span>{pending.latin || 'ラテン語：登録時に補完'}</span>
-                  <small>候補ID: {pending.suggestedId || '登録時に決定'} / {pending.usedBy.join(', ')}</small>
+                  <span>{pending.english || t('英語：登録時に補完', 'English name pending')}</span>
+                  <span>{pending.latin || t('ラテン語：登録時に補完', 'Latin name pending')}</span>
+                  <small>{t('候補ID: ', 'Suggested ID · ')}{pending.suggestedId || t('登録時に決定', 'Set at registration')} / {pending.usedBy.join(', ')}</small>
                 </article>
               ))}
             </div>
           </section>
         ) : null}
         {duplicateLabels.length > 0 ? (
-          <p className="error-text">重複しているラベル番号: {duplicateLabels.join(', ')}</p>
+          <p className="error-text">{t('重複しているラベル番号: ', 'Duplicate label numbers ')}{duplicateLabels.join(', ')}</p>
         ) : null}
-        {!canExportAll ? <p className="error-text">別の図版にも修正が必要な下書きがあります。</p> : null}
-        {copyStatus ? <p className="status-line">{copyStatus}</p> : null}
+        {!canExportAll ? <p className="error-text">{t('別の図版にも修正が必要な下書きがあります。', 'A draft on another plate also needs attention.')}</p> : null}
+        {copyStatus ? <p className="status-line">{copyStatus === 'reset'
+          ? t('この画像の下書きをCSV登録済みの状態へ戻しました。', 'Restored the labels for this image from the original CSV.')
+          : t('ラベルと要登録リストを含む一括更新JSONをコピーしました。', 'Copied the JSON update with labels and pending terms.')}</p> : null}
 
         <div className="label-table-scroll">
           <table className="label-editor-table">
@@ -1228,16 +1235,16 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
                     </td>
                     <td>
                       {resolution.status === 'resolved' && term ? (
-                        detailLabel(term)
+                        displayTerm(term)
                       ) : resolution.status === 'missing' ? (
-                        <span className="pending-registration-text">要登録: {resolution.input}</span>
+                        <span className="pending-registration-text">{t('要登録: ', 'Pending registration · ')}{resolution.input}</span>
                       ) : (
                         <span className="error-text">{resolutionMessage(resolution)}</span>
                       )}
                     </td>
                     <td>
                       <button type="button" className="secondary-button danger" onClick={() => deleteLabel(label.id)}>
-                        削除
+                        {t('削除', 'Delete')}
                       </button>
                     </td>
                   </tr>
@@ -1249,11 +1256,11 @@ export function LabelEditor({ images, terms }: LabelEditorProps) {
 
         <div className="label-output-grid">
           <label>
-            一括更新JSON
+            {t('一括更新JSON', 'Download JSON update')}
             <textarea readOnly value={jsonOutput} />
           </label>
           <label>
-            一括更新CSV
+            {t('一括更新CSV', 'Download CSV update')}
             <textarea readOnly value={csvOutput} />
           </label>
         </div>

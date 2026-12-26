@@ -1,5 +1,5 @@
 import { useLanguage } from '../lib/language';
-import { challenge, review, practice, hasEnglishContent } from '../lib/learningMenu';
+import { challenge, review, practice } from '../lib/learningMenu';
 import type { LearningData, Question, Term, ViewKey } from '../types/anatodrill';
 import { APP_VERSION } from '../lib/constants';
 import { studySummary } from '../lib/studyHistory';
@@ -66,7 +66,7 @@ export function Home({level, onLevelChange, bank, questions, data, reviewCount, 
             {practice.map(({ key, label, note }) => (
             <button key={key} className={`menu-${key}`} type="button" onClick={() => onNavigate(key)}>
               <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true"><path d={icons[key]}/></svg>
-              <span>{t(label[0], label[1])}<small>{t(note[0], note[1])}{en && !hasEnglishContent(key) && ' (JA)'}</small></span>
+              <span>{t(label[0], label[1])}<small>{t(note[0], note[1])}</small></span>
             </button>
           ))}</div>
         </section>
@@ -87,7 +87,7 @@ export function Home({level, onLevelChange, bank, questions, data, reviewCount, 
           onNavigate('questions');
         }}>{t('問題一覧', 'Question list')}</a>
         <a className="teacher-link" href={en ? '?teacher=1&lang=en' : '?teacher=1'}>{t('教員用ツール', 'Teacher tools')}</a>
-        <button type="button" onClick={()=>onNavigate('credits')}>{t('画像クレジット', 'Image credits (JA)')}</button>
+        <button type="button" onClick={()=>onNavigate('credits')}>{t('画像クレジット', 'Image credits')}</button>
         <span>v{APP_VERSION}</span>
       </footer>
     </main>
