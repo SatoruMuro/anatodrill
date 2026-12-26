@@ -22,7 +22,7 @@ export const DRILL_PRESET_OPTIONS: Array<{
   hint?: string;
   empty?: string;
 }> = [
-  { value: 'today10', label: '今日の10問', description: '選択した範囲からランダムに最大10問' },
+  { value: 'today10', label: '10問', description: '選択した範囲からランダムに最大10問' },
   { value: 'twenty', label: '20問', description: '選択した範囲からランダムに最大20問' },
   { value: 'all', label: 'すべて', description: '選択した範囲の全問題' },
   {

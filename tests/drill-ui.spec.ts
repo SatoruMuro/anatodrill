@@ -8,9 +8,10 @@ test('focused drill presets cap the session at 10 and 20 questions', async ({ pa
   await page.getByRole('button', { name: 'ホーム' }).click();
   await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
 
-  await expect(page.getByRole('button', { name: '今日の10問' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '10問', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('出題 10問', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ドリル開始' }).click();
+  await expect(page.getByRole('heading', { name: '10問', exact: true })).toBeVisible();
   await expect(page.getByText('1 / 10')).toBeVisible();
 
   await page.getByRole('button', { name: 'ホーム' }).click();
