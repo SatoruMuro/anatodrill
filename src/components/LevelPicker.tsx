@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { difficulties, type ChallengeLevel, type Difficulty } from '../lib/levels';
 import './levels.css';
 
@@ -7,7 +7,7 @@ type Props =
   | { single?: false; value: Difficulty[]; onChange: (value: Difficulty[]) => void };
 
 export function LevelPicker(props: Props) {
-  const { levels, t } = useChallengeLanguage();
+  const { levels, t } = useLanguage();
   function select(level: ChallengeLevel) {
     if (props.single) return props.onChange(level);
     if (level === 'all') return props.onChange([]);
@@ -15,7 +15,7 @@ export function LevelPicker(props: Props) {
     props.onChange(next.length === difficulties.length ? [] : next);
   }
   return <div className="level-picker" role="group" aria-label={t('出題レベル', 'Difficulty')}>
-    {!props.single && <div>出題レベル <small>複数選択可</small></div>}
+    {!props.single && <div>{t('出題レベル', 'Difficulty')} <small>{t('複数選択可', 'Select one or more')}</small></div>}
     <div className="level-options">
       {([...difficulties, 'all'] as const).map(level => {
         const selected = props.single ? level === props.value :

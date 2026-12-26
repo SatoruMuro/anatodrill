@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { questionCount, useLanguage } from '../lib/language';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type {
   AnatomyImage,
@@ -40,10 +40,6 @@ interface DrillModeProps {
   onRecordAnswer: (record: AnswerRecord) => void;
 }
 
-const englishChoices = {
-  japanese: 'Japanese', english: 'English', latin: 'Latin', trilingual: 'Japanese / English / Latin',
-};
-
 function challengeMessage(correct: number, en: boolean): string {
   if (en) {
     if (correct === 10) return 'Perfect score!';
@@ -66,8 +62,9 @@ export function DrillMode({
   challengeLevel,
   onRecordAnswer,
 }: DrillModeProps) {
-  const { en, t, levels: names } = useChallengeLanguage();
+  const { language, en, t, levels: names } = useLanguage();
   const [levels, setLevels] = useState<Difficulty[]>(challengeMode && challengeLevel !== 'all' ? [challengeLevel] : []);
+  const levelText = levelLabel(levels, names, en ? ', ' : '・');
   const [sessionId, setSessionId] = useState(1);
   const [index, setIndex] = useState(0);
   const [started, setStarted] = useState(challengeMode);
@@ -76,9 +73,14 @@ export function DrillMode({
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectQuestionIds, setIncorrectQuestionIds] = useState<string[]>([]);
   const [reviewingIncorrect, setReviewingIncorrect] = useState(false);
-  // A manual choice overrides the interface default for the rest of this session.
-  const [preferredChoices, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>();
-  const choiceLanguageMode = preferredChoices ?? (en ? 'english' : 'trilingual');
+  // Only Challenge's Auto option follows a language switch. A drill keeps its
+  // answer format, since weak and unseen terms use that format's progress.
+  const defaultChoices = en ? 'english' : 'trilingual';
+  const [preferredChoices, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode | undefined>(
+    () => challengeMode ? undefined : defaultChoices,
+  );
+  const choiceLanguageMode = preferredChoices ?? defaultChoices;
+  const answerLanguage = choiceLanguageModeLabel(choiceLanguageMode, language);
   const [preset, setPreset] = useState<DrillPreset>('today10');
   const [region, setRegion] = useState<DrillRegion>('all');
   const [category, setCategory] = useState<DrillCategory>('all');
@@ -92,7 +94,7 @@ export function DrillMode({
     () => countDrillCandidates(eligibleQuestions, preset, data, choiceLanguageMode),
     [choiceLanguageMode, data, eligibleQuestions, preset],
   );
-  const selectedPreset = DRILL_PRESET_OPTIONS.find((option) => option.value === preset);
+  const selectedPreset = DRILL_PRESET_OPTIONS.find(option => option.value === preset)![language];
 
   const createQueue = () => challengeMode
     ? buildChallengeQueue(eligibleQuestions)
@@ -163,58 +165,63 @@ export function DrillMode({
     return (
       <main className="page-shell narrow drill-settings">
         <section className="mode-heading">
-          <div><p className="eyebrow">Custom drills</p><h2>カスタムドリル</h2></div>
-          <span className="progress-pill" role="status">出題 {candidateCount}問</span>
+          <div><p className="eyebrow">{t('Custom drills', 'Practice settings')}</p><h2>{t('カスタムドリル', 'Custom drills')}</h2></div>
+          <span className="progress-pill" role="status">{t('出題 ' + candidateCount + '問', questionCount(candidateCount))}</span>
         </section>
 
         <form className="setup-form" onSubmit={start}>
           <fieldset className="drill-presets">
-            <legend>問題数・出題方式</legend>
+            <legend>{t('問題数・出題方式', 'Number of questions and focus')}</legend>
             <div className="preset-options">
-              {DRILL_PRESET_OPTIONS.map(({ value, label, hint }) => (
-                <button type="button" key={value} aria-pressed={preset === value}
-                  className={hint ? 'focused-preset' : undefined}
-                  onClick={() => setPreset(value)}>
-                  {label}
-                  {hint && <small>{hint}</small>}
-                </button>
-              ))}
+              {DRILL_PRESET_OPTIONS.map(option => {
+                const { value } = option;
+                const { label, hint } = option[language];
+                return (
+                  <button type="button" key={value} aria-pressed={preset === value}
+                    className={hint ? 'focused-preset' : undefined}
+                    onClick={() => setPreset(value)}>
+                    {label}
+                    {hint && <small>{hint}</small>}
+                  </button>
+                );
+              })}
             </div>
             <p className="preset-note" aria-live="polite">
-              {candidateCount ? selectedPreset?.description : selectedPreset?.empty ?? 'この条件に合う問題はありません。'}
+              {candidateCount ? selectedPreset.description : selectedPreset.empty ?? t('この条件に合う問題はありません。', 'No questions match your filters.')}
             </p>
           </fieldset>
           <LevelPicker value={levels} onChange={setLevels} />
           <div className="drill-setup-grid">
             <label>
-              表示言語
+              {t('選択肢の表示言語', 'Answer language')}
               <select value={choiceLanguageMode} onChange={(event) => setChoiceLanguageMode(event.target.value as SelectableChoiceLanguageMode)}>
-                {CHOICE_LANGUAGE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.drillLabel}</option>)}
+                {CHOICE_LANGUAGE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.drillLabel, option.englishLabel)}</option>)}
               </select>
             </label>
             <label>
-              解剖学的部位
+              {t('解剖学的部位', 'Body region')}
               <select value={region} onChange={(event) => setRegion(event.target.value as DrillRegion)}>
-                {REGION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {REGION_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.label, option.englishLabel)}</option>)}
               </select>
             </label>
             <label>
-              構造カテゴリ
+              {t('構造カテゴリ', 'Structure type')}
               <select value={category} onChange={(event) => setCategory(event.target.value as DrillCategory)}>
-                {CATEGORY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {CATEGORY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.label, option.englishLabel)}</option>)}
               </select>
             </label>
             <label>
-              問題形式
+              {t('問題形式', 'Question format')}
               <select value={questionFormat} onChange={(event) => setQuestionFormat(event.target.value as DrillQuestionFormat)}>
-                {QUESTION_FORMAT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                {QUESTION_FORMAT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{t(option.label, option.englishLabel)}</option>)}
               </select>
             </label>
           </div>
 
           <div className="drill-submit">
-            <p>フィルタ対象 {eligibleQuestions.length}問 / 今回の出題 {candidateCount}問</p>
-            <button type="submit" className="primary-button" disabled={candidateCount === 0}>ドリル開始</button>
+            <p>{en ? `${eligibleQuestions.length.toLocaleString('en')} matching · ${candidateCount.toLocaleString('en')} in this drill` :
+              `フィルタ対象 ${eligibleQuestions.length}問 / 今回の出題 ${candidateCount}問`}</p>
+            <button type="submit" className="primary-button" disabled={candidateCount === 0}>{t('ドリル開始', 'Start drill')}</button>
           </div>
         </form>
       </main>
@@ -269,13 +276,13 @@ export function DrillMode({
     return (
       <main className="page-shell">
         <section className="result-hero">
-          <p className="eyebrow">Drill complete　{levelLabel(levels)}</p>
-          <h2>{queue.length ? 'このセットのドリルが終わりました。' : '出題できる問題がありません。'}</h2>
-          <p>{queue.length}問を解答しました。</p>
-          <p>選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
+          <p className="eyebrow">{en ? 'Custom drills' : 'Drill complete'} · {levelText}</p>
+          <h2>{queue.length ? t('このセットのドリルが終わりました。', 'Drill complete') : t('出題できる問題がありません。', 'No questions available.')}</h2>
+          <p>{en ? `${correctCount} of ${queue.length} correct` : `${queue.length}問を解答しました。`}</p>
+          <p>{t('選択肢', 'Answer choices')} · {answerLanguage}</p>
           <div className="button-row">
-            {queue.length && candidateCount > 0 ? <button type="button" className="primary-button" onClick={restart}>同じ条件でもう一度</button> : null}
-            <button type="button" className="secondary-button" onClick={() => setStarted(false)}>条件を選び直す</button>
+            {queue.length && candidateCount > 0 ? <button type="button" className="primary-button" onClick={restart}>{t('同じ条件でもう一度', 'Repeat with these settings')}</button> : null}
+            <button type="button" className="secondary-button" onClick={() => setStarted(false)}>{t('条件を選び直す', 'Change settings')}</button>
           </div>
         </section>
       </main>
@@ -288,10 +295,10 @@ export function DrillMode({
       <section className={challengeMode ? "mode-heading challenge-heading" : "mode-heading"}>
         <div>
           <p className="eyebrow">
-            {en ? names[challengeLevel] : levelLabel(levels)}
+            {levelText}
             {levels.length !== 1 && t(' ／ この問題は', ' · ') + names[termsById.get(current.answerTermId)!.difficulty!]}
           </p>
-          <h2>{challengeMode ? t('解剖学用語10問Challenge', '10-Question Challenge') : selectedPreset?.label}</h2>
+          <h2>{challengeMode ? t('解剖学用語10問Challenge', '10-Question Challenge') : selectedPreset.label}</h2>
           {challengeMode ? (
             <label className="choice-language">
               {t('選択肢', 'Answer choices')}
@@ -299,11 +306,11 @@ export function DrillMode({
                 setChoiceLanguageMode(event.target.value === 'auto' ? undefined : event.target.value as SelectableChoiceLanguageMode)}>
                 <option value="auto">{t('自動（3言語併記）', 'Auto (English)')}</option>
                 {CHOICE_LANGUAGE_OPTIONS.map(option => (
-                  <option key={option.value} value={option.value}>{en ? englishChoices[option.value] : option.label}</option>
+                  <option key={option.value} value={option.value}>{t(option.label, option.englishLabel)}</option>
                 ))}
               </select>
             </label>
-          ) : <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>}
+          ) : <p className="muted">{t('選択肢', 'Answer choices')} · {answerLanguage}</p>}
         </div>
         <span className="progress-pill">{index + 1} / {queue.length}</span>
       </section>

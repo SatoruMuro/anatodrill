@@ -1,4 +1,5 @@
-import { levelNames } from '../lib/levels';
+import { useLanguage, questionCount } from '../lib/language';
+import { review } from '../lib/learningMenu';
 import { useState, type FormEvent } from 'react';
 import type {
   AnatomyImage,
@@ -21,6 +22,7 @@ interface ReviewModeProps {
 }
 
 export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer }: ReviewModeProps) {
+  const { language, levels, en, t } = useLanguage();
   const [started, setStarted] = useState(false);
   const [format, setFormat] = useState<SelectableChoiceLanguageMode | 'all'>('all');
   const [queue, setQueue] = useState<ReviewItem[]>([]);
@@ -38,46 +40,56 @@ export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer 
     setStarted(true);
   };
 
+  const heading = t(...review.label);
+  const section = t('Today’s review', 'Spaced repetition');
+
   if (!started) {
     return (
       <main className="page-shell narrow">
         <section className="mode-heading">
           <div>
-            <p className="eyebrow">Today’s review</p>
-            <h2>今日の復習</h2>
-            <p className="muted">学習済みの用語から、復習日を迎えたものを出題します。</p>
+            <p className="eyebrow">{section}</p>
+            <h2>{heading}</h2>
+            <p className="muted">{t('学習済みの用語から、復習日を迎えたものを出題します。', 'Review terms you’ve studied that are due today or overdue.')}</p>
           </div>
-          <span className="progress-pill">対象 {available.length}問</span>
+          <span className="progress-pill">{en ? `${available.length} due` : `対象 ${available.length}問`}</span>
         </section>
 
         <form className="setup-form" onSubmit={startReview}>
           <label>
-            復習形式
+            {t('復習形式', 'Answer language')}
             <select
               value={format}
               onChange={(event) => setFormat(event.target.value as typeof format)}
             >
-              <option value="all">すべて（学習時の言語）</option>
-              {CHOICE_LANGUAGE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}（{items.filter(item => item.choiceLanguageMode === option.value).length}問）
-                </option>
-              ))}
+              <option value="all">{t('すべて（学習時の言語）', 'All (as studied)')}</option>
+              {CHOICE_LANGUAGE_OPTIONS.map(option => {
+                const count = items.filter(item => item.choiceLanguageMode === option.value).length;
+                return (
+                  <option key={option.value} value={option.value}>
+                    {en ? `${option.englishLabel} (${count})` : `${option.label}（${count}問）`}
+                  </option>
+                );
+              })}
             </select>
           </label>
 
-          <section className="test-set-detail" aria-label="選択中の復習形式">
-            <h3>{selected?.label ?? 'すべての復習形式'}</h3>
-            <p>{selected?.description ?? '用語ごとに、学習したときの言語で出題します。'}</p>
+          <section className="test-set-detail" aria-label={t('選択中の復習形式', 'Selected review format')}>
+            <h3>{selected ? t(selected.label, selected.englishLabel) : t('すべての復習形式', 'All answer languages')}</h3>
+            <p>{selected ? t(selected.description, selected.englishDescription) :
+              t('用語ごとに、学習したときの言語で出題します。', 'Each term uses the answer language you studied it in.')}</p>
             {available.length ? (
-              <p>正解すると次の復習までの間隔が延び、間違えた用語は今日もう一度復習できます。</p>
+              <p>{t('正解すると次の復習までの間隔が延び、間違えた用語は今日もう一度復習できます。',
+                'A correct answer increases the review interval. You can try missed terms again today.')}</p>
             ) : (
-              <p>{items.length ? 'この形式で復習する用語はありません。' : '今日の復習はありません。10問Challengeやドリルで解いた用語が、復習日になるとここに並びます。'}</p>
+              <p>{items.length ? t('この形式で復習する用語はありません。', 'No terms are due in this answer language.') :
+                t('今日の復習はありません。10問Challengeやドリルで解いた用語が、復習日になるとここに並びます。',
+                  'Nothing is due today. Terms from the challenge and custom drills will appear here when it’s time to review them.')}</p>
             )}
           </section>
 
           <button type="submit" className="primary-button" disabled={!available.length}>
-            復習開始
+            {t('復習開始', 'Start review')}
           </button>
         </form>
       </main>
@@ -88,12 +100,14 @@ export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer 
     return (
       <main className="page-shell">
         <section className="result-hero">
-          <p className="eyebrow">Today’s review</p>
-          <h2>{items.length ? '今回の復習が終わりました。' : '今日の復習は完了です。'}</h2>
-          <p>{queue.length}問を復習しました。</p>
-          {items.length > 0 && <p>今日復習できる問題があと{items.length}問あります。間違えた用語も含みます。</p>}
+          <p className="eyebrow">{section}</p>
+          <h2>{items.length ? t('今回の復習が終わりました。', 'Review session complete') : t('今日の復習は完了です。', 'Today’s review is complete')}</h2>
+          <p>{en ? `You reviewed ${questionCount(queue.length)}.` : `${queue.length}問を復習しました。`}</p>
+          {items.length > 0 && <p>{en
+            ? `${questionCount(items.length)} still due today, including any missed terms.`
+            : `今日復習できる問題があと${items.length}問あります。間違えた用語も含みます。`}</p>}
           <button type="button" className="secondary-button" onClick={() => setStarted(false)}>
-            復習画面に戻る
+            {t('復習画面に戻る', 'Back to review')}
           </button>
         </section>
       </main>
@@ -108,10 +122,10 @@ export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer 
     <main className="page-shell narrow">
       <section className="mode-heading">
         <div>
-          <p className="eyebrow">Today’s review　{difficulty && levelNames[difficulty]}</p>
-          <h2>今日の復習</h2>
-          <p className="muted">選択肢: {choiceLanguageModeLabel(choiceLanguageMode)}</p>
-          {progress?.wrongCount ? <p className="muted">この用語の誤答数: {progress.wrongCount}</p> : null}
+          <p className="eyebrow">{section} · {difficulty && levels[difficulty]}</p>
+          <h2>{heading}</h2>
+          <p className="muted">{t('選択肢', 'Answer choices')} · {choiceLanguageModeLabel(choiceLanguageMode, language)}</p>
+          {progress?.wrongCount ? <p className="muted">{t('この用語の誤答数', 'Mistakes on this term')} · {progress.wrongCount}</p> : null}
         </div>
         <span className="progress-pill">
           {index + 1} / {queue.length}
@@ -123,11 +137,12 @@ export function ReviewMode({ items, termsById, imagesById, data, onRecordAnswer 
         question={current}
         termsById={termsById}
         imagesById={imagesById}
-        sequenceLabel={`復習 ${index + 1}`}
+        sequenceLabel={`${t('復習', 'Review')} ${index + 1}`}
         choiceLanguageMode={choiceLanguageMode}
-        continueLabel={index + 1 === queue.length ? '完了' : '次へ'}
+        continueLabel={index + 1 === queue.length ? t('完了', 'Finish') : t('次へ', 'Next')}
         onAnswer={onRecordAnswer}
         onContinue={() => {
+          window.scrollTo(0, 0);
           if (index + 1 >= queue.length) {
             setCompleted(true);
           } else {

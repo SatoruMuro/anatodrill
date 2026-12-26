@@ -1,8 +1,11 @@
+import type { Language } from './language';
 import type { ChoiceLanguageMode, Question, SelectableChoiceLanguageMode, Term } from '../types/anatodrill';
 
 interface ChoiceLanguageOption {
   value: SelectableChoiceLanguageMode;
   label: string;
+  englishLabel: string;
+  englishDescription: string;
   drillLabel: string;
   testLabel: string;
   description: string;
@@ -11,6 +14,8 @@ interface ChoiceLanguageOption {
 export const CHOICE_LANGUAGE_OPTIONS: readonly ChoiceLanguageOption[] = [
   {
     value: 'trilingual',
+    englishLabel: 'Japanese / English / Latin',
+    englishDescription: 'Each choice shows the term in Japanese, English and Latin.',
     label: '日本語・英語・ラテン語併記',
     drillLabel: '3言語併記',
     testLabel: '3言語併記テスト',
@@ -18,6 +23,8 @@ export const CHOICE_LANGUAGE_OPTIONS: readonly ChoiceLanguageOption[] = [
   },
   {
     value: 'japanese',
+    englishLabel: 'Japanese',
+    englishDescription: 'Answer choices appear in Japanese only.',
     label: '日本語のみ',
     drillLabel: '日本語',
     testLabel: '日本語テスト',
@@ -25,6 +32,8 @@ export const CHOICE_LANGUAGE_OPTIONS: readonly ChoiceLanguageOption[] = [
   },
   {
     value: 'english',
+    englishLabel: 'English',
+    englishDescription: 'Answer choices appear in English only.',
     label: '英語のみ',
     drillLabel: '英語',
     testLabel: '英語テスト',
@@ -32,6 +41,8 @@ export const CHOICE_LANGUAGE_OPTIONS: readonly ChoiceLanguageOption[] = [
   },
   {
     value: 'latin',
+    englishLabel: 'Latin',
+    englishDescription: 'Answer choices appear in Latin only.',
     label: 'ラテン語のみ',
     drillLabel: 'ラテン語',
     testLabel: 'ラテン語テスト',
@@ -43,12 +54,13 @@ export function isChoiceLanguageMode(value: unknown): value is ChoiceLanguageMod
   return value === 'trilingual' || value === 'japanese' || value === 'english' || value === 'latin' || value === 'bilingual';
 }
 
-export function choiceLanguageModeLabel(mode: ChoiceLanguageMode): string {
+export function choiceLanguageModeLabel(mode: ChoiceLanguageMode, language: Language = 'ja'): string {
   if (mode === 'bilingual') {
-    return '日本語・英語併記（旧形式）';
+    return language === 'en' ? 'Japanese / English (legacy)' : '日本語・英語併記（旧形式）';
   }
 
-  return CHOICE_LANGUAGE_OPTIONS.find((option) => option.value === mode)?.label ?? mode;
+  const option = CHOICE_LANGUAGE_OPTIONS.find(option => option.value === mode);
+  return (language === 'en' ? option?.englishLabel : option?.label) ?? mode;
 }
 
 export function termChoiceLabel(term: Term, mode: ChoiceLanguageMode): string {

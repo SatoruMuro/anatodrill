@@ -1,4 +1,4 @@
-import { englishLevels, type Language } from './challengeLanguage';
+import { englishLevels, type Language } from './language';
 import { levelNames, type ChallengeLevel } from './levels';
 
 const ANATODRILL_HOME_URL = 'https://satorumuro.github.io/anatodrill/';

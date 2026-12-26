@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { useEffect, useRef, useState } from 'react';
 import type { ChallengeLevel } from '../lib/levels';
 import { boardPrefix, pending, rankingUrl, weeklyStore, validName, weekLabel, type Entry, type Run } from '../lib/weekly';
@@ -16,7 +16,7 @@ const percent = (correct: number, runs: number) =>
   runs ? Number((correct * 10 / runs).toFixed(1)) + '%' : '—';
 
 function Podium({entries, mine}: {entries: Entry[]; mine?: Entry | null}) {
-  const { en } = useChallengeLanguage();
+  const { en } = useLanguage();
   return <ol className="podium">
     {entries.map(e => <li key={e.name} className={mine?.name === e.name ? 'my-entry' : ''}>
       <span className={'place place-' + e.rank}>{e.rank}{!en && <small>位</small>}</span>
@@ -26,7 +26,7 @@ function Podium({entries, mine}: {entries: Entry[]; mine?: Entry | null}) {
 }
 
 export function Weekly({level, current}: {level: ChallengeLevel; current?: Run}) {
-  const { en, t, levels } = useChallengeLanguage();
+  const { en, t, levels } = useLanguage();
   const {useWeekly, join, leave, refresh} = weeklyStore(level);
   const state = useWeekly();
   const label = levels[level];

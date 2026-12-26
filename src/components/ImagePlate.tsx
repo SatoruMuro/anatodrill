@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import type { AnatomyImage, ImagePlateLabel } from '../types/anatodrill';
 import { assetUrl } from '../lib/questions';
 
@@ -14,7 +14,7 @@ interface ImagePlateProps {
 }
 
 export function ImagePlate({ image, lazy, activeLabel, targetOnly, feedbackLabel, selectedLabel, altText, onSelectLabel }: ImagePlateProps) {
-  const { t } = useChallengeLanguage();
+  const { t } = useLanguage();
   const labels = targetOnly ? image.labels.filter(label => label.label === activeLabel) : image.labels;
   return (
     <div className="plate-viewer">

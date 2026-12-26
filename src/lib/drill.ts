@@ -15,55 +15,84 @@ import { questionModality } from './modality';
 export type DrillRegion = 'all' | 'head_neck' | 'upper_limb' | 'lower_limb' | 'back_spine' | 'thorax' | 'abdomen' | 'pelvis' | 'trunk' | 'general';
 export type DrillCategory = 'all' | 'bone' | 'muscle' | 'vessel' | 'nerve' | 'organ' | 'other';
 
-export const DRILL_PRESET_OPTIONS: Array<{
-  value: DrillPreset;
+interface PresetCopy {
   label: string;
   description: string;
   hint?: string;
   empty?: string;
-}> = [
-  { value: 'today10', label: '10問', description: '選択した範囲からランダムに最大10問' },
-  { value: 'twenty', label: '20問', description: '選択した範囲からランダムに最大20問' },
-  { value: 'all', label: 'すべて', description: '選択した範囲の全問題' },
+}
+
+export const DRILL_PRESET_OPTIONS: Array<{ value: DrillPreset; ja: PresetCopy; en: PresetCopy }> = [
   {
-    value: 'weak10', label: '苦手10問', hint: '苦手な用語を復習',
-    description: '苦手な用語から最大10問。同じ表示言語で4回連続正解すると、苦手から外れます。',
-    empty: 'この条件で練習する苦手な用語はありません。',
+    value: 'today10',
+    ja: { label: '10問', description: '選択した範囲からランダムに最大10問' },
+    en: { label: '10 questions', description: 'Up to 10 random questions that match your filters.' },
   },
   {
-    value: 'unlearned10', label: '未学習10問', hint: '未解答の用語に挑戦',
-    description: '選んだ表示言語でまだ解いていない用語から最大10問',
-    empty: 'この条件の未学習項目はありません。',
+    value: 'twenty',
+    ja: { label: '20問', description: '選択した範囲からランダムに最大20問' },
+    en: { label: '20 questions', description: 'Up to 20 random questions that match your filters.' },
+  },
+  {
+    value: 'all',
+    ja: { label: 'すべて', description: '選択した範囲の全問題' },
+    en: { label: 'All questions', description: 'Every question that matches your filters.' },
+  },
+  {
+    value: 'weak10',
+    ja: {
+      label: '苦手10問', hint: '苦手な用語を復習',
+      description: '苦手な用語から最大10問。選択肢の言語を変えずに4回連続正解すると、苦手から外れます。',
+      empty: 'この条件で練習する苦手な用語はありません。',
+    },
+    en: {
+      label: '10 weak terms', hint: 'Focus on past mistakes',
+      description: 'Practice up to 10 weak terms. Get a term right four times in a row in the same answer language to remove it from this set.',
+      empty: 'No weak terms match your filters in this answer language.',
+    },
+  },
+  {
+    value: 'unlearned10',
+    ja: {
+      label: '未学習10問', hint: '未解答の用語に挑戦',
+      description: '選んだ言語の選択肢でまだ解いていない用語から最大10問',
+      empty: 'この条件の未学習項目はありません。',
+    },
+    en: {
+      label: '10 new terms', hint: 'Try unfamiliar terms',
+      description: 'Practice up to 10 terms you haven’t answered in this language yet.',
+      empty: 'No new terms match your filters in this answer language.',
+    },
   },
 ];
 
-export const REGION_OPTIONS: Array<{ value: DrillRegion; label: string }> = [
-  { value: 'all', label: 'すべて' },
-  { value: 'head_neck', label: '頭頸部' },
-  { value: 'upper_limb', label: '上肢' },
-  { value: 'lower_limb', label: '下肢' },
-  { value: 'back_spine', label: '背部・脊柱' },
-  { value: 'thorax', label: '胸部' },
-  { value: 'abdomen', label: '腹部' },
-  { value: 'pelvis', label: '骨盤' },
-  { value: 'trunk', label: '体幹' },
-  { value: 'general', label: '全身・一般' },
+export const REGION_OPTIONS: Array<{ value: DrillRegion; label: string; englishLabel: string }> = [
+  { value: 'all', label: 'すべて', englishLabel: 'All' },
+  { value: 'head_neck', label: '頭頸部', englishLabel: 'Head and neck' },
+  { value: 'upper_limb', label: '上肢', englishLabel: 'Upper limb' },
+  { value: 'lower_limb', label: '下肢', englishLabel: 'Lower limb' },
+  { value: 'back_spine', label: '背部・脊柱', englishLabel: 'Back and spine' },
+  { value: 'thorax', label: '胸部', englishLabel: 'Thorax' },
+  { value: 'abdomen', label: '腹部', englishLabel: 'Abdomen' },
+  { value: 'pelvis', label: '骨盤', englishLabel: 'Pelvis' },
+  { value: 'trunk', label: '体幹', englishLabel: 'Trunk' },
+  { value: 'general', label: '全身・一般', englishLabel: 'General' },
 ];
 
-export const CATEGORY_OPTIONS: Array<{ value: DrillCategory; label: string }> = [
-  { value: 'all', label: 'すべて' },
-  { value: 'bone', label: '骨' },
-  { value: 'muscle', label: '筋' },
-  { value: 'vessel', label: '血管' },
-  { value: 'nerve', label: '神経' },
-  { value: 'organ', label: '内臓・器官' },
-  { value: 'other', label: 'その他' },
+export const CATEGORY_OPTIONS: Array<{ value: DrillCategory; label: string; englishLabel: string }> = [
+  { value: 'all', label: 'すべて', englishLabel: 'All' },
+  { value: 'bone', label: '骨', englishLabel: 'Bones' },
+  { value: 'muscle', label: '筋', englishLabel: 'Muscles' },
+  { value: 'vessel', label: '血管', englishLabel: 'Blood vessels' },
+  { value: 'nerve', label: '神経', englishLabel: 'Nerves' },
+  { value: 'organ', label: '内臓・器官', englishLabel: 'Organs' },
+  { value: 'other', label: 'その他', englishLabel: 'Other' },
 ];
 
-export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label: string }> = [
-  { value: 'all', label: 'すべて' },
-  { value: 'image', label: '図全体' },
-  { value: 'numbered_plate', label: '図版（丸印）' },
+export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label: string; englishLabel: string }> = [
+  { value: 'all', label: 'すべて', englishLabel: 'All' },
+  { value: 'image', label: '図全体', englishLabel: 'Whole image' },
+  { value: 'numbered_plate', label: '図版（丸印）', englishLabel: 'Circled structure' },
 ];
 
 export function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): boolean {

@@ -6,8 +6,8 @@ export const levelNames: Record<ChallengeLevel, string> = {
   beginner: '初級', intermediate: '中級', advanced: '上級', all: '全レベル',
 };
 
-export function levelLabel(selection: readonly Difficulty[]) {
-  return selection.length ? difficulties.filter(d => selection.includes(d)).map(d => levelNames[d]).join('・') : levelNames.all;
+export function levelLabel(selection: readonly Difficulty[], names = levelNames, separator = '・') {
+  return selection.length ? difficulties.filter(d => selection.includes(d)).map(d => names[d]).join(separator) : names.all;
 }
 
 export function includesLevel(selection: readonly Difficulty[], difficulty?: Difficulty) {

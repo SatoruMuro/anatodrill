@@ -26,7 +26,7 @@ test.beforeEach(async ({page}) => {
   await page.route('https://script.google.com/**', route => route.abort());
 });
 
-test('switch in place, preserve choice order, zoom and grading, and isolate other modes', async ({ page }) => {
+test('switch in place, preserve choice order, zoom and grading, and keep English in drills', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
   await page.getByRole('button',{name:'English',exact:true}).click();
@@ -64,9 +64,9 @@ test('switch in place, preserve choice order, zoom and grading, and isolate othe
   expect(await choices.allTextContents()).toEqual(latin);
   expect(await progress()).toEqual(before);
   await page.getByRole('navigation').getByRole('button',{name:'Custom drills'}).click();
-  await expect(page.locator('html')).toHaveAttribute('lang','ja');
-  await expect(page.getByRole('heading',{name:'カスタムドリル'})).toBeVisible();
-  await expect(page.locator('.language-switch')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect(page.getByRole('heading',{name:'Custom drills'})).toBeVisible();
+  await expect(page.locator('.language-switch')).toBeVisible();
   await page.goto('./?challenge=10&lang=ja');
   await expect(page.locator('html')).toHaveAttribute('lang','ja');
 });

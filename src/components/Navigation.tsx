@@ -1,17 +1,17 @@
 import { useLayoutEffect, useRef } from 'react';
-import { tabs, editorTabs } from '../lib/learningMenu';
-import { useChallengeLanguage, type Language } from '../lib/challengeLanguage';
+import { tabs, editorTabs, hasEnglishContent } from '../lib/learningMenu';
+import { useLanguage, type Language } from '../lib/language';
 import type { ViewKey } from '../types/anatodrill';
 
 interface NavigationProps {
-  onLanguage?: (value: Language) => void;
+  onLanguage: (value: Language) => void;
   current: ViewKey;
   onNavigate: (view: ViewKey) => void;
   isDevMode?: boolean;
 }
 
 export function Navigation({ onLanguage, current, onNavigate, isDevMode = false }: NavigationProps) {
-  const { language, en, t } = useChallengeLanguage();
+  const { language, en, t } = useLanguage();
   const visibleItems = isDevMode ? editorTabs : tabs;
   const menu = useRef<HTMLElement>(null);
 
@@ -38,7 +38,7 @@ export function Navigation({ onLanguage, current, onNavigate, isDevMode = false 
   }, [current, language]);
 
   return (
-    <header className={onLanguage ? "app-header with-language" : "app-header"}>
+    <header className="app-header with-language">
       <div className="brand-block">
         <img className="brand-mark" src={`${import.meta.env.BASE_URL}anatodrill.svg`} alt="" />
         <div>
@@ -53,7 +53,7 @@ export function Navigation({ onLanguage, current, onNavigate, isDevMode = false 
             className={item.key === current ? 'nav-button active' : 'nav-button'}
             key={item.key}
             aria-current={item.key === current ? 'page' : undefined}
-            title={en && item.key !== 'home' && item.key !== 'challenge' ? 'Available in Japanese' : undefined}
+            title={en && !hasEnglishContent(item.key) ? 'Available in Japanese' : undefined}
             type="button"
             onClick={() => onNavigate(item.key)}
           >
@@ -61,14 +61,12 @@ export function Navigation({ onLanguage, current, onNavigate, isDevMode = false 
           </button>
         ))}
       </nav>
-      {onLanguage && (
-        <div className="language-switch" role="group" aria-label={t('画面の言語', 'Interface language')}>
-          {(['ja','en'] as const).map(code => (
-            <button key={code} type="button" lang={code} aria-pressed={language === code}
-              onClick={() => onLanguage(code)}>{code === 'ja' ? '日本語' : 'English'}</button>
-          ))}
-        </div>
-      )}
+      <div className="language-switch" role="group" aria-label={t('画面の言語', 'Interface language')}>
+        {(['ja', 'en'] as const).map(code => (
+          <button key={code} type="button" lang={code} aria-pressed={language === code}
+            onClick={() => onLanguage(code)}>{code === 'ja' ? '日本語' : 'English'}</button>
+        ))}
+      </div>
     </header>
   );
 }

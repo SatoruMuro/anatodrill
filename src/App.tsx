@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { ChallengeLanguage, initialLanguage, rememberLanguage, type Language } from './lib/challengeLanguage';
+import { InterfaceLanguage, initialLanguage, rememberLanguage, syncLanguageUrl, type Language } from './lib/language';
+import { hasEnglishContent, pageTitle } from './lib/learningMenu';
 import imagesJson from './data/images.json';
 import questionsJson from './data/questions.json';
 import testSetsJson from './data/testSets.json';
@@ -44,7 +45,10 @@ function initialView(): ViewKey {
   if (teacher) return 'teacher';
   if (isDirectChallenge) return 'challenge';
   const page = initialSearchParams.get('view');
-  return page === 'history' || page === 'backup' || page === 'questions' ? page : 'home';
+  // A shared URL may open a practice session directly. In-app practice
+  // keeps the original entry point on reload, including Challenge links.
+  return page === 'history' || page === 'backup' || page === 'questions' ||
+    page === 'drill' || page === 'review' ? page : 'home';
 }
 
 export function App() {
@@ -54,18 +58,15 @@ export function App() {
   const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
   const challengeMode = view === 'challenge';
   const [language, setLanguage] = useState(() => initialLanguage(initialSearchParams.get('lang')));
-  const canSwitch = view === 'home' || challengeMode;
-  const activeLanguage = canSwitch ? language : 'ja';
+  const japaneseOnly = !hasEnglishContent(view);
   const switchLanguage = (next: Language) => {
     setLanguage(next);
     rememberLanguage(next);
   };
   useEffect(() => {
-    document.documentElement.lang = activeLanguage;
-    document.title = activeLanguage === 'en'
-      ? 'AnatoDrill | 10-Question Anatomy Challenge'
-      : originalTitle;
-  }, [activeLanguage]);
+    document.documentElement.lang = language;
+    document.title = language === 'en' ? pageTitle(view) : originalTitle;
+  }, [language, view]);
   const termsById = useMemo(() => buildTermMap(terms), []);
   const imagesById = useMemo(() => buildImageMap(images), []);
   const isEditorMode = isDevMode;
@@ -137,12 +138,13 @@ export function App() {
 
   useEffect(() => {
     const restoreView = (event: PopStateEvent) => {
+      syncLanguageUrl(language);
       setView(event.state?.anatodrillView ?? initialView());
       window.scrollTo(0, 0);
     };
     window.addEventListener('popstate', restoreView);
     return () => window.removeEventListener('popstate', restoreView);
-  }, []);
+  }, [language]);
 
   const navigate = (nextView: ViewKey) => {
     if (nextView !== view && !isDevMode && assignment === null && !teacher && !isDirectChallenge) {
@@ -162,17 +164,20 @@ export function App() {
   };
 
   return (
-    <ChallengeLanguage.Provider value={activeLanguage}>
-      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view} onNavigate={navigate} isDevMode={isEditorMode} />
+    <InterfaceLanguage.Provider value={language}>
+      <Navigation onLanguage={switchLanguage} current={view} onNavigate={navigate} isDevMode={isEditorMode} />
       {storageError && (
         <div className="warning-band" role="alert">
-          {activeLanguage === 'en'
+          {language === 'en'
             ? 'This browser cannot save your progress. Save a backup before closing the page.'
             : 'このブラウザに学習履歴を保存できません。ページを閉じる前に、必要な合格証PDFやバックアップを保存してください。'}
         </div>
       )}
+      {japaneseOnly && language === 'en' && (
+        <p className="language-notice">This page is currently available in Japanese. Your language setting is still English.</p>
+      )}
       {isEditorMode ? (
-        <aside className="dev-mode-notice">
+        <aside lang="ja" className="dev-mode-notice">
           <span>編集者モードです。一括更新JSON・CSVには、ラベルと要登録用語が一緒に保存されます。</span>
           <button className="secondary-button" type="button" onClick={closeEditor}>
             閉じる
@@ -211,35 +216,41 @@ export function App() {
           onRecordAnswer={recordAnswer}
         />
       ) : null}
-      {view === 'teacher' && (
-        <Suspense fallback={<p className="page-shell">教員用ツールを読み込み中…</p>}>
-          <TeacherTools questions={questions} terms={termsById} collect={teacher === 'collect'} />
-        </Suspense>
+      {japaneseOnly && (
+        <InterfaceLanguage.Provider value="ja">
+          <div lang="ja" className="japanese-content">
+            {view === 'teacher' && (
+              <Suspense fallback={<p className="page-shell">教員用ツールを読み込み中…</p>}>
+                <TeacherTools questions={questions} terms={termsById} collect={teacher === 'collect'} />
+              </Suspense>
+            )}
+            {view === 'test' ? (
+              <TestMode
+                code={assignment}
+                questions={questions}
+                termsById={termsById}
+                imagesById={imagesById}
+                onRecordAnswer={recordAnswer}
+                onSaveAttempt={saveAttempt}
+              />
+            ) : null}
+            {view === 'questions' ? (
+              <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
+            ) : null}
+            {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
+            {view === 'history' ? (
+              <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
+                testSets={testSets} onBackup={() => navigate('backup')} />
+            ) : null}
+            {view === 'backup' ? (
+              <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
+                onHistory={() => navigate('history')} />
+            ) : null}
+            {view === 'credits' ? <ImageCredits images={images} /> : null}
+            {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}
+          </div>
+        </InterfaceLanguage.Provider>
       )}
-      {view === 'test' ? (
-        <TestMode
-          code={assignment}
-          questions={questions}
-          termsById={termsById}
-          imagesById={imagesById}
-          onRecordAnswer={recordAnswer}
-          onSaveAttempt={saveAttempt}
-        />
-      ) : null}
-      {view === 'questions' ? (
-        <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
-      ) : null}
-      {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
-      {view === 'history' ? (
-        <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
-          testSets={testSets} onBackup={() => navigate('backup')} />
-      ) : null}
-      {view === 'backup' ? (
-        <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
-          onHistory={() => navigate('history')} />
-      ) : null}
-      {view === 'credits' ? <ImageCredits images={images} /> : null}
-      {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}
-    </ChallengeLanguage.Provider>
+    </InterfaceLanguage.Provider>
   );
 }

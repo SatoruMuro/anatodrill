@@ -6,12 +6,13 @@
 
 AnatoDrill is a browser-based self-study app for memorizing anatomy terminology with focused 10/20-question drills, weak-item and unlearned-item practice, filtered randomized drills, spaced repetition reviews, image-based questions, classroom tests, local backup, and PDF certificate generation. Drill, review, and test choices can be displayed in Japanese/English/Latin together, Japanese only, English only, or Latin only.
 
-### 10問Challenge の日英切り替え
+### 画面と選択肢の言語
 
-- [English Challenge](https://satorumuro.github.io/anatodrill/?challenge=10&lang=en) と [日本語版](https://satorumuro.github.io/anatodrill/?challenge=10&lang=ja) は同じ問題と難易度別ランキングを使用します。ホームとChallengeで画面の言語を切り替えられます。手動の選択はブラウザに保存し、リンクの `lang` を優先します。通常のドリル、授業用テスト、教員用ツールは日本語です。
-- 選択肢は自動設定で日本語画面が3言語併記、英語画面が英語のみです。個別に選んだ場合はその回の画面切り替え後も維持します。学習記録には解答時に表示した選択肢の言語を使います。
+- 全ページの上部で「日本語」「English」を選べます。手動で選んだ言語はブラウザに保存します。リンクに `lang=en` または `lang=ja` がある場合は、その指定を優先して開きます。
+- [Home](https://satorumuro.github.io/anatodrill/?lang=en)、[10-Question Challenge](https://satorumuro.github.io/anatodrill/?challenge=10&lang=en)、[Custom drills](https://satorumuro.github.io/anatodrill/?view=drill&lang=en)、[Today’s review](https://satorumuro.github.io/anatodrill/?view=review&lang=en) は日英両対応です。他のページは英語設定のまま日本語の本文を表示し、英語で案内を出します。
+- 10問Challengeの「自動」とカスタムドリルの初期値は、日本語画面では3言語併記、英語画面では英語のみです。カスタムドリルでは画面を切り替えても選択肢の言語は変わりません。苦手・未学習は選択肢の言語ごとに判定し、今日の復習は学習時の言語で出題します。Challengeのランキングは日英共通です。
 - 個別の設問は `src/lib/challengePrompts.en.ts`、解説は `src/lib/challengeNotes.en.ts` に日本語原文をキーとして英訳を登録します。同じ文は共用できます。番号のみの定型設問は自動変換し、語名対応だけの解説は英名・ラテン名で示します。英語の解説は図の読み方や位置関係を中心に簡潔にまとめています。
-- 新しい問題や文言の変更は `npm run build:data` の後、`npx playwright test tests/challenge-language.spec.ts` で確認できます。訳の抜けや英語の選択肢の重複があると問題IDが表示されます。
+- 新しい問題や文言の変更は `npm run build:data` の後、`npx playwright test tests/challenge-language.spec.ts tests/language.spec.ts` で確認できます。訳の抜けや英語の選択肢の重複があると問題IDが表示されます。
 
 ## Tech Stack
 

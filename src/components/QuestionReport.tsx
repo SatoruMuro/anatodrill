@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { reportReasons, sendReport, type ReportContext } from '../lib/report';
 
@@ -9,7 +9,7 @@ const errors = {
 };
 
 export function QuestionReport({ context }: { context: ReportContext }) {
-  const { en, t } = useChallengeLanguage();
+  const { en, t } = useLanguage();
   const reasonLabels = {
     answer: 'Incorrect answer key', position: 'Misplaced circle', image: 'Unclear illustration',
     multiple: 'More than one correct answer', term: 'Terminology or spelling error', other: 'Other',

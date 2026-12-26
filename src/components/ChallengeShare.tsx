@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { useState } from 'react';
 import {
   buildChallengeResultShareText,
@@ -10,7 +10,7 @@ import {
   downloadChallengeShareCard,
 } from '../lib/challengeShare';
 
-import type { Language } from '../lib/challengeLanguage';
+import type { Language } from '../lib/language';
 import type { ChallengeLevel } from '../lib/levels';
 
 const targets = (level: ChallengeLevel, language: Language) => ({
@@ -23,7 +23,7 @@ function openShareWindow(url: string) {
 }
 
 export function ChallengeShare({ correct, level }: { correct: number; level: ChallengeLevel }) {
-  const { language, t } = useChallengeLanguage();
+  const { language, t } = useLanguage();
   const [isSharing, setSharing] = useState(false);
   const [notice, setNotice] = useState({language, text: ''});
   const status = notice.language === language ? notice.text : '';

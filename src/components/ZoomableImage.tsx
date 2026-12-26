@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 type Point = { x: number; y: number };
@@ -13,7 +13,7 @@ function clamp(value: number, limit: number) {
 
 // Image and labels share one transform. The label circles themselves stay readable at any zoom.
 export function ZoomableImage({ children, target }: { children: ReactNode; target?: Point }) {
-  const { t } = useChallengeLanguage();
+  const { t } = useLanguage();
   const frame = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const previous = useRef<Gesture | null>(null);

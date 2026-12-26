@@ -1,4 +1,4 @@
-import { useChallengeLanguage } from '../lib/challengeLanguage';
+import { useLanguage } from '../lib/language';
 import { useId, useMemo, useState, type MouseEvent } from 'react';
 import type { AnatomyImage, AnswerRecord, ChoiceLanguageMode, Question, Term } from '../types/anatodrill';
 import { englishPrompt, englishExplanation } from '../lib/challengeContent';
@@ -82,7 +82,7 @@ export function QuestionCard({
   onAnswer,
   onContinue,
 }: QuestionCardProps) {
-  const { en, t } = useChallengeLanguage();
+  const { en, t } = useLanguage();
   const answerPromptId = useId();
   const answerTerm = termsById.get(question.answerTermId);
   const imageCredit = question.imageId ? imagesById.get(question.imageId) : undefined;
@@ -241,7 +241,7 @@ export function QuestionCard({
 
       {question.type === 'image_hotspot' && (!question.hotspots || question.hotspots.length === 0) ? (
         <div className="placeholder-support">
-          <p>このホットスポット問題には判定範囲が未設定です。</p>
+          <p>{t('このホットスポット問題には判定範囲が未設定です。', 'No target area has been set for this question.')}</p>
           <div className="button-row">
             <button
               type="button"
@@ -249,7 +249,7 @@ export function QuestionCard({
               disabled={Boolean(answerState)}
               onClick={() => submitAnswer({ correct: true })}
             >
-              正解として記録
+              {t('正解として記録', 'Mark correct')}
             </button>
             <button
               type="button"
@@ -257,7 +257,7 @@ export function QuestionCard({
               disabled={Boolean(answerState)}
               onClick={() => submitAnswer({ correct: false })}
             >
-              不正解として記録
+              {t('不正解として記録', 'Mark incorrect')}
             </button>
           </div>
         </div>
@@ -286,6 +286,7 @@ export function QuestionCard({
                 key={term.id}
                 type="button"
                 className={className}
+                lang={choiceLanguageMode === 'japanese' ? 'ja' : choiceLanguageMode === 'english' ? 'en' : choiceLanguageMode === 'latin' ? 'la' : undefined}
                 disabled={Boolean(answerState)}
                 onClick={() => handleChoice(term.id)}
               >
