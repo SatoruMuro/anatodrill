@@ -5,7 +5,8 @@ import questionsJson from './data/questions.json';
 import testSetsJson from './data/testSets.json';
 import termsJson from './data/terms.json';
 import { DrillMode } from './components/DrillMode';
-import { HistoryBackup } from './components/HistoryBackup';
+import { StudyHistory } from './components/StudyHistory';
+import { Backup } from './components/Backup';
 import { Home } from './components/Home';
 import { ImageCredits } from './components/ImageCredits';
 import { LabelEditor } from './components/LabelEditor';
@@ -14,7 +15,7 @@ import { PlateStudy } from './components/PlateStudy';
 import { QuestionBrowser } from './components/QuestionBrowser';
 import { ReviewMode } from './components/ReviewMode';
 import { TestMode } from './components/TestMode';
-import type { AnatomyImage, AnswerRecord, DrillPreset, LearningData, Question, Term, TestAttempt, TestSet, ViewKey } from './types/anatodrill';
+import type { AnatomyImage, AnswerRecord, LearningData, Question, Term, TestAttempt, TestSet, ViewKey } from './types/anatodrill';
 import { dueQuestions, progressKey, updateProgressRecord } from './lib/progress';
 import { buildImageMap, buildTermMap } from './lib/questions';
 import { loadLearningData, saveLearningData } from './lib/storage';
@@ -37,15 +38,23 @@ const assignment = assigned.length === 1 ? assigned[0] : assigned.length ? '' : 
 const teacher = initialSearchParams.get('teacher');
 const isDirectChallenge = !isDevMode && assignment === null && initialSearchParams.get('challenge') === '10';
 
+function initialView(): ViewKey {
+  if (isDevMode) return 'label_editor';
+  if (assignment !== null) return 'test';
+  if (teacher) return 'teacher';
+  if (isDirectChallenge) return 'challenge';
+  const page = initialSearchParams.get('view');
+  return page === 'history' || page === 'backup' || page === 'questions' ? page : 'home';
+}
+
 export function App() {
-  const [view, setView] = useState<ViewKey>(() => (isDevMode ? 'label_editor' : assignment !== null ? 'test' : teacher ? 'teacher' : isDirectChallenge ? 'drill' : 'home'));
+  const [view, setView] = useState<ViewKey>(initialView);
   const [learningData, setLearningData] = useState<LearningData>(() => recordDay(loadLearningData(knownTermIds), bank, new Date()));
   const [storageError, setStorageError] = useState(false);
-  const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
   const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
-  const [challengeMode, setChallengeMode] = useState(isDirectChallenge);
+  const challengeMode = view === 'challenge';
   const [language, setLanguage] = useState(() => initialLanguage(initialSearchParams.get('lang')));
-  const canSwitch = view === 'home' || (view === 'drill' && challengeMode);
+  const canSwitch = view === 'home' || challengeMode;
   const activeLanguage = canSwitch ? language : 'ja';
   const switchLanguage = (next: Language) => {
     setLanguage(next);
@@ -126,22 +135,35 @@ export function App() {
     window.location.assign(url.toString());
   };
 
+  useEffect(() => {
+    const restoreView = (event: PopStateEvent) => {
+      setView(event.state?.anatodrillView ?? initialView());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', restoreView);
+    return () => window.removeEventListener('popstate', restoreView);
+  }, []);
+
   const navigate = (nextView: ViewKey) => {
-    setChallengeMode(false);
+    if (nextView !== view && !isDevMode && assignment === null && !teacher && !isDirectChallenge) {
+      const url = new URL(window.location.href);
+      const direct = nextView === 'history' || nextView === 'backup' || nextView === 'questions';
+      if (direct || url.searchParams.has('view')) {
+        if (direct) url.searchParams.set('view', nextView);
+        else url.searchParams.delete('view');
+        try {
+          window.history.replaceState({ ...window.history.state, anatodrillView: view }, '', window.location.href);
+          window.history.pushState({ anatodrillView: nextView }, '', url);
+        } catch { /* Embedded previews can still switch views. */ }
+      }
+    }
     setView(nextView);
     window.scrollTo(0, 0);
   };
 
-  const startDrill = (preset: DrillPreset, asChallenge = false) => {
-    window.scrollTo(0, 0);
-    setDrillPreset(preset);
-    setChallengeMode(asChallenge);
-    setView('drill');
-  };
-
   return (
     <ChallengeLanguage.Provider value={activeLanguage}>
-      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view === 'backup' ? 'history' : view} onNavigate={navigate} isDevMode={isEditorMode} />
+      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view} onNavigate={navigate} isDevMode={isEditorMode} />
       {storageError && (
         <div className="warning-band" role="alert">
           {activeLanguage === 'en'
@@ -166,18 +188,16 @@ export function App() {
           data={learningData}
           reviewCount={reviewItems.length}
           onNavigate={navigate}
-          onStartChallenge={() => startDrill('today10', true)}
-          onStartDrill={(preset) => startDrill(preset)}
         />
       ) : null}
-      {view === 'drill' ? (
+      {view === 'drill' || view === 'weak' || challengeMode ? (
         <DrillMode
-          key={challengeMode ? 'challenge' : `drill-${drillPreset}`}
+          key={view}
           questions={questions}
           termsById={termsById}
           imagesById={imagesById}
           data={learningData}
-          initialPreset={drillPreset}
+          initialPreset={view === 'weak' ? 'weak10' : 'today10'}
           challengeMode={challengeMode}
           challengeLevel={level}
           onRecordAnswer={recordAnswer}
@@ -211,9 +231,13 @@ export function App() {
         <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
       ) : null}
       {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
-      {view === 'history' || view === 'backup' ? (
-        <HistoryBackup data={learningData} terms={terms} bank={bank} today={today}
-          showBackup={view === 'backup'} testSets={testSets} onImportData={importData} />
+      {view === 'history' ? (
+        <StudyHistory data={learningData} terms={terms} bank={bank} today={today}
+          testSets={testSets} onBackup={() => navigate('backup')} />
+      ) : null}
+      {view === 'backup' ? (
+        <Backup data={learningData} knownTermIds={knownTermIds} onImportData={importData}
+          onHistory={() => navigate('history')} />
       ) : null}
       {view === 'credits' ? <ImageCredits images={images} /> : null}
       {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}

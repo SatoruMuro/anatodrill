@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function startPlate(page: Page, format = 'numbered_plate') {
   await page.goto('./');
-  await page.getByRole('button', { name: 'ドリル', exact: true }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   await page.getByLabel('問題形式').selectOption(format);
   await page.getByRole('button', { name: 'ドリル開始' }).click();
   await expect(page.locator('.zoom-layer img')).toHaveJSProperty('complete', true);
@@ -62,7 +62,7 @@ test('one unnumbered ring stays aligned across zoom, answers and question change
 
 test('study mode keeps selectable numbered labels and the reviewed scapular spine', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: '図版学習', exact: true }).click();
+  await page.getByRole('button', { name: '図版で学ぶ', exact: true }).click();
   await page.locator('main select').selectOption('gray409_heb_plate');
   const markers = page.locator('button.plate-marker');
   expect(await markers.count()).toBeGreaterThan(1);
@@ -101,7 +101,7 @@ test('pinch, drag and reset on a single image keep the answer hidden', async ({ 
 test('the mobile question list loads incrementally and searches all plate titles', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 712 });
   await page.goto('./');
-  await page.getByRole('button', { name: '問題一覧', exact: true }).click();
+  await page.getByRole('link', {name:'問題一覧', exact:true}).click();
   const rows = page.locator('.question-review-card');
   await expect(rows).toHaveCount(30);
   await page.getByRole('button', { name: /次の30問を表示/ }).click();
@@ -115,7 +115,7 @@ test('the mobile question list loads incrementally and searches all plate titles
 
 test('Gray544 uses patient orientation for both superior genicular branches', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: '問題一覧', exact: true }).click();
+  await page.getByRole('link', {name:'問題一覧', exact:true}).click();
   for (const [label, side, name, x] of [
     ['7', 'medial', '上内側膝動脈', '0.26464'],
     ['8', 'lateral', '上外側膝動脈', '0.41649'],

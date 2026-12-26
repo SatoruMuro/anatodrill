@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('focused drill presets cap the session at 10 and 20 questions', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'ホーム' }).click();
-  await page.getByRole('button', { name: 'ドリル' }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
 
   await expect(page.getByLabel('問題数・出題方式')).toHaveValue('today10');
   await expect(page.getByText('出題 10問', { exact: true })).toBeVisible();
@@ -11,7 +11,7 @@ test('focused drill presets cap the session at 10 and 20 questions', async ({ pa
   await expect(page.getByText('1 / 10')).toBeVisible();
 
   await page.getByRole('button', { name: 'ホーム' }).click();
-  await page.getByRole('button', { name: 'ドリル' }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   await page.getByLabel('問題数・出題方式').selectOption('twenty');
   await expect(page.getByText('出題 20問', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ドリル開始' }).click();
@@ -22,7 +22,7 @@ test('10-question Challenge is prominent on mobile and starts in one tap', async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
 
-  const challengeButton = page.getByRole('button', { name: '10問Challengeを開始' });
+  const challengeButton = page.getByRole('main').getByRole('button', { name: '10問Challengeを開始' });
   await expect(challengeButton).toBeVisible();
   const box = await challengeButton.boundingBox();
   expect(box?.y).toBeLessThan(844);
@@ -103,7 +103,7 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
 test('region, category, format, and language filters are available on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  await page.getByRole('button', { name: 'ドリル' }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
 
   await page.getByLabel('表示言語').selectOption('japanese');
   await page.getByLabel('解剖学的部位').selectOption('upper_limb');
@@ -122,7 +122,7 @@ test('region, category, format, and language filters are available on mobile', a
 
 test('new answers are stored in the question modality', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'ドリル' }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   await expect(page.getByLabel('問題形式').locator('option[value=text]')).toHaveCount(0);
   await page.getByLabel('問題形式').selectOption('numbered_plate');
   await page.getByRole('button', { name: 'ドリル開始' }).click();
@@ -142,7 +142,7 @@ test('new answers are stored in the question modality', async ({ page }) => {
 test('multi-level drill filters combine disjoint sets and reset', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('./');
-  await page.getByRole('button', { name: 'ドリル' }).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   const count = async () => Number((await page.getByText(/フィルタ対象/).innerText()).match(/\d+/)?.[0]);
   const select = (name: string) => page.getByRole('button', {name, exact: true}).click();
   const all = await count();

@@ -52,7 +52,7 @@ test('home remembers the selected level, a shared link starts its specified leve
   await advanced.click();
   await page.reload();
   await expect(advanced).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:'10問Challengeを開始'}).click();
+  await page.getByRole('main').getByRole('button',{name:'10問Challengeを開始'}).click();
   await expect(page.locator('.mode-heading .eyebrow')).toHaveText('上級');
   await page.goto('./?challenge=10&level=intermediate');
   await expect(page.locator('.mode-heading .eyebrow')).toHaveText('中級');
@@ -65,7 +65,7 @@ test('question browser and standalone classroom test use the approved levels', a
   await page.setViewportSize({width: 320, height: 740});
   await page.goto('./');
   const nav = page.getByRole('navigation');
-  await nav.getByRole('button', {name:'問題一覧'}).click();
+  await page.getByRole('link', {name:'問題一覧', exact:true}).click();
   await page.getByLabel('出題レベル').selectOption('advanced');
   const count = questions.filter(q => terms.get(q.answerTermId)?.difficulty === 'advanced').length;
   await expect(page.locator('.mode-heading')).toContainText(count + ' / ' + questions.length);

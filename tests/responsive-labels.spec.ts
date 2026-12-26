@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 async function openQuestionPreview(page: import('@playwright/test').Page, questionType: string) {
   await page.goto('./');
-  await page.getByRole('button', { name: '問題一覧', exact: true }).click();
+  await page.getByRole('link', {name:'問題一覧', exact:true}).click();
   await page.getByLabel('問題タイプ').selectOption(questionType);
 
   const firstQuestion = page.locator('.question-review-card').first();
@@ -20,7 +20,7 @@ for (const viewport of viewports) {
   test(`number labels keep normalized image positions on ${viewport.name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('./');
-    await page.getByRole('button', { name: '図版学習', exact: true }).click();
+    await page.getByRole('button', { name: '図版で学ぶ', exact: true }).click();
 
     const viewer = page.locator('.plate-viewer').first();
     await expect(viewer).toBeVisible();

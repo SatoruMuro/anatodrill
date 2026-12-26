@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useMemo, useState } from 'react';
 import type { LearningData, Term, TestSet } from '../types/anatodrill';
-import { buildBackup, parseBackupFile } from '../lib/storage';
-import { dateKey, formatDateTime } from '../lib/dates';
+import { formatDateTime } from '../lib/dates';
 import { progressSummary } from '../lib/progress';
 import { buildTestSetMap } from '../lib/testSets';
 import { generateCertificatePdf } from '../lib/pdf';
@@ -9,31 +8,18 @@ import { buildCertificatePayload, downloadTestResultCsv, downloadTestResultJson 
 import { CHOICE_LANGUAGE_OPTIONS, choiceLanguageModeLabel } from '../lib/choiceLanguage';
 import { StudyCharts } from './StudyCharts';
 
-interface HistoryBackupProps {
+interface StudyHistoryProps {
   today: Date;
-  showBackup: boolean;
   bank: ReadonlyMap<string, Term>;
   data: LearningData;
   terms: Term[];
   testSets: TestSet[];
-  onImportData: (data: LearningData) => void;
+  onBackup: () => void;
 }
 
-export function HistoryBackup({ data, terms, testSets, onImportData, bank, today, showBackup }: HistoryBackupProps) {
-  const pageTitle = useRef<HTMLHeadingElement>(null);
-  const backupRef = useRef<HTMLElement>(null);
-  const goToBackup = () => {
-    backupRef.current?.focus({ preventScroll: true });
-    backupRef.current?.scrollIntoView({ block: 'center' });
-  };
-  useEffect(() => {
-    if (showBackup) goToBackup();
-  }, [showBackup]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<string | null>(null);
+export function StudyHistory({ data, terms, testSets, bank, today, onBackup }: StudyHistoryProps) {
   const [generatingPdfAttemptId, setGeneratingPdfAttemptId] = useState<string | null>(null);
   const [pdfErrorId, setPdfErrorId] = useState<string | null>(null);
-  const knownTermIds = useMemo(() => new Set(terms.map((term) => term.id)), [terms]);
   const testSetsById = useMemo(() => buildTestSetMap(testSets), [testSets]);
   const summary = progressSummary(terms, data);
   const languageSummaries = CHOICE_LANGUAGE_OPTIONS.map((option) => ({
@@ -42,41 +28,6 @@ export function HistoryBackup({ data, terms, testSets, onImportData, bank, today
     textSummary: progressSummary(terms, data, option.value, 'text'),
     imageSummary: progressSummary(terms, data, option.value, 'image'),
   }));
-
-  const exportBackup = () => {
-    const backup = buildBackup(data);
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = `anatodrill-backup-${dateKey(new Date())}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-    setStatus('バックアップを書き出しました。');
-  };
-
-  const importBackup = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) {
-      return;
-    }
-
-    try {
-      const parsed = JSON.parse(await file.text()) as unknown;
-      const imported = parseBackupFile(parsed, knownTermIds);
-      if (!imported) {
-        setStatus('インポートできません。JSON形式または用語IDが正しいか確認してください。');
-        return;
-      }
-
-      onImportData(imported);
-      setStatus('バックアップから学習履歴を復元しました。');
-    } catch {
-      setStatus('インポートできません。JSONファイルを確認してください。');
-    } finally {
-      event.target.value = '';
-    }
-  };
 
   const downloadAttemptPdf = async (attemptId: string) => {
     const attempt = data.attempts.find((item) => item.id === attemptId);
@@ -101,10 +52,10 @@ export function HistoryBackup({ data, terms, testSets, onImportData, bank, today
       <section className="mode-heading study-heading">
         <div>
           <p className="eyebrow">Study progress</p>
-          <h2 ref={pageTitle} tabIndex={-1}>学習記録</h2>
+          <h2>学習記録</h2>
         </div>
-        <button type="button" className="secondary-button" onClick={goToBackup}>
-          バックアップ・端末移行 ↓
+        <button type="button" className="secondary-button" onClick={onBackup}>
+          バックアップ・端末移行へ
         </button>
       </section>
 
@@ -236,32 +187,6 @@ export function HistoryBackup({ data, terms, testSets, onImportData, bank, today
             })}
           </div>
         )}
-      </section>
-
-      <section className="study-card transfer" ref={backupRef} tabIndex={-1} aria-label="バックアップ・端末移行">
-        <div className="study-top">
-          <h3>バックアップ・端末移行</h3>
-          <button type="button" className="back-to-study" onClick={() => {
-            pageTitle.current?.focus({ preventScroll: true });
-            window.scrollTo(0, 0);
-          }}>学習記録に戻る ↑</button>
-        </div>
-        <p>学習記録はこのブラウザに保存されます。別の端末やブラウザには次の手順で移せます。</p>
-        <div className="transfer-steps">
-          <div>
-            <h4>① 今の端末で保存</h4>
-            <p>学習記録とテスト履歴を書き出し、ファイルを新しい端末に移します。</p>
-            <button type="button" className="primary-button" onClick={exportBackup}>JSONを書き出す</button>
-          </div>
-          <div>
-            <h4>② 新しい端末で復元</h4>
-            <p>保存したファイルを選ぶと、このブラウザの学習記録が置き換わります。</p>
-            <button type="button" className="secondary-button" onClick={() => fileInputRef.current?.click()}>JSONを読み込む</button>
-          </div>
-        </div>
-        <input ref={fileInputRef} hidden type="file" accept="application/json,.json" onChange={importBackup} />
-        {status && <p className="status-line" role="status">{status}</p>}
-        <p className="study-note">日別のグラフも引き継げます。週間ランキングの参加設定と完走記録は対象外です。テスト履歴には氏名や学籍番号が含まれる場合があります。</p>
       </section>
     </main>
   );

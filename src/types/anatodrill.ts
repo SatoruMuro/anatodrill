@@ -183,6 +183,8 @@ export interface AnswerRecord {
 
 export type ViewKey =
   | 'home'
+  | 'challenge'
+  | 'weak'
   | 'drill'
   | 'review'
   | 'test'

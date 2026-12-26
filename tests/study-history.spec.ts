@@ -96,7 +96,7 @@ test('a review updates all three charts and transfers between separate browsers'
   try {
     await target.route('https://script.google.com/**', r => r.abort());
     await target.clock.setFixedTime(new Date('2026-12-28T08:00:00+09:00'));
-    await target.goto(page.url());
+    await target.goto(new URL('./', page.url()).href);
     await target.getByRole('button',{name:/^バックアップ 端末の移行・復元/}).click();
     await expect(target.getByRole('button',{name:'JSONを読み込む'})).toBeInViewport();
     const [chooser] = await Promise.all([
@@ -105,7 +105,7 @@ test('a review updates all three charts and transfers between separate browsers'
     await chooser.setFiles(await download.path());
     await expect(target.getByText('バックアップから学習履歴を復元しました。')).toBeVisible();
     await target.reload();
-    await target.getByRole('button',{name:/^学習記録/}).click();
+    await target.getByRole('button',{name:'学習記録を見る'}).click();
     await expect(target.locator('.answers output')).toContainText('0問');
     await expect(target.locator('.mastered output')).toContainText('1語');
     await expect(target.locator('.mastered polyline')).toHaveCount(1);
@@ -120,7 +120,7 @@ test('charts fit mobile and desktop, backup is reachable in both interface langu
   await page.goto('./?lang=en');
   await page.getByRole('button',{name:/^Backup Transfer or restore/}).click();
   await expect(page.locator('.transfer')).toBeInViewport();
-  await page.getByRole('button',{name:/学習記録に戻る/}).click();
+  await page.getByRole('button',{name:'学習記録を見る'}).click();
   await expect(page.getByRole('heading',{name:'学習記録',exact:true})).toBeInViewport();
   await page.locator('.study-details summary').click();
   for (const width of [320, 390, 820, 1280]) {

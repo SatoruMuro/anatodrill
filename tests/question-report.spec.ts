@@ -5,7 +5,7 @@ const endpoint = 'https://script.google.com/macros/s/**/exec';
 
 async function openQuestion(page: Page, id: string) {
   await page.goto('./');
-  await page.getByRole('button', {name: '問題一覧', exact: true}).click();
+  await page.getByRole('link', {name:'問題一覧', exact:true}).click();
   await page.getByLabel('検索', {exact: true}).fill(id);
   await page.getByRole('button', {name:'この問題を試す', exact: true}).click();
 }
@@ -68,7 +68,7 @@ test('wrong receipt and offline retry preserve the submission and drill state',a
       headers:{'Access-Control-Allow-Origin':'*'}});
   });
   await page.goto('./');
-  await page.getByRole('button',{name:'ドリル',exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   await page.getByLabel('問題形式').selectOption('numbered_plate');
   await page.getByLabel('表示言語').selectOption('english');
   await page.getByRole('button',{name:'ドリル開始'}).click();

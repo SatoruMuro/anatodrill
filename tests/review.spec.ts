@@ -64,7 +64,7 @@ test('first visit has no review and no weak questions', async ({ page }) => {
   await page.locator('.featured-review').click();
   await expect(page.getByRole('button', { name: '復習開始' })).toBeDisabled();
   await page.getByRole('button', { name: 'ホーム' }).click();
-  await page.getByRole('button', { name: '苦手10問' }).click();
+  await page.getByRole('main').getByRole('button', { name: '苦手10問' }).click();
   await expect(page.getByRole('button', { name: 'ドリル開始' })).toBeDisabled();
 });
 
@@ -85,7 +85,7 @@ test('home, review and weak practice stay in sync after the fourth correct answe
   await page.getByRole('button', { name: '完了' }).click();
   await page.getByRole('button', { name: 'ホーム' }).click();
   await expect(page.locator('.featured-review')).toContainText('今日の復習 1問');
-  await page.getByRole('button', { name: '苦手10問' }).click();
+  await page.getByRole('main').getByRole('button', { name: '苦手10問' }).click();
   await page.getByLabel('表示言語').selectOption('trilingual');
   await expect(page.getByRole('button', { name: 'ドリル開始' })).toBeDisabled();
   await page.getByLabel('表示言語').selectOption('english');

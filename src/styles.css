@@ -2163,3 +2163,58 @@ html:lang(en) .standings th { white-space: normal; overflow-wrap: anywhere; }
   .challenge-heading .eyebrow { line-height: 22px; max-width: calc(100vw - 110px); }
   .challenge-heading .choice-language select { width: min(195px, 56vw); }
 }
+
+/* Keep the home shortcut accessible when the practice tabs scroll. */
+.app-header .main-nav {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-padding-inline-start: 78px;
+}
+.app-header .nav-button { flex: none; white-space: nowrap; }
+.main-nav .nav-button:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: -12px 0 white, 4px 0 6px -5px #104d4355;
+}
+.app-header .nav-button:focus-visible { outline: 2px solid #0d6b5f; outline-offset: -3px; }
+.home-meta .question-list-link {
+  color: var(--soft);
+  font-size: .86rem;
+  font-weight: 500;
+  padding: 10px 1px;
+  text-underline-offset: 4px;
+}
+.home-meta .question-list-link:hover { color: var(--pine); }
+@media (min-width: 821px) {
+  .app-header .main-nav { gap: 5px; }
+  .app-header .nav-button { padding: 8px 10px; font-size: .9rem; }
+}
+@media (min-width: 821px) and (max-width: 1420px) {
+  header.app-header, header.app-header.with-language {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 20px;
+    gap: 8px;
+  }
+  .app-header .main-nav { grid-row: 2; grid-column: 1 / -1; }
+  .app-header .language-switch { grid-row: 1; grid-column: 2; }
+}
+@media (max-width: 820px) {
+  .app-header .main-nav {
+    max-width: none;
+    scrollbar-width: none;
+    padding-left: 0;
+    scroll-padding-inline-start: 68px;
+  }
+  .app-header .nav-button:first-child {
+    background: white;
+    border-right: 1px solid #e2ebe7;
+    padding-inline: 14px;
+  }
+  .app-header .nav-button:first-child.active { background: #eaf6f2; }
+}

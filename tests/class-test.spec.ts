@@ -49,15 +49,17 @@ test('class test records the selected choices, survives backup and reissues an u
   expect(await original.failure()).toBeNull();
 
   await page.reload();
-  await page.getByRole('button', { name: '履歴・バックアップ' }).click();
+  await page.getByRole('button', { name: 'バックアップ', exact: true }).click();
   expect(await savedAttempt(page)).toEqual(attempt);
   const [backup] = await Promise.all([
     page.waitForEvent('download'), page.getByRole('button', { name: 'JSONを書き出す' }).click(),
   ]);
   await page.evaluate(k => localStorage.removeItem(k), key);
   await page.reload();
-  await page.getByRole('button', { name: '履歴・バックアップ' }).click();
+  await page.getByRole('button', { name: 'バックアップ', exact: true }).click();
   await page.locator('input[type=file]').setInputFiles(await backup.path());
+  await expect(page.getByText('バックアップから学習履歴を復元しました。')).toBeVisible();
+  await page.getByRole('button', {name:'学習記録を見る'}).click();
   await expect(page.getByText('解答記録付き（30問）')).toBeVisible();
   expect(await savedAttempt(page)).toEqual(attempt);
   const reissue = page.getByRole('button', { name: '合格証PDFを再発行' });
@@ -66,10 +68,13 @@ test('class test records the selected choices, survives backup and reissues an u
   expect(await second.failure()).toBeNull();
 
   const {answers: _, ...old} = attempt;
+  await page.getByRole('navigation').getByRole('button', {name:'バックアップ',exact:true}).click();
   await page.locator('input[type=file]').setInputFiles({
     name: 'previous.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ schemaVersion: 2, progress: {}, attempts: [old] })),
   });
+  await expect(page.getByText('バックアップから学習履歴を復元しました。')).toBeVisible();
+  await page.getByRole('navigation').getByRole('button', {name:'学習記録',exact:true}).click();
   await expect(page.getByText(/個別の解答記録がない/)).toBeVisible();
   const [legacy] = await Promise.all([page.waitForEvent('download'), reissue.click()]);
   expect(await legacy.failure()).toBeNull();

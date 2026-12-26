@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react';
+import { tabs, editorTabs } from '../lib/learningMenu';
 import { useChallengeLanguage, type Language } from '../lib/challengeLanguage';
 import type { ViewKey } from '../types/anatodrill';
 
@@ -8,26 +10,32 @@ interface NavigationProps {
   isDevMode?: boolean;
 }
 
-const items: Array<{ key: ViewKey; label: string }> = [
-  { key: 'home', label: 'ホーム' },
-  { key: 'drill', label: 'ドリル' },
-  { key: 'review', label: '今日の復習' },
-  { key: 'test', label: '授業用テスト' },
-  { key: 'questions', label: '問題一覧' },
-  { key: 'plates', label: '図版学習' },
-  { key: 'history', label: '履歴・バックアップ' },
-];
-
-const devItems: Array<{ key: ViewKey; label: string }> = [{ key: 'label_editor', label: 'ラベル作成' }];
-
-const englishNames: Partial<Record<ViewKey, string>> = {
-  home: 'Home', drill: 'Drills', review: 'Today’s review', test: 'Class test',
-  questions: 'Questions', plates: 'Plates', history: 'History',
-};
-
 export function Navigation({ onLanguage, current, onNavigate, isDevMode = false }: NavigationProps) {
   const { language, en, t } = useChallengeLanguage();
-  const visibleItems = isDevMode ? [...items, ...devItems] : items;
+  const visibleItems = isDevMode ? editorTabs : tabs;
+  const menu = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const nav = menu.current;
+    if (!nav) return;
+    const reveal = () => {
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active || current === 'home') {
+        nav.scrollLeft = 0;
+        return;
+      }
+      const pinned = nav.firstElementChild?.clientWidth ?? 0;
+      const tab = active.getBoundingClientRect();
+      const row = nav.getBoundingClientRect();
+      if (tab.left < row.left + pinned || tab.right > row.right) {
+        nav.scrollLeft += tab.left + tab.width / 2 - row.left - (row.width + pinned) / 2;
+      }
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [current, language]);
 
   return (
     <header className={onLanguage ? "app-header with-language" : "app-header"}>
@@ -39,16 +47,17 @@ export function Navigation({ onLanguage, current, onNavigate, isDevMode = false 
         </div>
       </div>
 
-      <nav className="main-nav" aria-label={t('メインナビゲーション', 'Main navigation')}>
+      <nav ref={menu} className="main-nav" aria-label={t('メインナビゲーション', 'Main navigation')}>
         {visibleItems.map((item) => (
           <button
             className={item.key === current ? 'nav-button active' : 'nav-button'}
             key={item.key}
-            title={en && item.key !== 'home' ? 'Available in Japanese' : undefined}
+            aria-current={item.key === current ? 'page' : undefined}
+            title={en && item.key !== 'home' && item.key !== 'challenge' ? 'Available in Japanese' : undefined}
             type="button"
             onClick={() => onNavigate(item.key)}
           >
-            {en ? englishNames[item.key] ?? item.label : item.label}
+            {t(...item.label)}
           </button>
         ))}
       </nav>

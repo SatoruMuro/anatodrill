@@ -109,9 +109,6 @@
 .study-details summary { cursor: pointer; font-weight: 700; }
 .study-languages { margin-top: 22px; }
 .study-tests > p, .transfer p { font-size: .94rem; line-height: 1.7; margin: 8px 0 0; }
-.back-to-study { border: 0; background: none; color: var(--pine); padding: 4px 0; min-height: 40px; font-size: .88rem; font-weight: 700; }
-.back-to-study:hover { text-decoration: underline; }
-.transfer:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
 .transfer-steps { margin: 16px 0; }
 .transfer-steps > div { background: #f1f8f5; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
 .transfer-steps h4 { margin: 0; }

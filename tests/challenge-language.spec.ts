@@ -33,7 +33,7 @@ test('switch in place, preserve choice order, zoom and grading, and isolate othe
   await page.getByRole('button',{name:'Advanced',exact:true}).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  await page.getByRole('button',{name:'Start the challenge'}).click();
+  await page.getByRole('main').getByRole('button',{name:'Start the challenge'}).click();
   await expect(page.locator('.mode-heading .eyebrow')).toHaveText('Advanced');
   const choices = page.locator('.choice-button');
   const image = page.locator('.zoom-layer img');
@@ -63,7 +63,7 @@ test('switch in place, preserve choice order, zoom and grading, and isolate othe
   await page.getByRole('button',{name:'English',exact:true}).click();
   expect(await choices.allTextContents()).toEqual(latin);
   expect(await progress()).toEqual(before);
-  await page.getByRole('navigation').getByRole('button',{name:'Drills'}).click();
+  await page.getByRole('navigation').getByRole('button',{name:'Custom drills'}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','ja');
   await expect(page.getByRole('heading',{name:'ドリルを選択'})).toBeVisible();
   await expect(page.locator('.language-switch')).toHaveCount(0);
@@ -130,7 +130,7 @@ test('the English home and public leaderboard fit narrow displays without opting
   await expect(page.locator('.podium')).toContainText('Anatomy99');
   for (const width of [320,390,768,900,1280]) {
     await page.setViewportSize({width,height:700});
-    await expect(page.getByRole('button',{name:'Start the challenge'})).toBeInViewport();
+    await expect(page.getByRole('main').getByRole('button',{name:'Start the challenge'})).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.getByRole('button',{name:'View leaderboard'}).click();
     const modal=page.getByRole('dialog');

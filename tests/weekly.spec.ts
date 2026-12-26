@@ -60,7 +60,7 @@ for(const width of [320,390,820,1280]){
     await page.goto('./');
     await expect(page.locator('.podium li')).toHaveCount(3);
     if(process.env.WEEKLY_QA)await page.screenshot({path:'../weekly/home'+width+'.png',fullPage:true});
-    await expect(page.getByRole('button',{name:'10問Challengeを開始'})).toBeInViewport();
+    await expect(page.getByRole('main').getByRole('button',{name:'10問Challengeを開始'})).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.getByRole('button',{name:'ランキングを見る'}).click();
     const modal=page.getByRole('dialog');
@@ -113,10 +113,10 @@ test('normal drill, partial run and corrections never post a score',async({page}
   const posts=await mock(page);
   await page.goto('./');
   await join(page);
-  await page.getByRole('button',{name:'10問Challengeを開始'}).click();
+  await page.getByRole('main').getByRole('button',{name:'10問Challengeを開始'}).click();
   await page.locator('.choice-button').first().click();
   await page.getByRole('button',{name:'ホーム'}).click();
-  await page.getByRole('button',{name:'ドリル',exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
   await page.getByRole('button',{name:'ドリル開始'}).click();
   for(let i=0;i<10;i++){
     await page.locator('.choice-button').first().click();
@@ -193,7 +193,7 @@ test('withdrawal stops further score uploads even while removal is offline',asyn
   await modal.getByRole('button',{name:'参加をやめて記録を削除'}).click();
   await expect(modal).toContainText('削除を再試行');
   await modal.getByRole('button',{name:'閉じる'}).click();
-  await page.getByRole('button',{name:'10問Challengeを開始'}).click();
+  await page.getByRole('main').getByRole('button',{name:'10問Challengeを開始'}).click();
   await finish(page);
   expect(posts.includes('score')).toBe(false);
   await expect(page.locator('.week-stats')).toContainText('1回');

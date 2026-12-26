@@ -4,7 +4,7 @@ test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
 test('narrow plates keep each nearby label selectable with its own explanation', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: '図版学習', exact: true }).click();
+  await page.getByRole('button', { name: '図版で学ぶ', exact: true }).click();
   const select = page.locator('main select');
   const group = page.getByRole('group', { name: '近い番号を選ぶ' });
   const detail = page.locator('.term-detail');
