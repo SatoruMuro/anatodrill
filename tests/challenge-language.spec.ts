@@ -65,7 +65,7 @@ test('switch in place, preserve choice order, zoom and grading, and isolate othe
   expect(await progress()).toEqual(before);
   await page.getByRole('navigation').getByRole('button',{name:'Custom drills'}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','ja');
-  await expect(page.getByRole('heading',{name:'ドリルを選択'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'カスタムドリル'})).toBeVisible();
   await expect(page.locator('.language-switch')).toHaveCount(0);
   await page.goto('./?challenge=10&lang=ja');
   await expect(page.locator('html')).toHaveAttribute('lang','ja');

@@ -1,18 +1,21 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import type { Question, Term } from '../src/types/anatodrill';
+import { filterDrillQuestions } from '../src/lib/drill';
 
 test('focused drill presets cap the session at 10 and 20 questions', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'ホーム' }).click();
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
 
-  await expect(page.getByLabel('問題数・出題方式')).toHaveValue('today10');
+  await expect(page.getByRole('button', { name: '今日の10問' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('出題 10問', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ドリル開始' }).click();
   await expect(page.getByText('1 / 10')).toBeVisible();
 
   await page.getByRole('button', { name: 'ホーム' }).click();
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
-  await page.getByLabel('問題数・出題方式').selectOption('twenty');
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
+  await page.getByRole('button', { name: '20問', exact: true }).click();
   await expect(page.getByText('出題 20問', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'ドリル開始' }).click();
   await expect(page.getByText('1 / 20')).toBeVisible();
@@ -103,7 +106,7 @@ test('direct Challenge URL starts immediately and shows a scored result', async 
 test('region, category, format, and language filters are available on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
 
   await page.getByLabel('表示言語').selectOption('japanese');
   await page.getByLabel('解剖学的部位').selectOption('upper_limb');
@@ -122,7 +125,7 @@ test('region, category, format, and language filters are available on mobile', a
 
 test('new answers are stored in the question modality', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
   await expect(page.getByLabel('問題形式').locator('option[value=text]')).toHaveCount(0);
   await page.getByLabel('問題形式').selectOption('numbered_plate');
   await page.getByRole('button', { name: 'ドリル開始' }).click();
@@ -142,7 +145,7 @@ test('new answers are stored in the question modality', async ({ page }) => {
 test('multi-level drill filters combine disjoint sets and reset', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('./');
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
   const count = async () => Number((await page.getByText(/フィルタ対象/).innerText()).match(/\d+/)?.[0]);
   const select = (name: string) => page.getByRole('button', {name, exact: true}).click();
   const all = await count();
@@ -156,4 +159,63 @@ test('multi-level drill filters combine disjoint sets and reset', async ({ page 
   expect(both).toBeLessThan(all);
   await select('全レベル');
   expect(await count()).toBe(all);
+});
+
+test('focused presets are one tap away and keep the selected filters on mobile', async ({ page }) => {
+  await page.route('https://script.google.com/**', route => route.abort());
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('./');
+  await page.getByRole('main').getByRole('button', { name: /^カスタムドリル/ }).click();
+  const group = page.getByRole('group', { name: '問題数・出題方式' });
+  const weak = group.getByRole('button', { name: /^苦手10問/ });
+  const unseen = group.getByRole('button', { name: /^未学習10問/ });
+  const start = page.getByRole('button', { name: 'ドリル開始' });
+  await expect(weak).toBeInViewport({ ratio: 1 });
+  await expect(unseen).toBeInViewport({ ratio: 1 });
+  await expect(group.getByRole('button')).toHaveCount(5);
+  await page.getByRole('button', { name: '初級', exact: true }).click();
+  await page.getByLabel('表示言語').selectOption('japanese');
+  await page.getByLabel('解剖学的部位').selectOption('upper_limb');
+  await page.getByLabel('構造カテゴリ').selectOption('bone');
+  await page.getByLabel('問題形式').selectOption('numbered_plate');
+  await weak.click();
+  await expect(weak).toHaveAttribute('aria-pressed', 'true');
+  await expect(group).toContainText('苦手な用語はありません');
+  await expect(start).toBeDisabled();
+  await unseen.click();
+  await expect(weak).toHaveAttribute('aria-pressed', 'false');
+  await expect(unseen).toHaveAttribute('aria-pressed', 'true');
+  await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: '初級', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('表示言語')).toHaveValue('japanese');
+  await expect(page.getByLabel('解剖学的部位')).toHaveValue('upper_limb');
+  await expect(page.getByLabel('構造カテゴリ')).toHaveValue('bone');
+  await expect(page.getByLabel('問題形式')).toHaveValue('numbered_plate');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  // A narrow filter can match multiple plates for fewer than ten terms.
+  const terms: Term[] = JSON.parse(readFileSync('src/data/terms.json', 'utf8'));
+  const bank: Question[] = JSON.parse(readFileSync('src/data/questions.json', 'utf8'));
+  const eligible = filterDrillQuestions(bank, new Map(terms.map(t => [t.id, t])), {
+    levels: ['beginner'], choiceLanguageMode: 'japanese', region: 'upper_limb',
+    category: 'bone', questionFormat: 'numbered_plate',
+  });
+  const count = Math.min(10, new Set(eligible.map(q => q.answerTermId)).size);
+  expect(count).toBeGreaterThan(0);
+  await expect(page.locator('.progress-pill')).toHaveText('出題 ' + count + '問');
+  await expect(start).toBeEnabled();
+  await start.click();
+  await expect(page.getByRole('heading', { name: '未学習10問' })).toBeInViewport();
+  await expect(page.locator('.progress-pill')).toHaveText('1 / ' + count);
+});
+
+test('all questions stays selectable alongside the focused presets', async ({ page }) => {
+  await page.route('https://script.google.com/**', route => route.abort());
+  await page.goto('./');
+  await page.getByRole('navigation').getByRole('button', { name: 'カスタムドリル' }).click();
+  await page.getByRole('button', { name: 'すべて', exact: true }).click();
+  const count = (await page.getByText(/フィルタ対象/).innerText()).match(/\d+/g)!.map(Number);
+  expect(count[0]).toBeGreaterThan(20);
+  expect(count[0]).toBe(count[1]);
+  await page.getByRole('button', { name: 'ドリル開始' }).click();
+  await expect(page.locator('.progress-pill')).toHaveText('1 / ' + count[0]);
 });

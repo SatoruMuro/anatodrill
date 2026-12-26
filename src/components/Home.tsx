@@ -24,7 +24,6 @@ interface HomeProps {
 const icons = {
   drill: 'M4 5h16v14H4z M8 9h8M8 13h4',
   plates: 'M3 4h18v16H3z M3 17l6-7 5 6 3-3 4 4 M16 8h.4',
-  weak: 'M4 20V9m6 11V4m6 16v-7m5 7H2',
   review:'M3 11a9 9 0 1 1 2 7M3 5v6h6 M12 7v6l4 2',
   test: 'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
   history: 'M3 3v17h18 M6 15l5-5 3 3 6-8',
@@ -65,7 +64,7 @@ export function Home({level, onLevelChange, bank, questions, data, reviewCount, 
               <svg className="featured-review-arrow" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
             </button>
             {practice.map(({ key, label, note }) => (
-            <button key={key} type="button" onClick={() => onNavigate(key)}>
+            <button key={key} className={`menu-${key}`} type="button" onClick={() => onNavigate(key)}>
               <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" aria-hidden="true"><path d={icons[key]}/></svg>
               <span>{t(label[0], label[1])}<small>{t(note[0], note[1])}</small></span>
             </button>

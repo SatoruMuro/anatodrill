@@ -8,8 +8,8 @@ test.beforeEach(async ({ page }) => {
 test('tabs follow the home actions in Japanese and English', async ({ page }) => {
   const nav = page.getByRole('navigation');
   const labels = [
-    ['ホーム', '10問Challengeを開始', '今日の復習', 'テーマ別に解く', '図版で学ぶ', '苦手10問', '授業用テスト', '学習記録', 'バックアップ'],
-    ['Home', 'Start the challenge', 'Today’s review', 'Custom drills', 'Study plates', 'Weak spots', 'Class test', 'History', 'Backup'],
+    ['ホーム', '10問Challengeを開始', '今日の復習', 'カスタムドリル', '図版で学ぶ', '授業用テスト', '学習記録', 'バックアップ'],
+    ['Home', 'Start the challenge', 'Today’s review', 'Custom drills', 'Study plates', 'Class test', 'History', 'Backup'],
   ];
   for (const items of labels) {
     await expect(nav.getByRole('button')).toHaveText(items);
@@ -25,13 +25,16 @@ test('tabs follow the home actions in Japanese and English', async ({ page }) =>
   }
 });
 
-test('navigation opens distinct drill presets and starts a Challenge', async ({ page }) => {
+test('custom drill presets appear only inside the drill and navigation starts a Challenge', async ({ page }) => {
   const nav = page.getByRole('navigation');
   const tab = (name: string) => nav.getByRole('button', { name, exact: true });
-  await tab('苦手10問').click();
-  await expect(page.getByLabel('問題数・出題方式')).toHaveValue('weak10');
-  await tab('テーマ別に解く').click();
-  await expect(page.getByLabel('問題数・出題方式')).toHaveValue('today10');
+  await expect(page.getByRole('button', { name: /苦手10問|未学習10問/ })).toHaveCount(0);
+  await tab('カスタムドリル').click();
+  await expect(page.getByRole('heading', { name: 'カスタムドリル' })).toBeVisible();
+  await page.getByRole('button', { name: /^苦手10問/ }).click();
+  await expect(tab('カスタムドリル')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('button', { name: /^苦手10問/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(nav).not.toContainText('苦手10問');
   await tab('今日の復習').click();
   await expect(page.getByRole('button', { name: '復習開始' })).toBeVisible();
   await tab('10問Challengeを開始').click();

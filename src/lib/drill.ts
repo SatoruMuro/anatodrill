@@ -15,12 +15,26 @@ import { questionModality } from './modality';
 export type DrillRegion = 'all' | 'head_neck' | 'upper_limb' | 'lower_limb' | 'back_spine' | 'thorax' | 'abdomen' | 'pelvis' | 'trunk' | 'general';
 export type DrillCategory = 'all' | 'bone' | 'muscle' | 'vessel' | 'nerve' | 'organ' | 'other';
 
-export const DRILL_PRESET_OPTIONS: Array<{ value: DrillPreset; label: string; description: string }> = [
+export const DRILL_PRESET_OPTIONS: Array<{
+  value: DrillPreset;
+  label: string;
+  description: string;
+  hint?: string;
+  empty?: string;
+}> = [
   { value: 'today10', label: '今日の10問', description: '選択した範囲からランダムに最大10問' },
   { value: 'twenty', label: '20問', description: '選択した範囲からランダムに最大20問' },
-  { value: 'weak10', label: '苦手10問', description: '苦手な用語を最大10問出題します。同じ表示言語で4回連続正解すると、苦手から外れます。' },
-  { value: 'unlearned10', label: '未学習10問', description: 'この形式でまだ答えていない項目から最大10問' },
   { value: 'all', label: 'すべて', description: '選択した範囲の全問題' },
+  {
+    value: 'weak10', label: '苦手10問', hint: '苦手な用語を復習',
+    description: '苦手な用語から最大10問。同じ表示言語で4回連続正解すると、苦手から外れます。',
+    empty: 'この条件で練習する苦手な用語はありません。',
+  },
+  {
+    value: 'unlearned10', label: '未学習10問', hint: '未解答の用語に挑戦',
+    description: '選んだ表示言語でまだ解いていない用語から最大10問',
+    empty: 'この条件の未学習項目はありません。',
+  },
 ];
 
 export const REGION_OPTIONS: Array<{ value: DrillRegion; label: string }> = [
@@ -48,8 +62,8 @@ export const CATEGORY_OPTIONS: Array<{ value: DrillCategory; label: string }> = 
 
 export const QUESTION_FORMAT_OPTIONS: Array<{ value: DrillQuestionFormat; label: string }> = [
   { value: 'all', label: 'すべて' },
-  { value: 'image', label: '画像同定（図全体）' },
-  { value: 'numbered_plate', label: '図版問題（丸で表示）' },
+  { value: 'image', label: '図全体' },
+  { value: 'numbered_plate', label: '図版（丸印）' },
 ];
 
 export function matchesRegion(term: Term, region: DrillRegion, plateRegion?: string): boolean {

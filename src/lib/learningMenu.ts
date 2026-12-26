@@ -7,9 +7,8 @@ export const review = { key: 'review', label: ['今日の復習', 'Today’s rev
 
 // Shared by the home cards and the navigation in both languages.
 export const practice = [
-  { key: 'drill', label: ['テーマ別に解く', 'Custom drills'], note: ['レベル・部位・言語を選ぶ', 'Choose a topic'] },
+  { key: 'drill', label: ['カスタムドリル', 'Custom drills'], note: ['問題数や範囲を選ぶ', 'Choose length and topic'] },
   { key: 'plates', label: ['図版で学ぶ', 'Study plates'], note: ['番号から構造を確認', 'Identify labels'] },
-  { key: 'weak', label: ['苦手10問', 'Weak spots'], note: ['苦手な用語を集中的に練習', 'Focus on difficult terms'] },
   { key: 'test', label: ['授業用テスト', 'Class test'], note: ['30問・合格証PDF', '30 questions and PDF'] },
   { key: 'history', label: ['学習記録', 'History'], note: ['学習量と成長を確認', 'Track your progress'] },
   { key: 'backup', label: ['バックアップ', 'Backup'], note: ['端末の移行・復元', 'Transfer or restore'] },

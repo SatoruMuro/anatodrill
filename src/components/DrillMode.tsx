@@ -35,7 +35,6 @@ interface DrillModeProps {
   termsById: Map<string, Term>;
   imagesById: Map<string, AnatomyImage>;
   data: LearningData;
-  initialPreset?: DrillPreset;
   challengeMode?: boolean;
   challengeLevel: ChallengeLevel;
   onRecordAnswer: (record: AnswerRecord) => void;
@@ -63,7 +62,6 @@ export function DrillMode({
   termsById,
   imagesById,
   data,
-  initialPreset = 'today10',
   challengeMode = false,
   challengeLevel,
   onRecordAnswer,
@@ -81,7 +79,7 @@ export function DrillMode({
   // A manual choice overrides the interface default for the rest of this session.
   const [preferredChoices, setChoiceLanguageMode] = useState<SelectableChoiceLanguageMode>();
   const choiceLanguageMode = preferredChoices ?? (en ? 'english' : 'trilingual');
-  const [preset, setPreset] = useState<DrillPreset>(initialPreset);
+  const [preset, setPreset] = useState<DrillPreset>('today10');
   const [region, setRegion] = useState<DrillRegion>('all');
   const [category, setCategory] = useState<DrillCategory>('all');
   const [questionFormat, setQuestionFormat] = useState<DrillQuestionFormat>('all');
@@ -103,6 +101,7 @@ export function DrillMode({
 
   const start = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    window.scrollTo(0, 0);
     const nextQueue = createQueue();
     setQueue(nextQueue);
     setSessionId((value) => value + 1);
@@ -162,21 +161,31 @@ export function DrillMode({
 
   if (!started) {
     return (
-      <main className="page-shell narrow">
+      <main className="page-shell narrow drill-settings">
         <section className="mode-heading">
-          <div><p className="eyebrow">Drill mode</p><h2>ドリルを選択</h2></div>
-          <span className="progress-pill">出題 {candidateCount}問</span>
+          <div><p className="eyebrow">Custom drills</p><h2>カスタムドリル</h2></div>
+          <span className="progress-pill" role="status">出題 {candidateCount}問</span>
         </section>
 
         <form className="setup-form" onSubmit={start}>
+          <fieldset className="drill-presets">
+            <legend>問題数・出題方式</legend>
+            <div className="preset-options">
+              {DRILL_PRESET_OPTIONS.map(({ value, label, hint }) => (
+                <button type="button" key={value} aria-pressed={preset === value}
+                  className={hint ? 'focused-preset' : undefined}
+                  onClick={() => setPreset(value)}>
+                  {label}
+                  {hint && <small>{hint}</small>}
+                </button>
+              ))}
+            </div>
+            <p className="preset-note" aria-live="polite">
+              {candidateCount ? selectedPreset?.description : selectedPreset?.empty ?? 'この条件に合う問題はありません。'}
+            </p>
+          </fieldset>
           <LevelPicker value={levels} onChange={setLevels} />
           <div className="drill-setup-grid">
-            <label>
-              問題数・出題方式
-              <select value={preset} onChange={(event) => setPreset(event.target.value as DrillPreset)}>
-                {DRILL_PRESET_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-              </select>
-            </label>
             <label>
               表示言語
               <select value={choiceLanguageMode} onChange={(event) => setChoiceLanguageMode(event.target.value as SelectableChoiceLanguageMode)}>
@@ -195,7 +204,7 @@ export function DrillMode({
                 {CATEGORY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </label>
-            <label className="drill-format-filter">
+            <label>
               問題形式
               <select value={questionFormat} onChange={(event) => setQuestionFormat(event.target.value as DrillQuestionFormat)}>
                 {QUESTION_FORMAT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
@@ -203,15 +212,10 @@ export function DrillMode({
             </label>
           </div>
 
-          <section className="test-set-detail" aria-label="選択中のドリル設定">
-            <h3>{selectedPreset?.label}</h3>
-            <p>{selectedPreset?.description}</p>
+          <div className="drill-submit">
             <p>フィルタ対象 {eligibleQuestions.length}問 / 今回の出題 {candidateCount}問</p>
-            {preset === 'weak10' && candidateCount === 0 ? <p>この条件で練習する苦手な用語はありません。</p> : null}
-            {preset === 'unlearned10' && candidateCount === 0 ? <p>この条件の未学習項目はありません。</p> : null}
-          </section>
-
-          <button type="submit" className="primary-button" disabled={candidateCount === 0}>ドリル開始</button>
+            <button type="submit" className="primary-button" disabled={candidateCount === 0}>ドリル開始</button>
+          </div>
         </form>
       </main>
     );

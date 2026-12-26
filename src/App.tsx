@@ -190,14 +190,13 @@ export function App() {
           onNavigate={navigate}
         />
       ) : null}
-      {view === 'drill' || view === 'weak' || challengeMode ? (
+      {view === 'drill' || challengeMode ? (
         <DrillMode
           key={view}
           questions={questions}
           termsById={termsById}
           imagesById={imagesById}
           data={learningData}
-          initialPreset={view === 'weak' ? 'weak10' : 'today10'}
           challengeMode={challengeMode}
           challengeLevel={level}
           onRecordAnswer={recordAnswer}

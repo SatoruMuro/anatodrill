@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function startPlate(page: Page, format = 'numbered_plate') {
   await page.goto('./');
-  await page.getByRole('navigation').getByRole('button', {name:'テーマ別に解く', exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name:'カスタムドリル', exact:true}).click();
   await page.getByLabel('問題形式').selectOption(format);
   await page.getByRole('button', { name: 'ドリル開始' }).click();
   await expect(page.locator('.zoom-layer img')).toHaveJSProperty('complete', true);

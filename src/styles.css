@@ -825,8 +825,86 @@ button.plate-marker {
   gap: 16px;
 }
 
-.drill-format-filter {
-  grid-column: 1 / -1;
+.drill-settings {
+  color: #103f39;
+}
+.drill-settings .mode-heading {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 8px;
+}
+.drill-settings .setup-form {
+  border-radius: 16px;
+  gap: 20px;
+}
+.drill-presets {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.drill-presets legend {
+  padding: 0;
+  font-weight: 700;
+}
+.preset-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.preset-options button {
+  grid-column: span 2;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-radius: 10px;
+  background: #fff;
+  color: #305a51;
+  border: 1px solid #aac7be;
+  font-weight: 700;
+}
+.preset-options .focused-preset {
+  grid-column: span 3;
+  padding-block: 11px;
+}
+.focused-preset small {
+  display: block;
+  margin-top: 3px;
+  font-size: .8rem;
+  font-weight: 500;
+}
+.preset-options button:hover { border-color: #09685c; }
+.preset-options button[aria-pressed="true"] {
+  background: #09685c;
+  border-color: #09685c;
+  color: white;
+}
+.preset-options button:focus-visible {
+  outline: 2px solid #09685c;
+  outline-offset: 2px;
+}
+.preset-note, .drill-submit p {
+  margin: 0;
+  color: #48665e;
+  line-height: 1.55;
+  font-size: .88rem;
+}
+.drill-submit {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.drill-submit .primary-button {
+  min-height: 48px;
+  border-radius: 10px;
+  transition: transform 140ms ease;
+}
+.drill-submit button:disabled {
+  background: #e8eeec;
+  color: #576965;
+  border-color: transparent;
+  cursor: default;
+  transform: none;
 }
 
 .setup-form label {
@@ -1975,14 +2053,6 @@ button.plate-marker {
     grid-template-columns: 1fr;
   }
 
-  .drill-setup-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .drill-format-filter {
-    grid-column: auto;
-  }
-
   .question-review-side {
     max-width: 360px;
   }
@@ -2217,4 +2287,24 @@ html:lang(en) .standings th { white-space: normal; overflow-wrap: anywhere; }
     padding-inline: 14px;
   }
   .app-header .nav-button:first-child.active { background: #eaf6f2; }
+}
+
+@media (max-width: 520px) {
+  .drill-settings .mode-heading { gap: 4px; margin-bottom: 14px; }
+  .drill-settings .mode-heading h2 { font-size: clamp(1.24rem, 6vw, 1.5rem); }
+  .drill-settings .progress-pill { font-size: .85rem; padding: 6px 9px; min-height: 34px; }
+  .drill-settings .setup-form { padding: 16px; gap: 15px; }
+  .preset-options { gap: 6px; }
+  .preset-options button { font-size: .94rem; }
+  .preset-options .focused-preset { padding-block: 9px; font-size: 1rem; }
+  .focused-preset small { font-size: .76rem; }
+  .drill-setup-grid { gap: 12px; }
+  .drill-setup-grid label { font-size: .9rem; gap: 6px; min-width: 0; font-weight: 700; }
+  .drill-setup-grid select { padding-inline: 6px; font-size: 1rem; font-weight: 500; }
+  .drill-submit p, .preset-note { font-size: .82rem; }
+}
+@media (max-width: 360px) {
+  .drill-settings .setup-form { padding-inline: 10px; }
+  .drill-setup-grid { column-gap: 6px; }
+  .preset-options button { font-size: .86rem; }
 }

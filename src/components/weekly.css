@@ -66,7 +66,15 @@ main.home{width:min(1080px,100% - 40px);padding-top:26px}
 .standings :is(td,th):nth-child(2){text-align:left;overflow-wrap:anywhere;white-space:normal;padding-left:10px}
 .standings td:nth-child(3){font-weight:bold}
 .learn-menu{min-width:0;padding:5px 0}
-.learn-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.learn-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:981px){
+  .learn-buttons button{grid-column:span 2}
+  .learn-buttons .menu-history,.learn-buttons .menu-backup{grid-column:span 3}
+}
+@media(max-width:980px){
+  .learn-buttons .menu-test{grid-column:1 / -1;flex-direction:row;align-items:center;gap:12px}
+  .learn-buttons .menu-test small{display:inline-block;margin:0 0 0 10px}
+}
 .learn-buttons button{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:white;border:1px solid var(--rule);padding:15px;border-radius:13px;color:var(--ink);font-weight:720}
 .learn-buttons button:hover{border-color:#5b9e8d;background:#eff9f6}
 .learn-buttons svg{color:var(--pine)}
