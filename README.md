@@ -344,6 +344,10 @@ The History / Backup page keeps the full localStorage backup/import flow and add
 
 ## Learning Data
 
+The home screen has separate shortcuts for 学習記録 and バックアップ. 学習記録 shows the share of current illustrated answer terms mastered at each difficulty, the last 30 local calendar days of answer counts and the number of mastered terms at the end of each day (today so far). The same term counts once if mastered in any language mode. Its count may decrease after an incorrect answer. Every recorded image answer in Challenge, drills, review and class tests counts, including retries.
+
+The optional `daily` field in v2 learning data contains local YYYY-MM-DD keys with answer counts and mastery snapshots. Days before tracking started are unknown. Days without activity after that have zero answers and retain the previous mastery count. Older backups provide the initial mastery count only. To transfer this data, use バックアップ → JSONを書き出す, move the file privately and choose JSONを読み込む on the other device. Restoring replaces that browser’s study records.
+
 Progress and test attempts are stored in the current browser's `localStorage`. Progress is tracked separately by term, language-choice mode, and text/image modality. Correct answers expand the review interval through 1, 3, 7, 14, and 30 days; a wrong answer resets the item for immediate review. Version 1 progress is migrated conservatively into text records because the old schema did not retain question modality; image progress starts unlearned rather than receiving unsupported mastery. The original v1 key is left untouched. Legacy Japanese/English progress remains preserved as the old bilingual mode. Use the History / Backup screen to export learning data as JSON before clearing browser data or moving to another device.
 
 ## Japanese PDF Fonts

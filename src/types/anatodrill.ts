@@ -159,7 +159,13 @@ export interface TestResultRecord {
   durationSeconds: number;
 }
 
+export interface DailyStudy {
+  answers: number;
+  mastered: number;
+}
+
 export interface LearningData {
+  daily?: Record<string, DailyStudy>;
   schemaVersion: 2;
   progress: Record<string, TermProgress>;
   attempts: TestAttempt[];
@@ -184,6 +190,7 @@ export type ViewKey =
   | 'questions'
   | 'plates'
   | 'history'
+  | 'backup'
   | 'credits'
   | 'label_editor';
 

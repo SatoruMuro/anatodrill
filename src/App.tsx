@@ -19,6 +19,7 @@ import { dueQuestions, progressKey, updateProgressRecord } from './lib/progress'
 import { buildImageMap, buildTermMap } from './lib/questions';
 import { loadLearningData, saveLearningData } from './lib/storage';
 
+import { recordDay, studyTerms } from './lib/studyHistory';
 import { initialLevel, rememberLevel } from './lib/levels';
 
 const TeacherTools = lazy(() => import('./components/TeacherTools'));
@@ -26,6 +27,7 @@ const images = imagesJson as AnatomyImage[];
 const testSets = testSetsJson as TestSet[];
 const terms = termsJson as Term[];
 const questions = questionsJson as Question[];
+const bank = studyTerms(questions, terms);
 const knownTermIds = new Set(terms.map((term) => term.id));
 const originalTitle = document.title;
 const initialSearchParams = new URLSearchParams(window.location.search);
@@ -37,7 +39,7 @@ const isDirectChallenge = !isDevMode && assignment === null && initialSearchPara
 
 export function App() {
   const [view, setView] = useState<ViewKey>(() => (isDevMode ? 'label_editor' : assignment !== null ? 'test' : teacher ? 'teacher' : isDirectChallenge ? 'drill' : 'home'));
-  const [learningData, setLearningData] = useState<LearningData>(() => loadLearningData(knownTermIds));
+  const [learningData, setLearningData] = useState<LearningData>(() => recordDay(loadLearningData(knownTermIds), bank, new Date()));
   const [storageError, setStorageError] = useState(false);
   const [drillPreset, setDrillPreset] = useState<DrillPreset>('today10');
   const [level, setLevel] = useState(() => initialLevel(isDirectChallenge ? initialSearchParams.get('level') : null));
@@ -84,9 +86,10 @@ export function App() {
   }, [learningData]);
 
   const recordAnswer = (record: AnswerRecord) => {
+    const now = new Date();
     setLearningData((current) => {
       const key = progressKey(record.termId, record.choiceLanguageMode, record.modality);
-      return {
+      const next = {
         ...current,
         progress: {
           ...current.progress,
@@ -96,9 +99,11 @@ export function App() {
             record.choiceLanguageMode,
             record.modality,
             record.correct,
+            now,
           ),
         },
       };
+      return record.modality === 'image' ? recordDay(next, bank, now, true) : next;
     });
   };
 
@@ -112,7 +117,7 @@ export function App() {
   };
 
   const importData = (data: LearningData) => {
-    setLearningData(data);
+    setLearningData(recordDay(data, bank, new Date()));
   };
 
   const closeEditor = () => {
@@ -136,7 +141,7 @@ export function App() {
 
   return (
     <ChallengeLanguage.Provider value={activeLanguage}>
-      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view} onNavigate={navigate} isDevMode={isEditorMode} />
+      <Navigation onLanguage={canSwitch ? switchLanguage : undefined} current={view === 'backup' ? 'history' : view} onNavigate={navigate} isDevMode={isEditorMode} />
       {storageError && (
         <div className="warning-band" role="alert">
           {activeLanguage === 'en'
@@ -156,7 +161,7 @@ export function App() {
         <Home
           level={level}
           onLevelChange={value => { rememberLevel(value); setLevel(value); }}
-          terms={terms}
+          bank={bank}
           questions={questions}
           data={learningData}
           reviewCount={reviewItems.length}
@@ -206,8 +211,9 @@ export function App() {
         <QuestionBrowser questions={questions} termsById={termsById} imagesById={imagesById} testSets={testSets} />
       ) : null}
       {view === 'plates' ? <PlateStudy images={images} termsById={termsById} questions={questions} /> : null}
-      {view === 'history' ? (
-        <HistoryBackup data={learningData} terms={terms} testSets={testSets} onImportData={importData} />
+      {view === 'history' || view === 'backup' ? (
+        <HistoryBackup data={learningData} terms={terms} bank={bank} today={today}
+          showBackup={view === 'backup'} testSets={testSets} onImportData={importData} />
       ) : null}
       {view === 'credits' ? <ImageCredits images={images} /> : null}
       {isEditorMode && view === 'label_editor' ? <LabelEditor images={images} terms={terms} /> : null}

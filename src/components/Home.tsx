@@ -1,7 +1,7 @@
 import { useChallengeLanguage } from '../lib/challengeLanguage';
 import type { DrillPreset, LearningData, Question, Term, ViewKey } from '../types/anatodrill';
 import { APP_VERSION } from '../lib/constants';
-import { progressSummary } from '../lib/progress';
+import { studySummary } from '../lib/studyHistory';
 import { formatDateTime } from '../lib/dates';
 import { assetUrl } from '../lib/questions';
 import { Weekly } from './Weekly';
@@ -13,7 +13,7 @@ import { LevelPicker } from './LevelPicker';
 interface HomeProps {
   level: ChallengeLevel;
   onLevelChange: (value: ChallengeLevel) => void;
-  terms: Term[];
+  bank: ReadonlyMap<string, Term>;
   questions: Question[];
   data: LearningData;
   reviewCount: number;
@@ -29,17 +29,19 @@ const icons = {
   review:'M3 11a9 9 0 1 1 2 7M3 5v6h6 M12 7v6l4 2',
   test: 'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
   history: 'M3 3v17h18 M6 15l5-5 3 3 6-8',
+  backup: 'M12 3v12m-5-5 5 5 5-5 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
 };
-export function Home({level, onLevelChange, terms, questions, data, reviewCount, onNavigate, onStartChallenge, onStartDrill}: HomeProps) {
+export function Home({level, onLevelChange, bank, questions, data, reviewCount, onNavigate, onStartChallenge, onStartDrill}: HomeProps) {
   const { en, t } = useChallengeLanguage();
-  const summary = progressSummary(terms, data, undefined, 'image');
+  const summary = studySummary(data, bank);
   const latest = data.attempts[0];
   const actions = [
     ['quiz',t('テーマ別に解く', 'Custom drills'),t('レベル・部位・言語を選ぶ', 'Choose a topic'),()=>onNavigate('drill')],
     ['plate',t('図版で学ぶ', 'Study plates'),t('番号から構造を確認', 'Identify labels'),()=>onNavigate('plates')],
     ['weak',t('苦手10問', 'Weak spots'),t('苦手な用語を集中的に練習', 'Focus on difficult terms'),()=>onStartDrill('weak10')],
     ['test',t('授業用テスト', 'Class test'),t('30問・合格証PDF', '30 questions and PDF'),()=>onNavigate('test')],
-    ['history',t('学習記録', 'History'),t('履歴とバックアップ', 'Records and backup'),()=>onNavigate('history')],
+    ['history',t('学習記録', 'History'),t('学習量と成長を確認', 'Track your progress'),()=>onNavigate('history')],
+    ['backup',t('バックアップ', 'Backup'),t('端末の移行・復元', 'Transfer or restore'),()=>onNavigate('backup')],
   ] as const;
   return (
     <main className="page-shell home">

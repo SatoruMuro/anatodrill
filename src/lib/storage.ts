@@ -1,4 +1,4 @@
-import type { LearningData, LearningModality, TermProgress, TestAnswer, TestAttempt } from '../types/anatodrill';
+import type { DailyStudy, LearningData, LearningModality, TermProgress, TestAnswer, TestAttempt } from '../types/anatodrill';
 import { isChoiceLanguageMode } from './choiceLanguage';
 import { APP_NAME, APP_VERSION } from './constants';
 import { createEmptyLearningData, progressKey } from './progress';
@@ -103,6 +103,21 @@ function normalizeAttempts(value: unknown): TestAttempt[] | null {
   return attempts.every((attempt): attempt is TestAttempt => Boolean(attempt)) ? attempts : null;
 }
 
+function readDaily(value: unknown): Record<string, DailyStudy> | null {
+  if (!isRecord(value)) return null;
+  const daily: Record<string, DailyStudy> = {};
+  for (const [key, day] of Object.entries(value)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
+    const date = new Date(key);
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== key || !isRecord(day)) return null;
+    const { answers, mastered } = day;
+    if (typeof answers !== 'number' || !Number.isSafeInteger(answers) || answers < 0 ||
+        typeof mastered !== 'number' || !Number.isSafeInteger(mastered) || mastered < 0) return null;
+    daily[key] = { answers, mastered };
+  }
+  return daily;
+}
+
 function validateV2LearningData(value: unknown, knownTermIds: Set<string>): LearningData | null {
   if (!isRecord(value) || value.schemaVersion !== 2 || !isRecord(value.progress)) return null;
   const attempts = normalizeAttempts(value.attempts);
@@ -115,7 +130,9 @@ function validateV2LearningData(value: unknown, knownTermIds: Set<string>): Lear
     if (key !== normalizedKey) return null;
     progress[normalizedKey] = normalized;
   }
-  return { schemaVersion: 2, progress, attempts };
+  const daily = readDaily(value.daily ?? {});
+  if (!daily) return null;
+  return { schemaVersion: 2, progress, attempts, daily };
 }
 
 function migrateLegacyLearningData(value: unknown, knownTermIds: Set<string>): LearningData | null {

@@ -85,7 +85,7 @@ function hasAnswered(record: TermProgress): boolean {
   return record.correctCount + record.wrongCount > 0;
 }
 
-function isMastered(record: TermProgress): boolean {
+export function isMastered(record: TermProgress): boolean {
   return record.level >= MASTERY_LEVEL;
 }
 
